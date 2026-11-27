@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca de vídeos rhapsody</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: o próprio slide "Biblioteca de vídeos" da rhapsody, agora clicável
+   IDEA: uma estante de tutoriais curtos; cada card é uma capa de vídeo
+   PICTURE: a grade de 8 cards; o 02 abre o vídeo em tela cheia
+   COLOUR and TYPE: marinho #0B2150, azul #1F5BFF, roxo #8A5CF0, rosa #D94AA8; Inter
+   LAYOUT: faixa de título, grade 4×2 (2 e 1 coluna em telas menores), rodapé */
+:root{--navy:#0B2150;--blue:#1F5BFF;--violet:#8A5CF0;--pink:#D94AA8;--tag:#F1F8FE;--line:#E2E7EE;--muted:#98A2B3;--bg:#F4F6FA}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.5 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--navy);background:var(--bg) radial-gradient(#D5DBE6 1px,transparent 1.4px) 0 0/26px 26px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:clamp(16px,3vw,40px) max(4vw,14px) 28px}
+.hero{position:relative;background:var(--navy);color:#fff;border-radius:22px;padding:clamp(22px,3.2vw,44px) clamp(22px,4vw,56px) clamp(24px,3vw,40px);box-shadow:0 6px 0 #22A6E0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.32em;color:#5EC3F2;margin:0 0 10px}
+.hero h1{margin:0;font-size:clamp(30px,4.6vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 span{color:var(--violet)}
+.hero p{margin:14px 0 0;font-size:clamp(15px,1.6vw,19px);color:#D5DCEA;max-width:62ch}
+.brand{position:absolute;top:clamp(20px,2.6vw,34px);right:clamp(22px,3vw,40px);font-weight:800;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(18px,2.2vw,28px)}
+.card{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;min-height:170px;box-shadow:0 3px 10px rgba(11,33,80,.06);transition:transform .2s,box-shadow .2s}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.play{width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
+.play svg{width:17px;height:17px;margin-left:3px;fill:#fff}
+.tag{background:var(--tag);color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.14em;border-radius:99px;padding:5px 14px}
+.card h3{margin:0;font-size:17px;line-height:1.3;font-weight:700}
+.meta{margin-top:auto;padding-top:14px;font-size:13px;font-style:italic;font-weight:600;color:var(--pink)}
+.card.soon{cursor:default}
+.card.soon .play{background:#C7D3F5}
+.card.soon .meta{color:var(--muted)}
+.card.live{cursor:pointer;border-color:#BFD0FF}
+.card.live:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(31,91,255,.18)}
+.card.live:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.card.live .play{box-shadow:0 0 0 0 rgba(31,91,255,.45);animation:pulse 2.2s infinite}
+.card.live .meta::after{content:"  ·  Assistir em tela cheia";color:var(--blue);font-style:normal}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(31,91,255,0)}100%{box-shadow:0 0 0 0 rgba(31,91,255,0)}}
+.foot{margin-top:clamp(22px,4vw,48px);background:var(--navy);color:#fff;border-radius:12px;padding:16px 26px;font-weight:700;font-size:17px}
+.foot span{color:var(--pink);font-style:italic}
+.small{margin:18px 6px 0;font-size:13px;font-style:italic;color:#7A8599}
+/* player */
+.player{position:fixed;inset:0;background:rgba(5,10,30,.92);display:none;align-items:center;justify-content:center;z-index:10;padding:2vw}
+.player.on{display:flex}
+.player video{width:min(100%,calc(96vh*16/9));max-height:96vh;background:#000;border-radius:10px}
+.player video:fullscreen{border-radius:0}
+.close{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
+.close:focus-visible{outline:3px solid #fff}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.brand{position:static;display:block;margin-bottom:12px}.card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.card.live .play{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand">rhapsody</div>
+    <p class="kicker">BIBLIOTECA DE VÍDEOS</p>
+    <h1>Aprenda em vídeo: <span>tutoriais curtos</span></h1>
+    <p>Vídeos de poucos minutos para assistir no celular, organizados por perfil.</p>
+  </header>
+  <main class="grid" id="grid"></main>
+  <div class="foot">Todos os vídeos em: <span>bada09.io/onboarding-rhapsody</span></div>
+  <p class="small">rhapsody × MetLife — Kit de entrega</p>
+</div>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Vídeo: Primeiro acesso">
+  <button class="close" id="close" aria-label="Fechar vídeo">×</button>
+  <video id="video" src="primeiro-acesso.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+</div>
+
+<script>
+{
+  const videos = [
+    {n:"01", t:"Bem-vindo à rhapsody", tag:"TODOS"},
+    {n:"02", t:"Primeiro acesso", tag:"CORRETOR", dur:"1m47s", live:true},
+    {n:"03", t:"Seu primeiro treino", tag:"CORRETOR"},
+    {n:"04", t:"Entendendo o feedback e o score", tag:"CORRETOR"},
+    {n:"05", t:"Painel do gestor", tag:"GESTOR"},
+    {n:"06", t:"Criando um use case na Factory", tag:"T&D"},
+    {n:"07", t:"Personas e níveis de dificuldade", tag:"T&D"},
+    {n:"08", t:"Boas práticas de treino", tag:"TODOS"}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const icon = '<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>';
+  document.getElementById("grid").innerHTML = videos.map(v => `
+    <${v.live ? 'button' : 'div'} class="card ${v.live ? 'live' : 'soon'}" ${v.live ? 'id="open" aria-label="Assistir: ' + esc(v.t) + ', em tela cheia"' : ''}>
+      <div class="top"><div class="play">${icon}</div><span class="tag">${esc(v.tag)}</span></div>
+      <h3>${esc(v.n)} · ${esc(v.t)}</h3>
+      <div class="meta">${v.live ? esc(v.dur) : 'Em breve'}</div>
+    </${v.live ? 'button' : 'div'}>`).join("");
+
+  const player = document.getElementById("player");
+  const video = document.getElementById("video");
+  const openBtn = document.getElementById("open");
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+
+  function close() {
+    video.pause();
+    player.classList.remove("on");
+    if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document).catch?.(() => {}); }
+    openBtn.focus();
+  }
+  openBtn.addEventListener("click", () => {
+    player.classList.add("on");
+    video.currentTime = 0;
+    const p = video.play(); if (p && p.catch) p.catch(() => {});
+    try {
+      if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+      else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    } catch (e) {}
+  });
+  document.getElementById("close").addEventListener("click", close);
+  player.addEventListener("click", e => { if (e.target === player) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && player.classList.contains("on") && !fsEl()) close(); });
+  const onFs = () => { if (!fsEl() && player.classList.contains("on")) close(); };
+  document.addEventListener("fullscreenchange", onFs);
+  document.addEventListener("webkitfullscreenchange", onFs);
+  video.addEventListener("webkitendfullscreen", close);
+  video.addEventListener("ended", close);
+}
+</script>
+</body>
+</html>
