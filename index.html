@@ -213,6 +213,11 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   .dicas .checks{gap:6px}.dicas li{font-size:14px}
   .rcol{gap:10px}
 }
+.qrs{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 16px}
+.qrs figure{margin:0;background:var(--tag);border-radius:12px;padding:10px 10px 8px;text-align:center}
+.qrs img{display:block;width:132px;height:132px;background:#fff;border-radius:6px}
+.qrs figcaption{font-size:12px;font-weight:700;color:var(--muted);margin-top:6px}
+.qr{text-decoration:none}@media(max-width:640px){.qrs img{width:104px!important;height:104px!important}.qrs{gap:10px}}.qr:hover figure{outline:2px solid var(--blue)}.qr:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:12px}
 /* player */
 .player{position:fixed;inset:0;background:rgba(5,10,30,.92);display:none;align-items:center;justify-content:center;z-index:10;padding:2vw}
 .player.on{display:flex}
@@ -432,7 +437,12 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   <div class="faqcols">
     <div>
       <h3>CORRETORES</h3>
-      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. Basta o link de acesso do convite. Funciona no celular e no computador, com microfone.</p></details>
+      <details><summary>Preciso instalar alguma coisa?</summary><p><b>No celular:</b> abra a loja de aplicativos do seu telefone (App Store ou Google Play) e digite <b>rhapsody</b>. Lá você encontra o nosso aplicativo. Você também pode escanear os QR codes abaixo com a câmera (ou tocar neles, se já estiver no celular).</p>
+        <div class="qrs">
+          <a class="qr" href="https://apps.apple.com/app/id6502880955" target="_blank" rel="noopener"><figure><img src="qr-app-store.png" alt="QR code para baixar a rhapsody na App Store"><figcaption>iPhone · App Store</figcaption></figure></a>
+          <a class="qr" href="https://play.google.com/store/apps/details?id=com.rhapsody.app" target="_blank" rel="noopener"><figure><img src="qr-google-play.png" alt="QR code para baixar a rhapsody no Google Play"><figcaption>Android · Google Play</figcaption></figure></a>
+        </div>
+        <p><b>No computador:</b> não precisa instalar nada. Conecte-se direto pelo link <a href="https://app.rhapsody-tech.run/pt/home">app.rhapsody-tech.run/pt/home</a>.</p></details>
       <details><summary>Quanto tempo dura um treino?</summary><p>Cada conversa leva poucos minutos. Recomendamos de 10 a 15 minutos por sessão, 2 vezes por semana.</p></details>
       <details><summary>Posso repetir o mesmo use case?</summary><p>Sim, quantas vezes quiser. Cada repetição gera um novo feedback e mostra a sua evolução.</p></details>
       <details><summary>A persona é sempre igual?</summary><p>Não. Perfil, humor e nível de dificuldade variam, como acontece com os clientes de verdade.</p></details>
