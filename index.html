@@ -136,6 +136,83 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 .card .vthumb{display:block;width:calc(100% + 36px);margin:-18px -18px 14px;aspect-ratio:16/9;object-fit:cover;border-radius:13px 13px 0 0}
 @media(max-width:760px){.vfeat{grid-template-columns:minmax(0,1fr)}.vtxt{padding:0 6px 8px}}
 @media(prefers-reduced-motion:reduce){.vfeat{transition:none}}
+
+/* layout helpers */
+.split{display:grid;gap:16px;margin-top:24px}
+.split>.vfeat{margin-top:0}
+.split>.grid{margin-top:0}
+.chancol{display:grid;gap:16px}
+.prio{margin-top:0}
+.steprows{display:grid;gap:10px}
+.steprows .step{display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:center;padding:14px 18px}
+.steprows .step .num{grid-row:span 2;margin:0}
+.steprows .step h3{margin:0;font-size:17px}
+.steprows .step p{grid-column:2}
+.vstack{grid-template-columns:minmax(0,1fr)!important;gap:14px;align-content:start}
+.vstack .vtxt{padding:0 6px 6px}
+.vstack .vtxt strong{font-size:clamp(20px,1.9vw,24px)}
+.hero-grid{display:grid;gap:28px}
+@media(min-width:1001px){
+  section{padding-top:56px}
+  .hero{padding:40px 0 44px}
+  .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:44px}
+  .hero .toc{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+  .hero .toc a{padding:10px 14px}
+  .hero .vfeat{margin-top:0}
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start;gap:20px}
+  .split.hd{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .steps2 .step{padding:18px 20px}
+  .steps2 .num{width:38px;height:38px;font-size:15px;margin-bottom:10px}
+  .chancol{gap:12px}
+  .chancol .chan{padding:16px 20px}
+  .chancol .chan h3{margin-bottom:6px}
+  .chancol .chan p[style]{margin-top:4px!important}
+  .prio td{padding:12px}
+  #problemas td{padding:11px 12px}
+  #problemas th{padding:8px 12px}
+  details summary{padding:14px 30px 14px 0}
+  summary::after{top:10px}
+}
+@media(min-width:1001px) and (max-height:1000px){
+  section{padding-top:40px}
+  h2{font-size:32px}
+  .sub{font-size:16px;margin-top:6px}
+  .grid,.split{margin-top:18px}
+  .hero h1{font-size:46px}
+  .hero{padding:30px 0 34px}
+  .note{padding:11px 18px;margin-top:12px}
+  .panel{padding:18px 20px}
+  .steprows .step{padding:11px 16px}
+  .steprows .step .num{width:38px;height:38px;font-size:15px}
+  .big{font-size:34px}
+}
+.rcol{display:grid;gap:12px}
+.before .checks{gap:10px 16px}
+@media(min-width:1001px){
+  .steprows .step p{font-size:14px}
+  .ritmo-row .panel{padding:16px 20px}
+}
+@media(min-width:1001px) and (max-height:1000px){
+  .vstack .vtxt span.d{display:none}
+  .vstack .vtxt .go{margin-top:6px}
+  .vstack .vtxt strong{margin-bottom:0}
+  .steprows{gap:8px}
+  .steprows .step{padding:9px 16px}
+  .steprows .step .num{width:34px;height:34px;font-size:14px}
+  .before{padding:14px 18px}
+  .before .kv{margin-bottom:8px}
+  .before small{font-size:13px}
+}
+.dicas{margin-top:12px}
+@media(min-width:1001px) and (max-height:1000px){.ritmo{padding:14px 18px}.dicas{padding:14px 18px}.dicas .kv{margin-bottom:8px}}
+.lcol{display:grid;gap:12px;align-content:start}.lcol .vfeat{margin-top:0}.lcol .dicas{margin-top:0}
+.ritmo .big{font-size:clamp(28px,2.6vw,36px)}@media(min-width:1001px){.ritmo .big{white-space:nowrap}}
+@media(min-width:1001px){.vstack .thumb{width:100%;max-width:calc(40vh*16/9);margin:0 auto}}
+@media(min-width:1001px) and (max-height:1000px){
+  .vstack .thumb{max-width:calc(34vh*16/9)}
+  .dicas .checks{gap:6px}.dicas li{font-size:14px}
+  .rcol{gap:10px}
+}
 /* player */
 .player{position:fixed;inset:0;background:rgba(5,10,30,.92);display:none;align-items:center;justify-content:center;z-index:10;padding:2vw}
 .player.on{display:flex}
@@ -159,6 +236,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       <a href="#como-treinar">Como treinar</a>
       <a href="#gestores">Gestores e T&amp;D</a>
       <a href="#help-desk">Help desk</a>
+      <a href="#chamado">Chamados</a>
       <a href="#faq">FAQ</a>
       <a href="#problemas">Problemas</a>
       <a href="#videos">Vídeos</a>
@@ -169,6 +247,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 
 <header class="hero" id="inicio">
   <div class="wrap">
+    <div class="hero-grid"><div class="hero-main">
     <p class="kicker">KIT DE ENTREGA · METLIFE</p>
     <h1>Tudo para usar a rhapsody <span>no dia a dia</span></h1>
     <p class="lead">Guia rápido para corretores, gestores e T&amp;D: como treinar, onde pedir ajuda e como resolver os problemas mais comuns.</p>
@@ -184,10 +263,12 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       <a href="#faq"><b>05</b><span>FAQ e resolução de problemas</span></a>
       <a href="#videos"><b>06</b><span>Biblioteca de vídeos</span></a>
     </div>
-    <button class="vfeat" type="button" data-video="0" aria-label="Assistir ao vídeo 01: Bem-vindo à rhapsody">
+    </div>
+    <button class="vfeat vstack" type="button" data-video="0" aria-label="Assistir ao vídeo 01: Bem-vindo à rhapsody">
     <span class="thumb"><img src="poster-bem-vindo.jpg" alt="" loading="lazy"><span class="bigplay"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg></span><span class="dur">2m09s</span></span>
     <span class="vtxt"><span class="kv">VÍDEO 01</span><strong>Bem-vindo à rhapsody</strong><span class="d">Quem somos, o que medimos, a Use Case Factory e o que vem por aí. Comece por aqui.</span><span class="go">Assistir em tela cheia →</span></span>
   </button>
+  </div>
   </div>
 </header>
 
@@ -197,24 +278,28 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   <p class="sec-k">PRIMEIRO ACESSO · CORRETOR</p>
   <h2>Em 4 passos, o corretor <span>começa a treinar</span></h2>
   <p class="sub">O primeiro acesso leva poucos minutos. Depois, é só escolher um use case e praticar.</p>
-  <button class="vfeat" type="button" data-video="1" aria-label="Assistir ao vídeo 02: Primeiro acesso">
+  <div class="split">
+  <button class="vfeat vstack" type="button" data-video="1" aria-label="Assistir ao vídeo 02: Primeiro acesso">
     <span class="thumb"><img src="poster.jpg" alt="" loading="lazy"><span class="bigplay"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg></span><span class="dur">32s</span></span>
     <span class="vtxt"><span class="kv">VÍDEO 02</span><strong>Primeiro acesso</strong><span class="d">Do convite ao código de verificação: veja como entrar pelo celular ou pelo computador.</span><span class="go">Assistir em tela cheia →</span></span>
   </button>
-  <div class="grid g4">
+  <div class="rcol">
+  <div class="steprows">
     <article class="panel step"><div class="num">1</div><h3>Receba o convite</h3><p>O corretor recebe um e-mail da rhapsody com o link de acesso.</p></article>
     <article class="panel step"><div class="num">2</div><h3>Entre na plataforma</h3><p>No celular ou no computador, com o e-mail corporativo cadastrado. Um código de verificação chega por e-mail.</p></article>
     <article class="panel step"><div class="num">3</div><h3>Libere o microfone</h3><p>Permita o acesso ao microfone quando o aparelho pedir. Com fone, o áudio fica melhor.</p></article>
     <article class="panel step"><div class="num">4</div><h3>Faça o primeiro treino</h3><p>Escolha um use case e converse por voz com a persona de IA.</p></article>
   </div>
-  <div class="panel" style="margin-top:16px">
+  <div class="panel before">
     <p class="kv">ANTES DE COMEÇAR</p>
-    <ul class="checks g4 grid" style="margin-top:0">
+    <ul class="checks g2 grid" style="margin-top:0">
       <li><span><b>Aparelho atualizado</b><small>celular ou computador com sistema em dia</small></span></li>
       <li><span><b>Fone com microfone</b><small>melhora o reconhecimento da voz</small></span></li>
       <li><span><b>Internet estável</b><small>Wi-Fi ou 4G com bom sinal</small></span></li>
       <li><span><b>Lugar tranquilo</b><small>10 a 15 minutos sem interrupção</small></span></li>
     </ul>
+  </div>
+  </div>
   </div>
   <p class="note">Não recebeu o convite ou não consegue entrar? Veja a <a href="#problemas">resolução de problemas</a> ou fale com o <a href="#help-desk">help desk</a>.</p>
 </section>
@@ -223,34 +308,37 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   <p class="sec-k">COMO TREINAR · RUN</p>
   <h2>Pratique, receba feedback <span>e repita</span></h2>
   <p class="sub">Cada treino (RUN) é uma conversa por voz com uma persona de IA, seguida de feedback imediato por competência.</p>
-  <button class="vfeat" type="button" data-video="2" aria-label="Assistir ao vídeo 03: Seu primeiro treino">
+  <div class="split">
+  <div class="lcol">
+  <button class="vfeat vstack" type="button" data-video="2" aria-label="Assistir ao vídeo 03: Seu primeiro treino">
     <span class="thumb"><img src="poster-primeiro-treino.jpg" alt="" loading="lazy"><span class="bigplay"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg></span><span class="dur">1m21s</span></span>
     <span class="vtxt"><span class="kv">VÍDEO 03</span><strong>Seu primeiro treino</strong><span class="d">Escolha o caso, defina a persona, converse por voz e receba o debriefing.</span><span class="go">Assistir em tela cheia →</span></span>
   </button>
-  <div class="grid g5">
+  <div class="panel dicas">
+    <p class="kv">DICAS PARA UM BOM TREINO</p>
+    <ul class="checks" style="margin-top:0">
+      <li><span>Responda como faria com um cliente real, sem roteiro decorado.</span></li>
+      <li><span>Leia o feedback e aplique um ponto no próximo treino.</span></li>
+      <li><span>Suba o nível de dificuldade quando o score ficar estável.</span></li>
+    </ul>
+  </div>
+  </div>
+  <div class="rcol">
+  <div class="steprows">
     <article class="panel step"><div class="num alt">01</div><h3>Escolha o use case</h3><p>Uma situação real de venda de seguros.</p></article>
     <article class="panel step"><div class="num alt">02</div><h3>Escolha a persona</h3><p>Perfil e nível de dificuldade do cliente.</p></article>
     <article class="panel step"><div class="num alt">03</div><h3>Converse por voz</h3><p>Fale como faria com um cliente de verdade.</p></article>
     <article class="panel step hl"><div class="num">04</div><h3>Feedback e score</h3><p>Pontos fortes e o que melhorar, por competência.</p></article>
     <article class="panel step"><div class="num alt">05</div><h3>Repita e evolua</h3><p>Quantas vezes quiser; a evolução fica registrada.</p></article>
   </div>
-  <div class="grid g2">
-    <article class="panel">
-      <p class="kv">RITMO RECOMENDADO</p>
-      <div class="big">2 treinos por semana</div>
-      <p style="margin-top:8px;font-weight:600">de 10 a 15 minutos cada</p>
-      <p style="margin-top:12px">Treinos curtos e frequentes fixam a resposta certa melhor do que uma sessão longa por mês.</p>
-    </article>
-    <article class="panel">
-      <p class="kv">DICAS PARA UM BOM TREINO</p>
-      <ul class="checks">
-        <li><span>Responda como faria com um cliente real, sem roteiro decorado.</span></li>
-        <li><span>Leia o feedback e aplique um ponto no próximo treino.</span></li>
-        <li><span>Suba o nível de dificuldade quando o score ficar estável.</span></li>
-      </ul>
-    </article>
+  <article class="panel ritmo">
+    <p class="kv">RITMO RECOMENDADO</p>
+    <div class="big">2 treinos por semana</div>
+    <p style="margin-top:6px"><b>de 10 a 15 minutos cada.</b> Treinos curtos e frequentes fixam a resposta certa. A plataforma fica disponível 24 horas, no celular ou no computador.</p>
+  </article>
   </div>
-  <p class="note">A plataforma fica disponível <b>24 horas</b>: o corretor treina quando e onde puder, no celular ou no computador.</p>
+  </div>
+
 </section>
 
 <section id="gestores">
@@ -286,12 +374,13 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   <p class="sec-k">HELP DESK · SUPORTE</p>
   <h2>Onde pedir ajuda: <span>canais de suporte</span></h2>
   <p class="sub">Um time da rhapsody acompanha a MetLife em português. Escolha o canal pelo tipo de pedido.</p>
-  <div class="grid g3">
+  <div class="split hd">
+  <div class="chancol">
     <article class="panel chan"><h3>E-MAIL DE SUPORTE</h3><p class="val"><a href="mailto:suporte@rhapsody.run">suporte@rhapsody.run</a></p><p style="margin-top:8px">Chamados, erros e pedidos que precisam de registro.</p></article>
     <article class="panel chan"><h3>GERENTE DE CONTA</h3><p class="val">Taba Dias</p><p style="margin-top:6px"><a href="mailto:taba.dias@rhapsody.run">taba.dias@rhapsody.run</a><br><a href="tel:+5511984288916">+55 11 98428-8916</a></p><p style="margin-top:8px">Contrato, prioridades e escalonamento.</p></article>
     <article class="panel chan hl"><h3 style="color:var(--cyan)">HORÁRIO DO HELP DESK</h3><p class="val" style="color:#fff">Segunda a sexta, das 9h às 18h</p><p style="margin-top:8px">A plataforma funciona 24 horas; fora do horário, o pedido fica registrado.</p></article>
   </div>
-  <div class="panel" style="margin-top:16px">
+  <div class="panel prio">
     <p class="kv">PRIORIDADES</p>
     <table class="stack">
       <thead><tr><th>Prioridade</th><th>Exemplo</th></tr></thead>
@@ -303,9 +392,13 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       </tbody>
     </table>
   </div>
+  </div>
   <p class="note"><b>Em caso crítico:</b> envie o e-mail de suporte e avise o gerente de conta ao mesmo tempo.</p>
+</section>
 
-  <h2 style="margin-top:48px;font-size:clamp(24px,3vw,32px)">Como abrir um chamado <span>que se resolve rápido</span></h2>
+<section id="chamado">
+  <p class="sec-k">ABRIR UM CHAMADO</p>
+  <h2>Como abrir um chamado <span>que se resolve rápido</span></h2>
   <p class="sub">Quanto mais completo o pedido, mais rápida a solução. Veja o que enviar e como o chamado avança.</p>
   <div class="grid g2">
     <article class="panel">
