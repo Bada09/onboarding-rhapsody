@@ -77,6 +77,8 @@ ol.list li::before{content:counter(n);width:30px;height:30px;border-radius:50%;b
 .chan h3{font-size:15px;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
 .chan .val{font-size:19px;font-weight:700;word-break:break-word}
 .chan .val a{text-decoration:none}
+.chan a,.chan p,.chan h3{overflow-wrap:anywhere}
+.wide{grid-column:span 2}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:2px solid var(--line)}
 td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -143,7 +145,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 .close{position:absolute;z-index:2;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
 .close:focus-visible{outline:3px solid #fff}
 @media(max-width:1000px){.g4,.g5,.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.g2,.g3,.g4,.g5,.vgrid,.faqcols{grid-template-columns:minmax(0,1fr)}.toc{gap:8px}.toc a{padding:10px 12px;font-size:14px}.nav .wrap{gap:12px}.card{min-height:0}
+@media(max-width:640px){.g2,.g3,.g4,.g5,.vgrid,.faqcols{grid-template-columns:minmax(0,1fr)}.toc{gap:8px}.toc a{padding:10px 12px;font-size:14px}.nav .wrap{gap:12px}.card{min-height:0}.wide{grid-column:auto}.chan h3{letter-spacing:.08em}
   .stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:700}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card.live .play{animation:none}.card{transition:none}}
 </style>
@@ -222,7 +224,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   <h2>Pratique, receba feedback <span>e repita</span></h2>
   <p class="sub">Cada treino (RUN) é uma conversa por voz com uma persona de IA, seguida de feedback imediato por competência.</p>
   <button class="vfeat" type="button" data-video="2" aria-label="Assistir ao vídeo 03: Seu primeiro treino">
-    <span class="thumb"><img src="poster-primeiro-treino.jpg" alt="" loading="lazy"><span class="bigplay"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg></span><span class="dur">1m23s</span></span>
+    <span class="thumb"><img src="poster-primeiro-treino.jpg" alt="" loading="lazy"><span class="bigplay"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg></span><span class="dur">1m21s</span></span>
     <span class="vtxt"><span class="kv">VÍDEO 03</span><strong>Seu primeiro treino</strong><span class="d">Escolha o caso, defina a persona, converse por voz e receba o debriefing.</span><span class="go">Assistir em tela cheia →</span></span>
   </button>
   <div class="grid g5">
@@ -384,7 +386,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
     <article class="panel chan"><h3>E-MAIL DE SUPORTE</h3><p class="val"><a href="mailto:suporte@rhapsody.run">suporte@rhapsody.run</a></p></article>
     <article class="panel chan"><h3>HORÁRIO</h3><p class="val">Segunda a sexta<br>das 9h às 18h</p></article>
     <article class="panel chan"><h3>GERENTE DE CONTA</h3><p class="val">Taba Dias</p><p style="margin-top:6px"><a href="mailto:taba.dias@rhapsody.run">taba.dias@rhapsody.run</a><br><a href="tel:+5511984288916">+55 11 98428-8916</a></p></article>
-    <article class="panel chan hl" style="grid-column:span 2"><h3 style="color:var(--cyan)">ACESSO À PLATAFORMA</h3><p class="val"><a style="color:#fff" href="https://app.rhapsody-tech.run/pt/home">app.rhapsody-tech.run/pt/home</a></p><p style="margin-top:8px">No computador ou no notebook acesse o link acima</p></article>
+    <article class="panel chan hl wide"><h3 style="color:var(--cyan)">ACESSO À PLATAFORMA</h3><p class="val"><a style="color:#fff" href="https://app.rhapsody-tech.run/pt/home">app.rhapsody-tech.run/pt/home</a></p><p style="margin-top:8px">No computador ou no notebook acesse o link acima</p></article>
     <article class="panel chan"><h3>BIBLIOTECA DE VÍDEOS</h3><p class="val"><a href="#videos">Assistir aos tutoriais</a></p></article>
   </div>
   <p class="note">A plataforma funciona 24 horas. <b>Em caso crítico:</b> e-mail de suporte + gerente de conta.</p>
@@ -420,7 +422,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   const videos = [
     {n:"01", t:"Bem-vindo à rhapsody", tag:"TODOS", dur:"2m09s", src:"bem-vindo.mp4", poster:"poster-bem-vindo.jpg"},
     {n:"02", t:"Primeiro acesso", tag:"CORRETOR", dur:"32s", src:"primeiro-acesso.mp4", poster:"poster.jpg"},
-    {n:"03", t:"Seu primeiro treino", tag:"CORRETOR", dur:"1m23s", src:"primeiro-treino.mp4", poster:"poster-primeiro-treino.jpg"},
+    {n:"03", t:"Seu primeiro treino", tag:"CORRETOR", dur:"1m21s", src:"primeiro-treino.mp4", poster:"poster-primeiro-treino.jpg"},
     {n:"04", t:"Entendendo o feedback e o score", tag:"CORRETOR"},
     {n:"05", t:"Painel do gestor", tag:"GESTOR"},
     {n:"06", t:"Criando um use case na Use Case Factory", tag:"T&D"},
