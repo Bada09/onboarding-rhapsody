@@ -3,27 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Biblioteca de vídeos rhapsody</title>
+<title>Onboarding rhapsody · MetLife</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: o próprio slide "Biblioteca de vídeos" da rhapsody, agora clicável
-   IDEA: uma estante de tutoriais curtos; cada card é uma capa de vídeo
-   PICTURE: a grade de 8 cards; o 02 abre o vídeo em tela cheia
-   COLOUR and TYPE: marinho #0B2150, azul #1F5BFF, roxo #8A5CF0, rosa #D94AA8; Inter
-   LAYOUT: faixa de título, grade 4×2 (2 e 1 coluna em telas menores), rodapé */
-:root{--navy:#0B2150;--blue:#1F5BFF;--violet:#8A5CF0;--pink:#D94AA8;--tag:#F1F8FE;--line:#E2E7EE;--muted:#98A2B3;--bg:#F4F6FA}
+/* VOICE: guia de onboarding da rhapsody para a MetLife, claro e acolhedor, no mesmo estilo do kit de entrega
+   IDEA: o kit de entrega virou um site: cada slide é uma seção que se navega pelo menu
+   PICTURE: a faixa marinho de abertura com o acesso à plataforma e o vídeo de boas-vindas; a biblioteca de vídeos clicável
+   COLOUR and TYPE: marinho #0B2150, azul #1F5BFF, roxo #8A5CF0, rosa #D94AA8, fundo #F4F6FA; Inter
+   LAYOUT: menu fixo, seções em faixas com cartões, uma coluna no celular */
+:root{--navy:#0B2150;--blue:#1F5BFF;--violet:#8A5CF0;--pink:#D94AA8;--cyan:#5EC3F2;--tag:#F1F8FE;--line:#E2E7EE;--muted:#667085;--bg:#F4F6FA;--ok:#12A150}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 html,body{margin:0}
-body{font:16px/1.5 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--navy);background:var(--bg) radial-gradient(#D5DBE6 1px,transparent 1.4px) 0 0/26px 26px;overflow-x:clip;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1280px;margin:0 auto;padding:clamp(16px,3vw,40px) max(4vw,14px) 28px}
-.hero{position:relative;background:var(--navy);color:#fff;border-radius:22px;padding:clamp(22px,3.2vw,44px) clamp(22px,4vw,56px) clamp(24px,3vw,40px);box-shadow:0 6px 0 #22A6E0}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.32em;color:#5EC3F2;margin:0 0 10px}
-.hero h1{margin:0;font-size:clamp(30px,4.6vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
-.hero h1 span{color:var(--violet)}
-.hero p{margin:14px 0 0;font-size:clamp(15px,1.6vw,19px);color:#D5DCEA;max-width:62ch}
-.brand{position:absolute;top:clamp(20px,2.6vw,34px);right:clamp(22px,3vw,40px);font-weight:800;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.01em}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(18px,2.2vw,28px)}
+body{font:16px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--navy);background:var(--bg) radial-gradient(#D5DBE6 1px,transparent 1.4px) 0 0/26px 26px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,14px)}
+/* top nav */
+.nav{position:sticky;top:0;z-index:5;background:rgba(11,33,80,.96);backdrop-filter:blur(8px)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.logo{color:#fff;font-weight:800;font-size:22px;letter-spacing:-.01em;text-decoration:none;flex:none}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;color:#C9D3EA;text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:99px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.1);color:#fff;outline:none}
+/* hero */
+.hero{background:var(--navy);color:#fff;border-radius:0 0 28px 28px;padding:clamp(28px,5vw,64px) 0 clamp(30px,5vw,60px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(138,92,240,.45),transparent 65%)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.28em;color:var(--cyan);margin:0 0 12px}
+.hero h1{margin:0;font-size:clamp(34px,5.6vw,60px);line-height:1.04;font-weight:800;letter-spacing:-.02em;text-wrap:balance;max-width:16ch}
+.hero h1 span{color:#A88BFF}
+.hero p.lead{margin:16px 0 0;font-size:clamp(16px,1.8vw,20px);color:#D5DCEA;max-width:58ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;font:700 15px Inter,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+.toc a{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;color:#fff;text-decoration:none}
+.toc a b{display:block;color:var(--cyan);font-size:13px;letter-spacing:.1em}
+.toc a span{font-weight:700}
+.toc a:hover{background:rgba(255,255,255,.13)}
+/* sections */
+section{padding:clamp(40px,6vw,72px) 0 0}
+.sec-k{font-size:13px;font-weight:700;letter-spacing:.24em;color:var(--blue);margin:0 0 8px}
+h2{margin:0;font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h2 span{color:var(--violet)}
+.sub{margin:10px 0 0;color:var(--muted);font-size:17px;max-width:70ch}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,28px);box-shadow:0 3px 12px rgba(11,33,80,.05)}
+.grid{display:grid;gap:16px;margin-top:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.step{position:relative}
+.num{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;margin-bottom:14px}
+.num.alt{background:linear-gradient(135deg,var(--blue),var(--violet))}
+.step h3,.panel h3{margin:0 0 6px;font-size:18px;line-height:1.25}
+.step p,.panel p{margin:0;color:#3D4A66;font-size:15px}
+.hl{background:var(--navy);color:#fff;border-color:transparent}
+.hl p{color:#C9D3EA}.hl h3{color:#fff}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px}
+.checks li::before{content:"✓";width:24px;height:24px;border-radius:50%;background:#E6F6EC;color:var(--ok);display:grid;place-items:center;font-weight:800;font-size:13px}
+.checks b{display:block}
+.checks small{color:var(--muted);font-size:14px}
+.note{margin-top:16px;background:var(--navy);color:#E4E9F5;border-radius:14px;padding:14px 20px;font-size:15px}
+.note b{color:#fff}.note a{color:var(--cyan)}
+.big{font-size:clamp(34px,4vw,48px);font-weight:800;line-height:1;background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kv{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--muted);margin:0 0 12px}
+ol.list{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:n}
+ol.list li{counter-increment:n;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;font-size:15px}
+ol.list li::before{content:counter(n);width:30px;height:30px;border-radius:50%;background:var(--tag);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:14px}
+.chan h3{font-size:15px;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
+.chan .val{font-size:19px;font-weight:700;word-break:break-word}
+.chan .val a{text-decoration:none}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:2px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.pri{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.pri i{width:10px;height:10px;border-radius:50%}
+.copy{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px}
+.copy code{background:var(--tag);color:var(--navy);padding:10px 14px;border-radius:10px;font:600 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.copy button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 14px Inter,sans-serif;color:var(--blue);cursor:pointer}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 20px}
+details+details{margin-top:10px}
+summary{cursor:pointer;list-style:none;padding:18px 30px 18px 0;font-weight:700;font-size:16px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:14px;font-size:24px;color:var(--blue);font-weight:500}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:#3D4A66}
+.faqcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:24px}
+.faqcols h3{font-size:14px;letter-spacing:.16em;color:var(--muted);margin:0 0 12px}
+/* videos */
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
 .card{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;min-height:170px;box-shadow:0 3px 10px rgba(11,33,80,.06);transition:transform .2s,box-shadow .2s}
 .card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .play{width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
@@ -31,90 +104,329 @@ body{font:16px/1.5 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var
 .tag{background:var(--tag);color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.14em;border-radius:99px;padding:5px 14px}
 .card h3{margin:0;font-size:17px;line-height:1.3;font-weight:700}
 .meta{margin-top:auto;padding-top:14px;font-size:13px;font-style:italic;font-weight:600;color:var(--pink)}
-.card.soon{cursor:default}
-.card.soon .play{background:#C7D3F5}
-.card.soon .meta{color:var(--muted)}
+.card.soon{cursor:default}.card.soon .play{background:#C7D3F5}.card.soon .meta{color:var(--muted)}
 .card.live{cursor:pointer;border-color:#BFD0FF}
 .card.live:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(31,91,255,.18)}
 .card.live:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.card.live .play{box-shadow:0 0 0 0 rgba(31,91,255,.45);animation:pulse 2.2s infinite}
+.card.live .play{animation:pulse 2.2s infinite}
 .card.live .meta::after{content:"  ·  Assistir em tela cheia";color:var(--blue);font-style:normal}
-@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(31,91,255,0)}100%{box-shadow:0 0 0 0 rgba(31,91,255,0)}}
-.foot{margin-top:clamp(22px,4vw,48px);background:var(--navy);color:#fff;border-radius:12px;padding:16px 26px;font-weight:700;font-size:17px}
-.foot span{color:var(--pink);font-style:italic}
-.small{margin:18px 6px 0;font-size:13px;font-style:italic;color:#7A8599}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,91,255,.45)}70%{box-shadow:0 0 0 12px rgba(31,91,255,0)}100%{box-shadow:0 0 0 0 rgba(31,91,255,0)}}
+/* footer */
+footer{margin-top:clamp(48px,7vw,84px);background:var(--navy);color:#fff;padding:clamp(34px,5vw,56px) 0}
+footer h2{color:#fff}footer h2 span{color:#A88BFF}
+footer p{color:#C9D3EA;margin:10px 0 0}
 /* player */
 .player{position:fixed;inset:0;background:rgba(5,10,30,.92);display:none;align-items:center;justify-content:center;z-index:10;padding:2vw}
 .player.on{display:flex}
 .player video{width:min(100%,calc(96vh*16/9));max-height:96vh;background:#000;border-radius:10px}
 .player video:fullscreen{border-radius:0}
-.close{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
+.msg{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);margin:0;background:#fff;color:var(--navy);padding:10px 16px;border-radius:10px;font-size:15px;max-width:90vw;text-align:center}
+.close{position:absolute;z-index:2;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
 .close:focus-visible{outline:3px solid #fff}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.brand{position:static;display:block;margin-bottom:12px}.card{min-height:0}}
-@media(prefers-reduced-motion:reduce){.card.live .play{animation:none}.card{transition:none}}
+@media(max-width:1000px){.g4,.g5,.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g2,.g3,.g4,.g5,.vgrid,.faqcols,.toc{grid-template-columns:minmax(0,1fr)}.nav .wrap{gap:12px}.card{min-height:0}
+  .stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:700}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card.live .play{animation:none}.card{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <div class="brand">rhapsody</div>
-    <p class="kicker">BIBLIOTECA DE VÍDEOS</p>
-    <h1>Aprenda em vídeo: <span>tutoriais curtos</span></h1>
-    <p>Vídeos de poucos minutos para assistir no celular, organizados por perfil.</p>
-  </header>
-  <main class="grid" id="grid"></main>
-  <div class="foot">Todos os vídeos em: <span>bada09.io/onboarding-rhapsody</span></div>
-  <p class="small">rhapsody × MetLife — Kit de entrega</p>
-</div>
+<nav class="nav" aria-label="Seções">
+  <div class="wrap">
+    <a class="logo" href="#inicio">rhapsody</a>
+    <div class="links">
+      <a href="#primeiros-passos">Primeiros passos</a>
+      <a href="#como-treinar">Como treinar</a>
+      <a href="#gestores">Gestores e T&amp;D</a>
+      <a href="#help-desk">Help desk</a>
+      <a href="#faq">FAQ</a>
+      <a href="#problemas">Problemas</a>
+      <a href="#videos">Vídeos</a>
+      <a href="#contatos">Contatos</a>
+    </div>
+  </div>
+</nav>
 
-<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Vídeo: Primeiro acesso">
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <p class="kicker">KIT DE ENTREGA · METLIFE</p>
+    <h1>Tudo para usar a rhapsody <span>no dia a dia</span></h1>
+    <p class="lead">Guia rápido para corretores, gestores e T&amp;D: como treinar, onde pedir ajuda e como resolver os problemas mais comuns.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://app.rhapsody-tech.run/pt/home">Acessar a plataforma</a>
+      <button class="btn ghost" type="button" data-video="0"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Assistir às boas-vindas</button>
+    </div>
+    <div class="toc">
+      <a href="#primeiros-passos"><b>01</b><span>Primeiros passos</span></a>
+      <a href="#como-treinar"><b>02</b><span>Como treinar</span></a>
+      <a href="#gestores"><b>03</b><span>Gestores e T&amp;D</span></a>
+      <a href="#help-desk"><b>04</b><span>Help desk e suporte</span></a>
+      <a href="#faq"><b>05</b><span>FAQ e resolução de problemas</span></a>
+      <a href="#videos"><b>06</b><span>Biblioteca de vídeos</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="primeiros-passos">
+  <p class="sec-k">PRIMEIRO ACESSO · CORRETOR</p>
+  <h2>Em 4 passos, o corretor <span>começa a treinar</span></h2>
+  <p class="sub">O primeiro acesso leva poucos minutos. Depois, é só escolher um use case e praticar.</p>
+  <div class="grid g4">
+    <article class="panel step"><div class="num">1</div><h3>Receba o convite</h3><p>O corretor recebe um e-mail da rhapsody com o link de acesso.</p></article>
+    <article class="panel step"><div class="num">2</div><h3>Entre na plataforma</h3><p>No celular ou no computador, com o e-mail corporativo cadastrado. Um código de verificação chega por e-mail.</p></article>
+    <article class="panel step"><div class="num">3</div><h3>Libere o microfone</h3><p>Permita o acesso ao microfone quando o aparelho pedir. Com fone, o áudio fica melhor.</p></article>
+    <article class="panel step"><div class="num">4</div><h3>Faça o primeiro treino</h3><p>Escolha um use case e converse por voz com a persona de IA.</p></article>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <p class="kv">ANTES DE COMEÇAR</p>
+    <ul class="checks g4 grid" style="margin-top:0">
+      <li><span><b>Aparelho atualizado</b><small>celular ou computador com sistema em dia</small></span></li>
+      <li><span><b>Fone com microfone</b><small>melhora o reconhecimento da voz</small></span></li>
+      <li><span><b>Internet estável</b><small>Wi-Fi ou 4G com bom sinal</small></span></li>
+      <li><span><b>Lugar tranquilo</b><small>10 a 15 minutos sem interrupção</small></span></li>
+    </ul>
+  </div>
+  <p class="note">Não recebeu o convite ou não consegue entrar? Veja a <a href="#problemas">resolução de problemas</a> ou fale com o <a href="#help-desk">help desk</a>.</p>
+</section>
+
+<section id="como-treinar">
+  <p class="sec-k">COMO TREINAR · RUN</p>
+  <h2>Pratique, receba feedback <span>e repita</span></h2>
+  <p class="sub">Cada treino (RUN) é uma conversa por voz com uma persona de IA, seguida de feedback imediato por competência.</p>
+  <div class="grid g5">
+    <article class="panel step"><div class="num alt">01</div><h3>Escolha o use case</h3><p>Uma situação real de venda de seguros.</p></article>
+    <article class="panel step"><div class="num alt">02</div><h3>Escolha a persona</h3><p>Perfil e nível de dificuldade do cliente.</p></article>
+    <article class="panel step"><div class="num alt">03</div><h3>Converse por voz</h3><p>Fale como faria com um cliente de verdade.</p></article>
+    <article class="panel step hl"><div class="num">04</div><h3>Feedback e score</h3><p>Pontos fortes e o que melhorar, por competência.</p></article>
+    <article class="panel step"><div class="num alt">05</div><h3>Repita e evolua</h3><p>Quantas vezes quiser; a evolução fica registrada.</p></article>
+  </div>
+  <div class="grid g2">
+    <article class="panel">
+      <p class="kv">RITMO RECOMENDADO</p>
+      <div class="big">2 treinos por semana</div>
+      <p style="margin-top:8px;font-weight:600">de 10 a 15 minutos cada</p>
+      <p style="margin-top:12px">Treinos curtos e frequentes fixam a resposta certa melhor do que uma sessão longa por mês.</p>
+    </article>
+    <article class="panel">
+      <p class="kv">DICAS PARA UM BOM TREINO</p>
+      <ul class="checks">
+        <li><span>Responda como faria com um cliente real, sem roteiro decorado.</span></li>
+        <li><span>Leia o feedback e aplique um ponto no próximo treino.</span></li>
+        <li><span>Suba o nível de dificuldade quando o score ficar estável.</span></li>
+      </ul>
+    </article>
+  </div>
+  <p class="note">A plataforma fica disponível <b>24 horas</b>: o corretor treina quando e onde puder, no celular ou no computador.</p>
+</section>
+
+<section id="gestores">
+  <p class="sec-k">GESTORES E T&amp;D</p>
+  <h2>Acompanhe a evolução e <span>crie use cases</span></h2>
+  <p class="sub">O painel mostra quem treina e como evolui; a Use Case Factory deixa o time de T&amp;D criar e ajustar os treinos.</p>
+  <div class="grid g2">
+    <article class="panel">
+      <p class="kv">ACOMPANHAR</p>
+      <h3 style="font-size:22px;margin-bottom:16px">Painel do gestor</h3>
+      <ol class="list">
+        <li>Uso por corretor, equipe e agência</li>
+        <li>Score e evolução por competência</li>
+        <li>Mapa de competências da equipe</li>
+        <li>Quem ainda não treinou no período</li>
+      </ol>
+    </article>
+    <article class="panel" style="border-color:#BFD0FF">
+      <p class="kv">CRIAR E AJUSTAR</p>
+      <h3 style="font-size:22px;margin-bottom:16px">Use Case Factory</h3>
+      <ol class="list">
+        <li>Descreva a situação e anexe documentos</li>
+        <li>Defina personas, objetivo e avaliação</li>
+        <li>Teste a conversa e publique</li>
+        <li>Ajuste quando surgir uma objeção nova</li>
+      </ol>
+    </article>
+  </div>
+  <p class="note"><b>Ritual sugerido:</b> 15 minutos por semana com a equipe para olhar o painel, celebrar quem evoluiu e escolher a competência da semana. Acesso de gestor e de criador na Use Case Factory: solicite ao <a href="#help-desk">help desk</a> com nome, e-mail e perfil desejado.</p>
+</section>
+
+<section id="help-desk">
+  <p class="sec-k">HELP DESK · SUPORTE</p>
+  <h2>Onde pedir ajuda: <span>canais de suporte</span></h2>
+  <p class="sub">Um time da rhapsody acompanha a MetLife em português. Escolha o canal pelo tipo de pedido.</p>
+  <div class="grid g3">
+    <article class="panel chan"><h3>E-MAIL DE SUPORTE</h3><p class="val"><a href="mailto:suporte@rhapsody.run">suporte@rhapsody.run</a></p><p style="margin-top:8px">Chamados, erros e pedidos que precisam de registro.</p></article>
+    <article class="panel chan"><h3>GERENTE DE CONTA</h3><p class="val">Taba Dias</p><p style="margin-top:6px"><a href="mailto:taba.dias@rhapsody.run">taba.dias@rhapsody.run</a><br><a href="tel:+5511984288916">+55 11 98428-8916</a></p><p style="margin-top:8px">Contrato, prioridades e escalonamento.</p></article>
+    <article class="panel chan hl"><h3 style="color:var(--cyan)">HORÁRIO DO HELP DESK</h3><p class="val" style="color:#fff">Segunda a sexta, das 9h às 18h</p><p style="margin-top:8px">A plataforma funciona 24 horas; fora do horário, o pedido fica registrado.</p></article>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <p class="kv">PRIORIDADES</p>
+    <table class="stack">
+      <thead><tr><th>Prioridade</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Prioridade"><span class="pri"><i style="background:#D92D20"></i>Crítica</span></td><td data-l="Exemplo">Plataforma fora do ar para todos os corretores</td></tr>
+        <tr><td data-l="Prioridade"><span class="pri"><i style="background:#F79009"></i>Alta</span></td><td data-l="Exemplo">Uma equipe inteira não consegue treinar</td></tr>
+        <tr><td data-l="Prioridade"><span class="pri"><i style="background:#1F5BFF"></i>Média</span></td><td data-l="Exemplo">Erro em um use case, persona ou relatório</td></tr>
+        <tr><td data-l="Prioridade"><span class="pri"><i style="background:#98A2B3"></i>Baixa</span></td><td data-l="Exemplo">Dúvida de uso, sugestão ou ajuste</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>Em caso crítico:</b> envie o e-mail de suporte e avise o gerente de conta ao mesmo tempo.</p>
+
+  <h2 style="margin-top:48px;font-size:clamp(24px,3vw,32px)">Como abrir um chamado <span>que se resolve rápido</span></h2>
+  <p class="sub">Quanto mais completo o pedido, mais rápida a solução. Veja o que enviar e como o chamado avança.</p>
+  <div class="grid g2">
+    <article class="panel">
+      <p class="kv">ENVIE NO CHAMADO</p>
+      <ul class="checks">
+        <li><span>Nome e e-mail usado no acesso</span></li>
+        <li><span>Use case e persona do treino</span></li>
+        <li><span>Data e hora em que aconteceu</span></li>
+        <li><span>Print ou vídeo curto da tela</span></li>
+        <li><span>Aparelho (celular ou computador) e sistema</span></li>
+        <li><span>O que já tentou para resolver</span></li>
+      </ul>
+    </article>
+    <article class="panel">
+      <p class="kv">COMO O CHAMADO AVANÇA</p>
+      <ol class="list">
+        <li><span><b>Nível 1 · Help desk</b><br>Dúvidas de uso, acesso e convites.</span></li>
+        <li><span><b>Nível 2 · Time técnico rhapsody</b><br>Erros, falhas de áudio, use cases e relatórios.</span></li>
+        <li><span><b>Nível 3 · Gerente de conta</b><br>Prazos, prioridades e decisões de contrato.</span></li>
+      </ol>
+      <p class="kv" style="margin-top:22px">MODELO DE ASSUNTO</p>
+      <div class="copy"><code id="assunto">[MetLife] Problema no treino · nome · use case · data e hora</code><button type="button" id="copiar">Copiar</button></div>
+    </article>
+  </div>
+  <p class="note">Todo chamado recebe um <b>número de protocolo</b>: use-o para acompanhar o andamento.</p>
+</section>
+
+<section id="faq">
+  <p class="sec-k">FAQ</p>
+  <h2>Perguntas <span>frequentes</span></h2>
+  <div class="faqcols">
+    <div>
+      <h3>CORRETORES</h3>
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. Basta o link de acesso do convite. Funciona no celular e no computador, com microfone.</p></details>
+      <details><summary>Quanto tempo dura um treino?</summary><p>Cada conversa leva poucos minutos. Recomendamos de 10 a 15 minutos por sessão, 2 vezes por semana.</p></details>
+      <details><summary>Posso repetir o mesmo use case?</summary><p>Sim, quantas vezes quiser. Cada repetição gera um novo feedback e mostra a sua evolução.</p></details>
+      <details><summary>A persona é sempre igual?</summary><p>Não. Perfil, humor e nível de dificuldade variam, como acontece com os clientes de verdade.</p></details>
+      <details><summary>Em que idiomas posso treinar?</summary><p>Português, inglês, francês, espanhol, italiano e alemão.</p></details>
+      <details><summary>Funciona fora do horário comercial?</summary><p>Sim, a plataforma fica disponível 24 horas. O help desk atende de segunda a sexta, das 9h às 18h.</p></details>
+    </div>
+    <div>
+      <h3>GESTORES E T&amp;D</h3>
+      <details><summary>Quem vê os resultados dos treinos?</summary><p>Gestores e T&amp;D veem uso, scores e evolução por competência no painel, conforme os perfis de acesso definidos no setup.</p></details>
+      <details><summary>Como incluo um novo corretor?</summary><p>Envie nome e e-mail corporativo ao help desk. O corretor recebe o convite de acesso por e-mail.</p></details>
+      <details><summary>Quem pode criar use cases?</summary><p>Na Use Case Factory, o time de T&amp;D com acesso de criador. No modelo avulso, o pedido vai ao gerente de conta.</p></details>
+      <details><summary>Quanto tempo leva criar um use case?</summary><p>Na Use Case Factory, de 1 a 2 horas, conversando com o agente de IA, com teste antes de publicar.</p></details>
+      <details><summary>Os dados estão protegidos?</summary><p>A plataforma roda em nuvem (AWS) e o tratamento de dados segue a LGPD, como previsto no setup.</p></details>
+      <details><summary>E se um feedback parecer errado?</summary><p>Abra um chamado com o use case, a data e a hora. O time revisa a avaliação e ajusta o use case.</p></details>
+    </div>
+  </div>
+  <p class="note">Relatórios e indicadores do contrato: combine a frequência com o gerente de conta. Não achou a sua dúvida? Fale com o <a href="#help-desk">help desk</a>.</p>
+</section>
+
+<section id="problemas">
+  <p class="sec-k">RESOLUÇÃO DE PROBLEMAS</p>
+  <h2>Algo não funcionou? <span>Resolva em 1 minuto</span></h2>
+  <p class="sub">Os problemas mais comuns e o que fazer antes de abrir um chamado.</p>
+  <div class="panel" style="margin-top:24px">
+    <table class="stack">
+      <thead><tr><th>Problema</th><th>Causa provável</th><th>O que fazer</th></tr></thead>
+      <tbody id="probs"></tbody>
+    </table>
+  </div>
+  <p class="note">Não resolveu? <a href="#help-desk">Abra um chamado</a> com print, data e hora.</p>
+</section>
+
+<section id="videos">
+  <p class="sec-k">BIBLIOTECA DE VÍDEOS</p>
+  <h2>Aprenda em vídeo: <span>tutoriais curtos</span></h2>
+  <p class="sub">Vídeos de poucos minutos para assistir no celular, organizados por perfil.</p>
+  <div class="vgrid" id="grid"></div>
+</section>
+
+<section id="contatos">
+  <p class="sec-k">CONTATOS RÁPIDOS</p>
+  <h2>Para guardar: <span>contatos da rhapsody</span></h2>
+  <div class="grid g3">
+    <article class="panel chan"><h3>E-MAIL DE SUPORTE</h3><p class="val"><a href="mailto:suporte@rhapsody.run">suporte@rhapsody.run</a></p></article>
+    <article class="panel chan"><h3>HORÁRIO</h3><p class="val">Segunda a sexta<br>das 9h às 18h</p></article>
+    <article class="panel chan"><h3>GERENTE DE CONTA</h3><p class="val">Taba Dias</p><p style="margin-top:6px"><a href="mailto:taba.dias@rhapsody.run">taba.dias@rhapsody.run</a><br><a href="tel:+5511984288916">+55 11 98428-8916</a></p></article>
+    <article class="panel chan hl" style="grid-column:span 2"><h3 style="color:var(--cyan)">ACESSO À PLATAFORMA</h3><p class="val"><a style="color:#fff" href="https://app.rhapsody-tech.run/pt/home">app.rhapsody-tech.run/pt/home</a></p><p style="margin-top:8px">No celular, no computador ou no notebook.</p></article>
+    <article class="panel chan"><h3>BIBLIOTECA DE VÍDEOS</h3><p class="val"><a href="#videos">Assistir aos tutoriais</a></p></article>
+  </div>
+  <p class="note">A plataforma funciona 24 horas. <b>Em caso crítico:</b> e-mail de suporte + gerente de conta.</p>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Excelência não é talento. <span>É treinamento.</span></h2>
+    <p>Inteligência artificial a serviço do talento humano · rhapsody × MetLife</p>
+  </div>
+</footer>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Vídeo">
   <button class="close" id="close" aria-label="Fechar vídeo">×</button>
-  <video id="video" src="primeiro-acesso.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+  <video id="video" controls playsinline preload="metadata"></video>
+  <p class="msg" id="msg" hidden></p>
 </div>
 
 <script>
 {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const probs = [
+    ["A persona não me escuta", "Microfone bloqueado ou em uso por outro app", "Permita o microfone, feche apps de chamada e teste com fone."],
+    ["Áudio cortando ou com atraso", "Internet instável", "Use um Wi-Fi melhor ou 5G com bom sinal e feche downloads."],
+    ["Não consigo entrar", "E-mail diferente do convite ou convite expirado", "Use o e-mail corporativo do convite; peça um novo ao help desk."],
+    ["O use case não aparece", "Use case ainda não liberado para a equipe", "Confirme com o gestor; se continuar, abra um chamado."],
+    ["O treino terminou sem feedback", "Conversa interrompida antes do fim", "Conclua a conversa até o encerramento e tente de novo."],
+    ["Tela lenta ou travada", "Aplicativo ou página desatualizados", "Feche e abra de novo, atualize a página e o sistema."]
+  ];
+  document.getElementById("probs").innerHTML = probs.map((p, i) => `<tr><td data-l="Problema"><b>${String(i + 1).padStart(2, "0")}  ${esc(p[0])}</b></td><td data-l="Causa provável">${esc(p[1])}</td><td data-l="O que fazer">${esc(p[2])}</td></tr>`).join("");
+
   const videos = [
-    {n:"01", t:"Bem-vindo à rhapsody", tag:"TODOS"},
-    {n:"02", t:"Primeiro acesso", tag:"CORRETOR", dur:"1m47s", live:true},
+    {n:"01", t:"Bem-vindo à rhapsody", tag:"TODOS", dur:"2m09s", src:"bem-vindo.mp4", poster:"poster-bem-vindo.jpg"},
+    {n:"02", t:"Primeiro acesso", tag:"CORRETOR", dur:"1m45s", src:"primeiro-acesso.mp4", poster:"poster.jpg"},
     {n:"03", t:"Seu primeiro treino", tag:"CORRETOR"},
     {n:"04", t:"Entendendo o feedback e o score", tag:"CORRETOR"},
     {n:"05", t:"Painel do gestor", tag:"GESTOR"},
-    {n:"06", t:"Criando um use case na Factory", tag:"T&D"},
+    {n:"06", t:"Criando um use case na Use Case Factory", tag:"T&D"},
     {n:"07", t:"Personas e níveis de dificuldade", tag:"T&D"},
     {n:"08", t:"Boas práticas de treino", tag:"TODOS"}
   ];
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const icon = '<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>';
-  document.getElementById("grid").innerHTML = videos.map(v => `
-    <${v.live ? 'button' : 'div'} class="card ${v.live ? 'live' : 'soon'}" ${v.live ? 'id="open" aria-label="Assistir: ' + esc(v.t) + ', em tela cheia"' : ''}>
-      <div class="top"><div class="play">${icon}</div><span class="tag">${esc(v.tag)}</span></div>
-      <h3>${esc(v.n)} · ${esc(v.t)}</h3>
-      <div class="meta">${v.live ? esc(v.dur) : 'Em breve'}</div>
-    </${v.live ? 'button' : 'div'}>`).join("");
+  document.getElementById("grid").innerHTML = videos.map((v, i) => v.src
+    ? `<button class="card live" data-video="${i}" aria-label="Assistir: ${esc(v.t)}, em tela cheia"><div class="top"><div class="play">${icon}</div><span class="tag">${esc(v.tag)}</span></div><h3>${esc(v.n)} · ${esc(v.t)}</h3><div class="meta">${esc(v.dur)}</div></button>`
+    : `<div class="card soon"><div class="top"><div class="play">${icon}</div><span class="tag">${esc(v.tag)}</span></div><h3>${esc(v.n)} · ${esc(v.t)}</h3><div class="meta">Em breve</div></div>`).join("");
 
-  const player = document.getElementById("player");
-  const video = document.getElementById("video");
-  const openBtn = document.getElementById("open");
+  const player = document.getElementById("player"), video = document.getElementById("video"), msg = document.getElementById("msg");
+  let opener = null;
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
-
   function close() {
-    video.pause();
-    player.classList.remove("on");
-    if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document).catch?.(() => {}); }
-    openBtn.focus();
+    video.pause(); player.classList.remove("on");
+    if (fsEl()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+    if (opener) opener.focus();
   }
-  openBtn.addEventListener("click", () => {
-    player.classList.add("on");
-    video.currentTime = 0;
-    const p = video.play(); if (p && p.catch) p.catch(() => {});
+  video.addEventListener("error", () => {
+    msg.textContent = "Não foi possível carregar o vídeo. Confira se o arquivo " + video.getAttribute("src") + " está na mesma pasta do index.html.";
+    msg.hidden = false;
+  });
+  function open(i, btn) {
+    const v = videos[i]; if (!v || !v.src) return;
+    opener = btn;
+    if (video.getAttribute("src") !== v.src) { video.src = v.src; video.poster = v.poster; }
+    player.setAttribute("aria-label", "Vídeo: " + v.t);
+    msg.hidden = true; player.classList.add("on");
+    const p = video.play(); if (p && p.catch) p.catch(() => { msg.textContent = "Toque no play para iniciar o vídeo."; msg.hidden = false; });
     try {
       if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
       else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
-      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+      else if (video.webkitEnterFullscreen) { const go = () => { try { video.webkitEnterFullscreen(); } catch (e) {} }; video.readyState >= 1 ? go() : video.addEventListener("loadedmetadata", go, {once: true}); }
     } catch (e) {}
-  });
+  }
+  document.querySelectorAll("[data-video]").forEach(b => b.addEventListener("click", () => open(+b.dataset.video, b)));
   document.getElementById("close").addEventListener("click", close);
   player.addEventListener("click", e => { if (e.target === player) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && player.classList.contains("on") && !fsEl()) close(); });
@@ -123,6 +435,13 @@ body{font:16px/1.5 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var
   document.addEventListener("webkitfullscreenchange", onFs);
   video.addEventListener("webkitendfullscreen", close);
   video.addEventListener("ended", close);
+
+  const cp = document.getElementById("copiar");
+  cp.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(document.getElementById("assunto").textContent); cp.textContent = "Copiado"; }
+    catch (e) { cp.textContent = "Selecione e copie"; }
+    setTimeout(() => cp.textContent = "Copiar", 2000);
+  });
 }
 </script>
 </body>
