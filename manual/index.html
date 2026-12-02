@@ -12,7 +12,7 @@
    LAYOUT: barra fixa com contador de páginas; folhas brancas empilhadas que encaixam na tela; uma coluna no celular */
 :root{--navy:#0B2150;--blue:#1F5BFF;--violet:#8A5CF0;--pink:#D94AA8;--cyan:#5EC3F2;--line:#E2E7EE;--muted:#5B6478;--bg:#F4F6FA;--ok:#12A150;--warn:#F79009;--red:#E5484D;--bar:64px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-snap-type:y proximity;scroll-padding-top:calc(var(--bar) + 16px);scroll-behavior:smooth}
+html{scroll-snap-type:y proximity;scroll-padding-top:var(--bar);scroll-behavior:smooth}
 html,body{margin:0}
 body{font:16px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--navy);background:#DDE3EE radial-gradient(#C9D1DF 1px,transparent 1.4px) 0 0/24px 24px;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--blue)}
@@ -50,11 +50,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offse
 .dots a{width:11px;height:11px;border-radius:50%;background:#AEB8CC;display:block;transition:transform .2s,background .2s}
 .dots a.cur{background:var(--blue);transform:scale(1.35)}
 /* sheets */
-main{padding:calc(var(--bar) + 16px) clamp(10px,3vw,48px) 40px;display:flex;flex-direction:column;align-items:center;gap:28px}
-.page{scroll-snap-align:start;width:100%;max-width:1120px;min-height:calc(100vh - var(--bar) - 32px);position:relative;background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(11,33,80,.16),0 2px 6px rgba(11,33,80,.08);padding:62px clamp(22px,5vw,64px) 78px;overflow:hidden}
-.head{position:absolute;top:22px;left:clamp(22px,5vw,64px);right:clamp(22px,5vw,64px);display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.16em;color:#8A93A8;text-transform:uppercase}
+main{padding-top:var(--bar);display:flex;flex-direction:column}
+.page{--px:max(clamp(22px,5vw,72px),calc((100% - 1240px) / 2));scroll-snap-align:start;width:100%;min-height:calc(100vh - var(--bar));min-height:calc(100dvh - var(--bar));position:relative;background:#fff;padding:70px var(--px) 86px;overflow:hidden;border-bottom:1px solid var(--line)}
+.page:nth-child(even):not(.cover){background:#FBFCFE}
+.page:not(.cover){display:flex;flex-direction:column;justify-content:center}
+.head{position:absolute;top:24px;left:var(--px);right:var(--px);display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.16em;color:#8A93A8;text-transform:uppercase}
 .head .tab{background:var(--navy);color:#fff;padding:5px 12px;border-radius:99px;letter-spacing:.12em}
-.foot{position:absolute;bottom:20px;left:clamp(22px,5vw,64px);right:clamp(22px,5vw,64px);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8A93A8;border-top:1px solid var(--line);padding-top:12px}
+.foot{position:absolute;bottom:22px;left:var(--px);right:var(--px);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8A93A8;border-top:1px solid var(--line);padding-top:12px}
 .foot b{color:var(--navy)}
 .foot .pg{font-weight:800;color:var(--navy);font-size:15px}
 .kick{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--blue);text-transform:uppercase;margin:14px 0 6px}
@@ -129,6 +131,7 @@ a.qr:hover b{color:var(--blue)}
 .ckbar span{font-weight:800;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ckreset{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:700 12px Inter,system-ui,sans-serif;color:var(--muted);cursor:pointer}
 .ckgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+@media(min-width:1200px){.ckgrid{grid-template-columns:repeat(4,1fr);gap:14px 16px}}
 .ckg ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .ckg label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:background .15s,border-color .15s}
 .ckg label:hover{border-color:#C5CEDD}
@@ -142,6 +145,18 @@ a.qr:hover b{color:var(--blue)}
 .ckg b{display:block;font-size:15px}
 .ckg small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
 .ckg .lbl{margin-bottom:8px}
+.ckg li.vid{display:flex;gap:8px;align-items:stretch}
+.ckg li.vid label{flex:1}
+.ckplay{position:relative;flex:none;width:118px;border:0;border-radius:12px;overflow:hidden;padding:0;cursor:pointer;background:var(--navy);transition:filter .3s,opacity .3s,transform .15s}
+.ckplay:hover{transform:translateY(-2px)}
+.ckplay img{width:100%;height:100%;object-fit:cover;display:block}
+.ckplay i{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.ckplay i:after{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+@media(min-width:1200px){.ckplay{width:84px}.ckplay i{width:28px;height:28px}}
+.ckplay em{display:none;position:absolute;left:6px;bottom:6px;font:800 10px Inter,system-ui,sans-serif;letter-spacing:.06em;color:#fff;background:rgba(18,161,80,.95);border-radius:99px;padding:3px 7px;font-style:normal}
+.ckg li.vid:has(input:checked) .ckplay{filter:grayscale(1);opacity:.55}
+.ckg li.vid:has(input:checked) .ckplay i{background:#667085}
+.ckg li.vid:has(input:checked) .ckplay em{display:block;filter:grayscale(0)}
 .ckcall{display:flex;align-items:center;gap:14px;border-radius:14px;background:linear-gradient(90deg,#EEF3FF,#F5EFFF);padding:14px 18px;margin:0 0 16px;text-decoration:none;color:inherit}
 .ckcall b{font-size:16px}.ckcall i{font-style:normal;margin-left:auto;font-weight:800;color:var(--blue)}
 .ckcall .ic{width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
@@ -231,11 +246,12 @@ tr:nth-child(even) td{background:#FAFBFD}
 }
 @media(max-width:560px){
   html{scroll-snap-type:none}
-  .page{padding:56px 18px 72px;border-radius:14px;min-height:auto}
+  .page{--px:18px;padding:60px 18px 76px;min-height:auto}
+  .ckplay{width:92px}
   .vids,.g4,.soon,.path,.prio{grid-template-columns:1fr}
   .bar{gap:8px}.ib{padding:0 11px}
   .pager button{width:32px;height:32px}.pager .cnt{min-width:52px}
-  .cover{min-height:calc(100vh - var(--bar) - 32px)}
+  .cover{min-height:calc(100dvh - var(--bar))}
   .cover .wave{opacity:.35;bottom:8%}
   .cover .hint{display:none}
 }
@@ -323,7 +339,7 @@ tr:nth-child(even) td{background:#FAFBFD}
   <h1>Pronto para o <span>primeiro acesso?</span></h1>
   <p class="lead">Marque cada item conforme for preparando. Com tudo marcado, o primeiro treino sai sem tropeços.</p>
   <div class="ckbar"><div class="trk"><i id="ckfill"></i></div><span id="ckn">0 de 12</span><button type="button" class="ckreset" id="ckreset">Limpar</button></div>
-  <div class="ckgrid"><div class="ckg"><p class="lbl">CONTA</p><ul><li><label><input type="checkbox" data-ck="1"><span class="bx" aria-hidden="true"></span><span><b>E-mail corporativo confirmado</b><small>é o mesmo e-mail que recebeu o convite</small></span></label></li><li><label><input type="checkbox" data-ck="2"><span class="bx" aria-hidden="true"></span><span><b>Convite da rhapsody recebido</b><small>não chegou? veja também o spam ou lixo eletrônico</small></span></label></li></ul></div><div class="ckg"><p class="lbl">APARELHO</p><ul><li><label><input type="checkbox" data-ck="3"><span class="bx" aria-hidden="true"></span><span><b>App instalado ou link aberto</b><small>celular: App Store ou Google Play · computador: app.rhapsody-tech.run</small></span></label></li><li><label><input type="checkbox" data-ck="4"><span class="bx" aria-hidden="true"></span><span><b>Sistema e navegador atualizados</b><small>evita tela lenta e falhas de áudio</small></span></label></li><li><label><input type="checkbox" data-ck="5"><span class="bx" aria-hidden="true"></span><span><b>Fone com microfone conectado</b><small>melhora o reconhecimento da sua voz</small></span></label></li><li><label><input type="checkbox" data-ck="6"><span class="bx" aria-hidden="true"></span><span><b>Microfone liberado</b><small>aceite quando o aparelho pedir permissão</small></span></label></li></ul></div><div class="ckg"><p class="lbl">AMBIENTE</p><ul><li><label><input type="checkbox" data-ck="7"><span class="bx" aria-hidden="true"></span><span><b>Internet estável</b><small>Wi-Fi ou 4G/5G com bom sinal</small></span></label></li><li><label><input type="checkbox" data-ck="8"><span class="bx" aria-hidden="true"></span><span><b>Apps de chamada fechados</b><small>Teams, Zoom ou WhatsApp podem ocupar o microfone</small></span></label></li><li><label><input type="checkbox" data-ck="9"><span class="bx" aria-hidden="true"></span><span><b>Lugar tranquilo</b><small>pelo menos 5 minutos sem interrupção</small></span></label></li></ul></div><div class="ckg"><p class="lbl">PREPARAÇÃO</p><ul><li><label><input type="checkbox" data-ck="10"><span class="bx" aria-hidden="true"></span><span><b>Vídeo 02 · Primeiro acesso assistido</b><small>32 segundos, mostra o passo a passo</small></span></label></li><li><label><input type="checkbox" data-ck="11"><span class="bx" aria-hidden="true"></span><span><b>Ritmo combinado</b><small>4 sessões por semana: warm-up e depois corrida valendo, de 3 a 5 minutos</small></span></label></li><li><label><input type="checkbox" data-ck="12"><span class="bx" aria-hidden="true"></span><span><b>Sei onde pedir ajuda</b><small>formulário de suporte, no capítulo 7</small></span></label></li></ul></div></div>
+  <div class="ckgrid"><div class="ckg"><p class="lbl">CONTA</p><ul><li><label><input type="checkbox" data-ck="1"><span class="bx" aria-hidden="true"></span><span><b>E-mail corporativo confirmado</b><small>é o mesmo e-mail que recebeu o convite</small></span></label></li><li><label><input type="checkbox" data-ck="2"><span class="bx" aria-hidden="true"></span><span><b>Convite da rhapsody recebido</b><small>não chegou? veja também o spam ou lixo eletrônico</small></span></label></li></ul></div><div class="ckg"><p class="lbl">APARELHO</p><ul><li><label><input type="checkbox" data-ck="3"><span class="bx" aria-hidden="true"></span><span><b>App instalado ou link aberto</b><small>celular: App Store ou Google Play · computador: app.rhapsody-tech.run</small></span></label></li><li><label><input type="checkbox" data-ck="4"><span class="bx" aria-hidden="true"></span><span><b>Sistema e navegador atualizados</b><small>evita tela lenta e falhas de áudio</small></span></label></li><li><label><input type="checkbox" data-ck="5"><span class="bx" aria-hidden="true"></span><span><b>Fone com microfone conectado</b><small>melhora o reconhecimento da sua voz</small></span></label></li><li><label><input type="checkbox" data-ck="6"><span class="bx" aria-hidden="true"></span><span><b>Microfone liberado</b><small>aceite quando o aparelho pedir permissão</small></span></label></li></ul></div><div class="ckg"><p class="lbl">AMBIENTE</p><ul><li><label><input type="checkbox" data-ck="7"><span class="bx" aria-hidden="true"></span><span><b>Internet estável</b><small>Wi-Fi ou 4G/5G com bom sinal</small></span></label></li><li><label><input type="checkbox" data-ck="8"><span class="bx" aria-hidden="true"></span><span><b>Apps de chamada fechados</b><small>Teams, Zoom ou WhatsApp podem ocupar o microfone</small></span></label></li><li><label><input type="checkbox" data-ck="9"><span class="bx" aria-hidden="true"></span><span><b>Lugar tranquilo</b><small>pelo menos 5 minutos sem interrupção</small></span></label></li></ul></div><div class="ckg"><p class="lbl">PREPARAÇÃO</p><ul><li class="vid"><label><input type="checkbox" data-ck="10"><span class="bx" aria-hidden="true"></span><span><b>Já assistiu ao vídeo 02 · Primeiro acesso?</b><small>32 segundos, mostra o passo a passo. Marque quando terminar.</small></span></label><button class="ckplay" type="button" data-v="1" aria-label="Assistir ao vídeo 02: Primeiro acesso"><img src="../onboarding/metlife/poster.jpg" alt=""><i></i><em>✓ assistido</em></button></li><li><label><input type="checkbox" data-ck="11"><span class="bx" aria-hidden="true"></span><span><b>Ritmo combinado</b><small>4 sessões por semana: warm-up e depois corrida valendo, de 3 a 5 minutos</small></span></label></li><li><label><input type="checkbox" data-ck="12"><span class="bx" aria-hidden="true"></span><span><b>Sei onde pedir ajuda</b><small>formulário de suporte, no capítulo 7</small></span></label></li></ul></div></div>
   <div class="note okn" id="ckdone" hidden><span class="ic">✓</span><div><b class="t">Tudo pronto!</b>Vá para o <a href="#cap1">capítulo 1</a> e faça o seu primeiro acesso.</div></div>
   <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg"></span></div>
 </section>
@@ -651,6 +667,7 @@ tr:nth-child(even) td{background:#FAFBFD}
     const p = video.play(); if (p && p.catch) p.catch(() => {});
     if (matchMedia("(pointer: coarse)").matches) { try { (video.requestFullscreen ? video.requestFullscreen() : video.webkitEnterFullscreen && video.webkitEnterFullscreen()); } catch (e) {} }
   }));
+  video.addEventListener("ended", () => { if (/primeiro-acesso\.mp4$/.test(video.getAttribute("src") || "")) { const c = document.querySelector('[data-ck="10"]'); if (c && !c.checked) { c.checked = true; c.dispatchEvent(new Event("change")); } } });
   document.getElementById("px").onclick = closeV;
   player.addEventListener("click", e => { if (e.target === player) closeV(); });
 }
