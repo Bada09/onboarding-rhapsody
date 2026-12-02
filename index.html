@@ -296,15 +296,15 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 .ghost2{background:#fff;color:var(--blue);border:1.5px solid #BFD0FF;margin-top:8px}
 @media(max-width:640px){.fgrid{grid-template-columns:minmax(0,1fr)}.prio-pick{grid-template-columns:repeat(2,minmax(0,1fr))}.send{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.dyn,.sdone{animation:none}.send.loading svg{animation:none}}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
-.foot-apps{text-align:center}
-.foot-k{margin:0 0 10px!important;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--cyan)!important}
-.foot-qrs{display:flex;gap:14px;justify-content:center}
-.foot-qrs a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#C9D3EA;font-size:12px;font-weight:600}
-.foot-qrs img{display:block;width:112px;height:112px;background:#fff;border-radius:12px;padding:6px;transition:transform .2s}
-.foot-qrs a:hover img{transform:translateY(-3px)}
-.foot-qrs a:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:12px}
-@media(max-width:640px){.foot{justify-content:center;text-align:center}.foot-apps{width:100%}}
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(24px,5vw,72px)}
+.foot-msg{text-align:center}
+.foot-msg h2{text-wrap:balance}
+.foot-k{margin:16px 0 0!important;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--cyan)!important}
+.fqr{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#C9D3EA;font-size:12px;font-weight:600}
+.fqr img{display:block;width:112px;height:112px;background:#fff;border-radius:12px;padding:6px;transition:transform .2s}
+.fqr:hover img{transform:translateY(-3px)}
+.fqr:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:12px}
+@media(max-width:640px){.foot{grid-template-columns:1fr 1fr;gap:22px 16px}.foot-msg{grid-column:1/-1;grid-row:1}.fqr img{width:104px;height:104px}}
 /* player */
 .player{position:fixed;inset:0;background:rgba(5,10,30,.92);display:none;align-items:center;justify-content:center;z-index:10;padding:2vw}
 .player.on{display:flex}
@@ -642,20 +642,14 @@ footer p{color:#C9D3EA;margin:10px 0 0}
                 <option value="novo">Quero criar um novo use case</option>
               </select></label>
             <label class="fld uc-exist"><span>Nome do use case *</span><input name="uc_nome" data-req placeholder="Ex.: Objeção de preço · Seguro de vida"></label>
-            <label class="fld uc-exist"><span>Persona e nível</span><input name="uc_persona" placeholder="Ex.: Cliente cético · nível difícil"></label>
             <label class="fld uc-exist"><span>Data e hora do treino</span><input name="uc_data" type="datetime-local"></label>
             <label class="fld uc-exist"><span>Idioma do treino</span>
               <select name="uc_idioma"><option>Português</option><option>Inglês</option><option>Espanhol</option><option>Francês</option><option>Italiano</option><option>Alemão</option></select></label>
             <label class="fld uc-exist"><span>Em que momento aconteceu?</span>
               <select name="uc_momento"><option value="">Selecione</option><option>No início da conversa</option><option>No meio da conversa</option><option>No fim da conversa</option><option>No debriefing / feedback</option><option>Antes de começar o treino</option></select></label>
-            <label class="fld uc-exist"><span>Foi warm-up ou corrida valendo?</span>
-              <select name="uc_run"><option value="">Selecione</option><option>Warm-up (aquecimento)</option><option>Corrida valendo</option><option>Não sei</option></select></label>
-            <label class="fld uc-exist full"><span>Competência afetada</span><input name="uc_comp" placeholder="Ex.: escuta ativa, tratamento de objeção, fechamento"></label>
             <label class="fld uc-exist full"><span>O que você esperava × o que aconteceu *</span><textarea name="uc_esperado" data-req rows="3" placeholder="Ex.: Esperava que a persona aceitasse a proposta após a explicação da cobertura, mas ela repetiu a mesma objeção três vezes."></textarea></label>
             <label class="fld uc-exist full"><span>Frase ou trecho da conversa</span><textarea name="uc_trecho" rows="2" placeholder="Copie a frase da persona ou do feedback que gerou a dúvida"></textarea></label>
-            <label class="fld uc-exist"><span>Quantas pessoas foram afetadas?</span>
-              <select name="uc_afetados"><option>Só eu</option><option>Algumas pessoas da equipe</option><option>A equipe inteira</option><option>Várias equipes</option></select></label>
-            <label class="fld uc-exist"><span>Aconteceu mais de uma vez?</span>
+            <label class="fld uc-exist full"><span>Aconteceu mais de uma vez?</span>
               <select name="uc_repete"><option>Não sei</option><option>Sim, sempre acontece</option><option>Sim, às vezes</option><option>Não, foi uma vez</option></select></label>
 
             <label class="fld uc-new full" hidden><span>Objetivo do treino *</span><input name="uc_obj" data-req placeholder="Ex.: preparar corretores para vender o seguro de vida resgatável"></label>
@@ -788,17 +782,13 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 
 <footer>
   <div class="wrap foot">
-    <div>
+    <a class="fqr" href="https://apps.apple.com/br/app/rhapsody/id6502880955"><img src="qr-app-store.png" alt="QR code para baixar a rhapsody na App Store" width="112" height="112"><span>iPhone · App Store</span></a>
+    <div class="foot-msg">
       <h2>Excelência não é talento. <span>É treinamento.</span></h2>
       <p>Inteligência artificial a serviço do talento humano · rhapsody × MetLife</p>
+      <p class="foot-k">ESCANEIE PARA BAIXAR O APP</p>
     </div>
-    <div class="foot-apps">
-      <p class="foot-k">BAIXE O APP</p>
-      <div class="foot-qrs">
-        <a href="https://apps.apple.com/br/app/rhapsody/id6502880955"><img src="qr-app-store.png" alt="QR code para baixar a rhapsody na App Store" width="112" height="112"><span>iPhone · App Store</span></a>
-        <a href="https://play.google.com/store/apps/details?id=com.rhapsody.app"><img src="qr-google-play.png" alt="QR code para baixar a rhapsody no Google Play" width="112" height="112"><span>Android · Google Play</span></a>
-      </div>
-    </div>
+    <a class="fqr" href="https://play.google.com/store/apps/details?id=com.rhapsody.app"><img src="qr-google-play.png" alt="QR code para baixar a rhapsody no Google Play" width="112" height="112"><span>Android · Google Play</span></a>
   </div>
 </footer>
 
