@@ -872,7 +872,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 
   /* ---------- support form ---------- */
   const SUPPORT_TO = "taba.dias@rhapsody.run", SUPPORT_CC = "suporte@rhapsody.run";
-  // Envio direto pelo FormSubmit (ativação enviada só para taba.dias@rhapsody.run). Se falhar, abre o e-mail pronto (mailto).
+  // Envio direto pelo FormSubmit (ativação enviada só para taba.dias@rhapsody.run). Se falhar, mostra um aviso com a opção de enviar pelo e-mail.
   // Quando o suporte estiver ativo, basta trocar SUPPORT_TO e SUPPORT_CC de lugar.
   const SEND_URL = "https://formsubmit.co/ajax/" + SUPPORT_TO;
   const form = document.getElementById("supportForm");
@@ -975,9 +975,11 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       btn.disabled = false; btn.classList.remove("loading"); btn.querySelector("span").textContent = "Enviar para o suporte";
       if (!sent) {
         const url = "mailto:" + SUPPORT_TO + "?cc=" + encodeURIComponent(SUPPORT_CC) + "&subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(text);
-        window.location.href = url;
+        err.innerHTML = 'Não conseguimos enviar agora. Tente de novo em instantes ou <a href="' + url.replace(/"/g, "&quot;") + '">envie pelo seu e-mail</a>.';
+        err.hidden = false;
+        return;
       }
-      finish(ref, !sent);
+      finish(ref, false);
     });
     document.getElementById("snew").addEventListener("click", () => {
       form.reset(); sync(); form.querySelectorAll(".bad").forEach(x => x.classList.remove("bad"));
