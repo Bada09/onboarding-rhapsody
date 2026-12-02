@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding rhapsody · MetLife</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: guia de onboarding da rhapsody para a MetLife, claro e acolhedor, no mesmo estilo do kit de entrega
+   IDEA: o kit de entrega virou um site: cada slide é uma seção que se navega pelo menu
+   PICTURE: a faixa marinho de abertura com o acesso à plataforma e o vídeo de boas-vindas; a biblioteca de vídeos clicável
+   COLOUR and TYPE: marinho #0B2150, azul #1F5BFF, roxo #8A5CF0, rosa #D94AA8, fundo #F4F6FA; Inter
+   LAYOUT: menu fixo, seções em faixas com cartões, uma coluna no celular */
+:root{--navy:#0B2150;--blue:#1F5BFF;--violet:#8A5CF0;--pink:#D94AA8;--cyan:#5EC3F2;--tag:#F1F8FE;--line:#E2E7EE;--muted:#667085;--bg:#F4F6FA;--ok:#12A150}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html,body{margin:0}
+body{font:16px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--navy);background:var(--bg) radial-gradient(#D5DBE6 1px,transparent 1.4px) 0 0/26px 26px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,14px)}
+/* top nav */
+.nav{position:sticky;top:0;z-index:5;background:rgba(11,33,80,.96);backdrop-filter:blur(8px)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.logo{color:#fff;font-weight:800;font-size:22px;letter-spacing:-.01em;text-decoration:none;flex:none}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;color:#C9D3EA;text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:99px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.1);color:#fff;outline:none}
+/* hero */
+.hero{background:var(--navy);color:#fff;border-radius:0 0 28px 28px;padding:clamp(28px,5vw,64px) 0 clamp(30px,5vw,60px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(138,92,240,.45),transparent 65%)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.28em;color:var(--cyan);margin:0 0 12px}
+.hero h1{margin:0;font-size:clamp(34px,5.6vw,60px);line-height:1.04;font-weight:800;letter-spacing:-.02em;text-wrap:balance;max-width:16ch}
+.hero h1 span{color:#A88BFF}
+.hero p.lead{margin:16px 0 0;font-size:clamp(16px,1.8vw,20px);color:#D5DCEA;max-width:58ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;font:700 15px Inter,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px;margin-bottom:4px}
+.toc a{display:block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;color:#fff;text-decoration:none}
+.toc a b{display:block;color:var(--cyan);font-size:13px;letter-spacing:.1em}
+.toc a span{font-weight:700}
+.toc a:hover{background:rgba(255,255,255,.13)}
+/* sections */
+section{padding:clamp(40px,6vw,72px) 0 0}
+.sec-k{font-size:13px;font-weight:700;letter-spacing:.24em;color:var(--blue);margin:0 0 8px}
+h2{margin:0;font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h2 span{color:var(--violet)}
+.sub{margin:10px 0 0;color:var(--muted);font-size:17px;max-width:70ch}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,28px);box-shadow:0 3px 12px rgba(11,33,80,.05)}
+.grid{display:grid;gap:16px;margin-top:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.step{position:relative}
+.num{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;margin-bottom:14px}
+.num.alt{background:linear-gradient(135deg,var(--blue),var(--violet))}
+.step h3,.panel h3{margin:0 0 6px;font-size:18px;line-height:1.25}
+.step p,.panel p{margin:0;color:#3D4A66;font-size:15px}
+.hl{background:var(--navy);color:#fff;border-color:transparent}
+.hl p{color:#C9D3EA}.hl h3{color:#fff}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px}
+.checks li::before{content:"✓";width:24px;height:24px;border-radius:50%;background:#E6F6EC;color:var(--ok);display:grid;place-items:center;font-weight:800;font-size:13px}
+.checks b{display:block}
+.checks small{color:var(--muted);font-size:14px}
+.note{margin-top:16px;background:var(--navy);color:#E4E9F5;border-radius:14px;padding:14px 20px;font-size:15px}
+.note b{color:#fff}.note a{color:var(--cyan)}
+.big{font-size:clamp(34px,4vw,48px);font-weight:800;line-height:1;background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kv{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--muted);margin:0 0 12px}
+ol.list{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:n}
+ol.list li{counter-increment:n;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;font-size:15px}
+ol.list li::before{content:counter(n);width:30px;height:30px;border-radius:50%;background:var(--tag);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:14px}
+.chan h3{font-size:15px;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
+.chan .val{font-size:19px;font-weight:700;word-break:break-word}
+.chan .val a{text-decoration:none}
+.chan a,.chan p,.chan h3{overflow-wrap:anywhere}
+.wide{grid-column:span 2}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:2px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.pri{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.pri i{width:10px;height:10px;border-radius:50%}
+.copy{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px}
+.copy code{background:var(--tag);color:var(--navy);padding:10px 14px;border-radius:10px;font:600 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.copy button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 14px Inter,sans-serif;color:var(--blue);cursor:pointer}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 20px}
+details+details{margin-top:10px}
+summary{cursor:pointer;list-style:none;padding:18px 30px 18px 0;font-weight:700;font-size:16px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:14px;font-size:24px;color:var(--blue);font-weight:500}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:#3D4A66}
+.faqcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:24px}
+.faqcols h3{font-size:14px;letter-spacing:.16em;color:var(--muted);margin:0 0 12px}
+/* videos */
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.card{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;min-height:170px;box-shadow:0 3px 10px rgba(11,33,80,.06);transition:transform .2s,box-shadow .2s}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.play{width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
+.play svg{width:17px;height:17px;margin-left:3px;fill:#fff}
+.tag{background:var(--tag);color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.14em;border-radius:99px;padding:5px 14px}
+.card h3{margin:0;font-size:17px;line-height:1.3;font-weight:700}
+.meta{margin-top:auto;padding-top:14px;font-size:13px;font-style:italic;font-weight:600;color:var(--pink)}
+.card.soon{cursor:default}.card.soon .play{background:#C7D3F5}.card.soon .meta{color:var(--muted)}
+.card.live{cursor:pointer;border-color:#BFD0FF}
+.card.live:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(31,91,255,.18)}
+.card.live:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.card.live .play{animation:pulse 2.2s infinite}
+.card.live .meta::after{content:"  ·  Regarder en plein écran";color:var(--blue);font-style:normal}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,91,255,.45)}70%{box-shadow:0 0 0 12px rgba(31,91,255,0)}100%{box-shadow:0 0 0 0 rgba(31,91,255,0)}}
+/* footer */
+footer{margin-top:clamp(48px,7vw,84px);background:var(--navy);color:#fff;padding:clamp(34px,5vw,56px) 0}
+footer h2{color:#fff}footer h2 span{color:#A88BFF}
+footer p{color:#C9D3EA;margin:10px 0 0}
+.vfeat{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center;margin-top:24px;background:#fff;border:1px solid #BFD0FF;border-radius:20px;padding:clamp(12px,1.6vw,18px);box-shadow:0 6px 22px rgba(31,91,255,.10);transition:transform .2s,box-shadow .2s;width:100%}
+.vfeat:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(31,91,255,.2)}
+.vfeat:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.thumb{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:var(--navy)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,10,30,.55))}
+.bigplay{position:absolute;z-index:1;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,255,255,.18)}
+.bigplay svg{width:24px;height:24px;margin-left:4px;fill:#fff}
+.dur{position:absolute;z-index:1;right:12px;bottom:10px;color:#fff;font-size:13px;font-weight:700;background:rgba(5,10,30,.6);padding:3px 10px;border-radius:99px}
+.vtxt{display:block;padding-right:clamp(0px,2vw,20px)}
+.vtxt .kv{display:block}
+.vtxt strong{display:block;font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin-bottom:8px}
+.vtxt span.d{display:block;color:#3D4A66;font-size:15px}
+.vtxt .go{display:inline-block;margin-top:14px;color:var(--blue);font-weight:700;font-size:15px}
+.hero .vfeat{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);box-shadow:none;color:#fff}
+.hero .vfeat .vtxt span.d{color:#C9D3EA}.hero .vfeat .kv{color:var(--cyan)}.hero .vfeat .go{color:#fff}
+.card .vthumb{display:block;width:calc(100% + 36px);margin:-18px -18px 14px;aspect-ratio:16/9;object-fit:cover;border-radius:13px 13px 0 0}
+@media(max-width:760px){.vfeat{grid-template-columns:minmax(0,1fr)}.vtxt{padding:0 6px 8px}}
+@media(prefers-reduced-motion:reduce){.vfeat{transition:none}}
+
+/* layout helpers */
+.split{display:grid;gap:16px;margin-top:24px}
+.split>.vfeat{margin-top:0}
+.split>.grid{margin-top:0}
+.chancol{display:grid;gap:16px}
+.prio{margin-top:0}
+.steprows{display:grid;gap:10px}
+.steprows .step{display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:center;padding:14px 18px}
+.steprows .step .num{grid-row:span 2;margin:0}
+.steprows .step h3{margin:0;font-size:17px}
+.steprows .step p{grid-column:2}
+.vstack{grid-template-columns:minmax(0,1fr)!important;gap:14px;align-content:start}
+.vstack .vtxt{padding:0 6px 6px}
+.vstack .vtxt strong{font-size:clamp(20px,1.9vw,24px)}
+.hero-grid{display:grid;gap:28px}
+@media(min-width:1001px){
+  section{padding-top:56px}
+  .hero{padding:40px 0 44px}
+  .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:44px}
+  .hero .toc{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+  .hero .toc a{padding:10px 14px}
+  .hero .vfeat{margin-top:0}
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start;gap:20px}
+  .split.hd{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .steps2 .step{padding:18px 20px}
+  .steps2 .num{width:38px;height:38px;font-size:15px;margin-bottom:10px}
+  .chancol{gap:12px}
+  .chancol .chan{padding:16px 20px}
+  .chancol .chan h3{margin-bottom:6px}
+  .chancol .chan p[style]{margin-top:4px!important}
+  .prio td{padding:12px}
+  #problemas td{padding:11px 12px}
+  #problemas th{padding:8px 12px}
+  details summary{padding:14px 30px 14px 0}
+  summary::after{top:10px}
+}
+@media(min-width:1001px) and (max-height:1000px){
+  section{padding-top:40px}
+  h2{font-size:32px}
+  .sub{font-size:16px;margin-top:6px}
+  .grid,.split{margin-top:18px}
+  .hero h1{font-size:46px}
+  .hero{padding:30px 0 34px}
+  .note{padding:11px 18px;margin-top:12px}
+  .panel{padding:18px 20px}
+  .steprows .step{padding:11px 16px}
+  .steprows .step .num{width:38px;height:38px;font-size:15px}
+  .big{font-size:34px}
+}
+.rcol{display:grid;gap:12px}
+.before .checks{gap:10px 16px}
+@media(min-width:1001px){
+  .steprows .step p{font-size:14px}
+  .ritmo-row .panel{padding:16px 20px}
+}
+@media(min-width:1001px) and (max-height:1000px){
+  .vstack .vtxt span.d{display:none}
+  .vstack .vtxt .go{margin-top:6px}
+  .vstack .vtxt strong{margin-bottom:0}
+  .steprows{gap:8px}
+  .steprows .step{padding:9px 16px}
+  .steprows .step .num{width:34px;height:34px;font-size:14px}
+  .before{padding:14px 18px}
+  .before .kv{margin-bottom:8px}
+  .before small{font-size:13px}
+}
+.dicas{margin-top:12px}
+@media(min-width:1001px) and (max-height:1000px){.ritmo{padding:14px 18px}.dicas{padding:14px 18px}.dicas .kv{margin-bottom:8px}}
+.lcol{display:grid;gap:12px;align-content:start}.lcol .vfeat{margin-top:0}.lcol .dicas{margin-top:0}
+.ritmo .big{font-size:clamp(28px,2.6vw,36px)}@media(min-width:1001px){.ritmo .big{white-space:nowrap}}
+@media(min-width:1001px){.vstack .thumb{width:100%;max-width:calc(40vh*16/9);margin:0 auto}}
+@media(min-width:1001px) and (max-height:1000px){
+  .vstack .thumb{max-width:calc(34vh*16/9)}
+  .dicas .checks{gap:6px}.dicas li{font-size:14px}
+  .rcol{gap:10px}
+}
+.qrs{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 16px}
+.qrs figure{margin:0;background:var(--tag);border-radius:12px;padding:10px 10px 8px;text-align:center}
+.qrs img{display:block;width:132px;height:132px;background:#fff;border-radius:6px}
+.qrs figcaption{font-size:12px;font-weight:700;color:var(--muted);margin-top:6px}
+.qr{text-decoration:none}@media(max-width:640px){.qrs img{width:104px!important;height:104px!important}.qrs{gap:10px}}.qr:hover figure{outline:2px solid var(--blue)}.qr:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:12px}
+.manual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.chap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 12px;box-shadow:0 3px 12px rgba(11,33,80,.05)}
+.chap-t{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);font-weight:800;font-size:17px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.cn{width:34px;height:34px;flex:none;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;display:grid;place-items:center;font-size:16px}
+.chap ol{list-style:none;margin:0;padding:0}
+.chap li a{display:flex;align-items:baseline;gap:8px;padding:6px 0;text-decoration:none;color:#3D4A66;font-size:14.5px}
+.chap li a:hover .st,.chap li a:focus-visible .st{color:var(--blue);text-decoration:underline}
+.chap a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.sn{flex:none;min-width:28px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.ldr{flex:1;min-width:12px;border-bottom:2px dotted #C9D3EA;transform:translateY(-4px)}
+.pg{flex:none;color:var(--blue);font-weight:700}
+.chap-t:hover span:last-child{color:var(--blue)}
+@media(max-width:1000px){.manual{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.manual{grid-template-columns:minmax(0,1fr)}}
+:target{scroll-margin-top:76px}
+.rsteps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.rsteps li{font-size:14.5px;color:#3D4A66;padding-left:14px;border-left:3px solid #D9CCFF}
+.rsteps b{color:var(--navy)}
+.logo img{display:block;height:35px;width:auto;border-radius:7px}
+.hero-logo{display:block;width:clamp(170px,18vw,240px);height:auto;margin:0 0 22px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+/* support form */
+.sform [hidden]{display:none!important}
+.sform{margin-top:28px;border-radius:22px;padding:2px;background:linear-gradient(135deg,var(--blue),var(--violet) 55%,var(--pink));box-shadow:0 18px 40px rgba(31,91,255,.18)}
+.sform>*{background:#fff}
+.sform-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:flex-end;padding:clamp(18px,2.6vw,30px);border-radius:20px 20px 0 0;background:var(--navy) radial-gradient(circle at 90% -20%,rgba(138,92,240,.55),transparent 55%);color:#fff}
+.sform-k{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--cyan)}
+.sform-head h3{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.15}
+.sform-head p{margin:6px 0 0;color:#C9D3EA;font-size:15px;max-width:52ch}
+.sform-steps{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.sform-steps li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#9FB0D6;padding:6px 12px 6px 6px;border-radius:99px;background:rgba(255,255,255,.07);transition:background .3s,color .3s}
+.sform-steps li span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:12px}
+.sform-steps li.on{color:#fff;background:rgba(94,195,242,.18)}
+.sform-steps li.on span{background:var(--cyan);color:var(--navy)}
+.sform-steps li.done span{background:#12A150;color:#fff}
+#supportForm{padding:clamp(16px,2.6vw,30px);border-radius:0 0 20px 20px}
+.fs{border:0;margin:0 0 22px;padding:0;min-width:0}
+.fs legend{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:12px;padding:0}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld.full{grid-column:1/-1}
+.fld>span{font-size:13.5px;font-weight:600;color:var(--navy)}
+.fld input,.fld select,.fld textarea{font:15px Inter,system-ui,sans-serif;color:var(--navy);background:#F7F9FD;border:1.5px solid #DCE3EE;border-radius:12px;padding:11px 13px;min-height:46px;width:100%;transition:border-color .2s,box-shadow .2s,background .2s}
+.fld textarea{resize:vertical;line-height:1.45}
+.fld select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F5BFF' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;cursor:pointer}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--blue);background-color:#fff;box-shadow:0 0 0 4px rgba(31,91,255,.14)}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#D92D20;box-shadow:0 0 0 4px rgba(217,45,32,.1)}
+.fld input::placeholder,.fld textarea::placeholder{color:#98A2B3}
+.prio-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.prio-pick label{position:relative;display:flex;flex-direction:column;gap:2px;padding:10px 12px 10px 30px;border:1.5px solid #DCE3EE;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px;background:#F7F9FD;transition:border-color .2s,background .2s}
+.prio-pick label i{position:absolute;left:12px;top:15px;width:10px;height:10px;border-radius:50%}
+.prio-pick small{font-weight:500;color:var(--muted);font-size:12px}
+.prio-pick input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}.prio-pick label{min-width:0;overflow-wrap:anywhere}
+.prio-pick label:has(input:checked){border-color:var(--blue);background:#EEF3FF;box-shadow:0 0 0 3px rgba(31,91,255,.12)}
+.prio-pick label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.dyn{margin-bottom:14px;animation:dynIn .35s ease}
+@keyframes dynIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dyn-tip{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,#EEF3FF,#F4EEFF);color:#3D4A66;font-size:14.5px;border-left:3px solid var(--violet)}
+.subj{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--muted);font-weight:600}
+.subj code{background:var(--tag);color:var(--navy);padding:8px 12px;border-radius:10px;font:600 13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.sform-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-top:18px;border-top:1px solid var(--line)}
+.sform-note{margin:0;font-size:13px;color:var(--muted);max-width:56ch}
+.send{background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:0 8px 20px rgba(31,91,255,.3)}
+.send svg{width:18px;height:18px;fill:#fff}
+.send[disabled]{opacity:.7;cursor:progress}
+.send.loading svg{animation:fly 1s ease-in-out infinite}
+@keyframes fly{50%{transform:translate(3px,-3px)}}
+.ferr{margin:12px 0 0;color:#B42318;font-size:14px;font-weight:600}
+.sdone{padding:clamp(28px,4vw,48px) clamp(18px,3vw,36px);border-radius:0 0 20px 20px;text-align:center;animation:dynIn .4s ease}
+.sdone:focus{outline:none}
+.sdone-ic{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#12A150,#5EC3F2);box-shadow:0 0 0 10px rgba(18,161,80,.1)}
+.sdone-ic svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sdone h3{margin:0 0 8px;font-size:26px}
+.sdone p{margin:0 auto 10px;max-width:52ch;color:#3D4A66}
+.sdone-ref{font-size:14px}
+.sdone-mail{background:#FFF7E6;border-radius:12px;padding:10px 14px;font-size:14px}
+.ghost2{background:#fff;color:var(--blue);border:1.5px solid #BFD0FF;margin-top:8px}
+@media(max-width:640px){.fgrid{grid-template-columns:minmax(0,1fr)}.prio-pick{grid-template-columns:repeat(2,minmax(0,1fr))}.send{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.dyn,.sdone{animation:none}.send.loading svg{animation:none}}
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(24px,5vw,72px)}
+.foot-msg{text-align:center}
+.foot-msg h2{text-wrap:balance}
+.foot-k{margin:16px 0 0!important;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--cyan)!important}
+.fqr{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#C9D3EA;font-size:12px;font-weight:600}
+.fqr img{display:block;width:112px;height:112px;background:#fff;border-radius:12px;padding:6px;transition:transform .2s}
+.fqr:hover img{transform:translateY(-3px)}
+.fqr:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:12px}
+@media(max-width:640px){.foot{grid-template-columns:1fr 1fr;gap:22px 16px}.foot-msg{grid-column:1/-1;grid-row:1}.fqr img{width:104px;height:104px}}
+/* mobile menu */
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:none}
+.burger span{display:block;width:22px;height:2.5px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.burger:focus-visible,.drawer a:focus-visible,.drawer-x:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.scrim{position:fixed;inset:0;z-index:8;background:rgba(5,10,30,.55);backdrop-filter:blur(2px);opacity:0;transition:opacity .25s}
+.scrim.on{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:9;width:min(84vw,330px);background:var(--navy);color:#fff;padding:16px 18px 24px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 40px rgba(0,0,0,.3);visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.drawer-top img{height:35px;width:auto;border-radius:7px}
+.drawer-x{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer}
+.drawer-k{margin:4px 0 6px;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--cyan)}
+.drawer-links{display:flex;flex-direction:column;gap:2px}
+.drawer-links a{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 10px;border-radius:12px;color:#E4E9F5;text-decoration:none;font-weight:600;font-size:16px}
+.drawer-links a:hover,.drawer-links a.cur{background:rgba(255,255,255,.08);color:#fff}
+.drawer-links b{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:13px;background:rgba(255,255,255,.1);color:var(--cyan)}
+.drawer-cta{margin-top:14px;justify-content:center}
+@media(max-width:900px){.nav .links{display:none}.burger{display:flex}}
+@media(min-width:901px){.drawer,.scrim{display:none!important}}
+@media(prefers-reduced-motion:reduce){.drawer,.scrim,.burger span{transition:none}}
+.supinfo .sv{margin:0 0 6px!important;font-weight:700;font-size:17px;color:var(--navy)}
+.supinfo .panel p{font-size:14.5px}
+.list.tight{gap:8px}.list.tight li{font-size:14.5px}
+.foot-v{margin:10px 0 0!important;font-size:11px;color:#6F80A8!important}
+.langs{display:flex;gap:2px;margin-left:auto;flex:none;background:rgba(255,255,255,.08);border-radius:99px;padding:3px}
+.langs a{color:#C9D3EA;font-size:12px;font-weight:700;letter-spacing:.04em;padding:7px 10px;border-radius:99px;text-decoration:none;line-height:1}
+.langs a:hover{color:#fff}
+.langs a[aria-current]{background:#fff;color:var(--navy)}
+.langs a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.burger{margin-left:8px!important}
+.drawer-langs{margin:16px 0 0;align-self:flex-start}
+video::cue{background:rgba(5,10,30,.78);color:#fff;font-family:Inter,system-ui,sans-serif;font-size:1.05em;line-height:1.35}
+/* player */
+.rot{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:24px;background:rgba(5,10,30,.82);backdrop-filter:blur(3px)}
+.rot[hidden]{display:none}
+.rot-card{background:#fff;color:var(--navy);border-radius:20px;padding:26px 22px 22px;max-width:320px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.rot-ic{width:76px;height:76px;margin:0 auto 6px;display:block;fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:rotPhone 2.2s ease-in-out infinite;transform-origin:32px 26px}
+.rot-ic rect{fill:#EEF3FF}.rot-ic circle{fill:var(--blue);stroke:none}
+@keyframes rotPhone{0%,20%{transform:rotate(0)}50%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.rot-t{margin:0 0 6px;font-size:21px;font-weight:800}
+.rot-s{margin:0 0 18px;font-size:15px;color:#3D4A66}
+.rot .btn{width:100%;justify-content:center}
+@media(prefers-reduced-motion:reduce){.rot-ic{animation:none;transform:rotate(-90deg)}}
+.player{position:fixed;inset:0;background:rgba(5,10,30,.92);display:none;align-items:center;justify-content:center;z-index:10;padding:2vw}
+.player.on{display:flex}
+.player video{width:min(100%,calc(96vh*16/9));max-height:96vh;background:#000;border-radius:10px}
+.player video:fullscreen{border-radius:0}
+.msg{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);margin:0;background:#fff;color:var(--navy);padding:10px 16px;border-radius:10px;font-size:15px;max-width:90vw;text-align:center}
+.close{position:absolute;z-index:4;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
+.close:focus-visible{outline:3px solid #fff}
+@media(max-width:1000px){.g4,.g5,.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g2,.g3,.g4,.g5,.vgrid,.faqcols{grid-template-columns:minmax(0,1fr)}.toc{gap:8px}.toc a{padding:10px 12px;font-size:14px}.nav .wrap{gap:12px}.card{min-height:0}.wide{grid-column:auto}.chan h3{letter-spacing:.08em}
+  .stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:700}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card.live .play{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="rhapsody, accueil"><img src="onboarding/metlife/logo-rhapsody.png" alt="rhapsody" width="106" height="35"></a>
+    <div class="links">
+      <a href="#indice">Sommaire</a>
+      <a href="#primeiros-passos">Premiers pas</a>
+      <a href="#como-treinar">S'entraîner</a>
+      <a href="#gestores">Managers et formation</a>
+      <a href="#faq">FAQ</a>
+      <a href="#problemas">Problèmes</a>
+      <a href="#videos">Vidéos</a>
+      <a href="#help-desk">Support</a>
+    </div>
+    <div class="langs" role="navigation" aria-label="Langue"><a href="index.html" hreflang="pt">PT</a><a href="index-en.html" hreflang="en">EN</a><a href="index-fr.html" hreflang="fr" aria-current="page">FR</a></div>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-top">
+    <img src="onboarding/metlife/logo-rhapsody.png" alt="rhapsody" width="106" height="35">
+    <button class="drawer-x" id="drawerX" type="button" aria-label="Fermer le menu">×</button>
+  </div>
+  <p class="drawer-k">THÈMES</p>
+  <nav class="drawer-links" aria-label="Thèmes">
+    <a href="#indice"><b>≡</b>Sommaire</a>
+    <a href="#primeiros-passos"><b>1</b>Premiers pas</a>
+    <a href="#como-treinar"><b>2</b>S'entraîner</a>
+    <a href="#gestores"><b>3</b>Managers et formation</a>
+    <a href="#faq"><b>4</b>Questions fréquentes</a>
+    <a href="#problemas"><b>5</b>Résolution des problèmes</a>
+    <a href="#videos"><b>6</b>Vidéothèque</a>
+    <a href="#help-desk"><b>7</b>Support</a>
+  </nav>
+  <div class="langs drawer-langs" role="navigation" aria-label="Langue"><a href="index.html" hreflang="pt">PT</a><a href="index-en.html" hreflang="en">EN</a><a href="index-fr.html" hreflang="fr" aria-current="page">FR</a></div>
+  <a class="btn primary drawer-cta" href="https://app.rhapsody-tech.run/pt/home">Accéder à la plateforme</a>
+</aside>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-grid"><div class="hero-main">
+    <img class="hero-logo" src="onboarding/metlife/logo-rhapsody.png" alt="rhapsody" width="640" height="212">
+    <p class="kicker">KIT DE LANCEMENT · METLIFE</p>
+    <h1>Tout pour utiliser rhapsody <span>au quotidien</span></h1>
+    <p class="lead">Un guide rapide pour les conseillers, les managers et la formation : comment s'entraîner, où demander de l'aide et comment résoudre les problèmes les plus courants.</p>
+    <div class="cta">
+      <a class="btn primary" href="#indice">Voir le sommaire du manuel</a>
+    </div>
+
+    </div>
+    <button class="vfeat vstack" type="button" data-video="0" aria-label="Regarder la vidéo 01 : Bienvenue sur rhapsody">
+    <span class="thumb"><img src="onboarding/metlife/poster-bem-vindo.jpg" alt="" loading="lazy"><span class="bigplay"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg></span><span class="dur">2m09s</span></span>
+    <span class="vtxt"><span class="kv">VIDÉO 01</span><strong>Bienvenue sur rhapsody</strong><span class="d">Qui nous sommes, ce que nous mesurons, la Use Case Factory et ce qui arrive. Commencez ici.</span><span class="go">Regarder en plein écran →</span></span>
+  </button>
+  </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="indice">
+  <p class="sec-k">MODE D'EMPLOI</p>
+  <h2>Sommaire : <span>trouvez ce qu'il vous faut</span></h2>
+  <p class="sub">Touchez un chapitre ou un sujet pour y accéder directement.</p>
+  <nav class="manual" aria-label="Sommaire du manuel">
+    <div class="chap"><a class="chap-t" href="#primeiros-passos"><span class="cn">1</span><span>Première connexion</span></a><ol>
+      <li><a href="#v-acesso"><span class="sn">1.1</span><span class="st">Vidéo : première connexion (32 s)</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#passos"><span class="sn">1.2</span><span class="st">Les 4 étapes de la première connexion</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#antes"><span class="sn">1.3</span><span class="st">Avant de commencer</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+    </ol></div>
+    <div class="chap"><a class="chap-t" href="#como-treinar"><span class="cn">2</span><span>S'entraîner</span></a><ol>
+      <li><a href="#v-treino"><span class="sn">2.1</span><span class="st">Vidéo : votre premier entraînement (1 min 21)</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#etapas"><span class="sn">2.2</span><span class="st">Les 5 étapes d'un entraînement (RUN)</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#ritmo"><span class="sn">2.3</span><span class="st">Rythme recommandé</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#dicas"><span class="sn">2.4</span><span class="st">Conseils pour bien s'entraîner</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+    </ol></div>
+    <div class="chap"><a class="chap-t" href="#gestores"><span class="cn">3</span><span>Managers et formation</span></a><ol>
+      <li><a href="#painel"><span class="sn">3.1</span><span class="st">Tableau de bord manager</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#factory"><span class="sn">3.2</span><span class="st">Use Case Factory</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#ritual"><span class="sn">3.3</span><span class="st">Rituel hebdomadaire et accès</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+    </ol></div>
+    <div class="chap"><a class="chap-t" href="#faq"><span class="cn">4</span><span>Questions fréquentes</span></a><ol>
+      <li><a href="#instalar"><span class="sn">4.1</span><span class="st">Installer l'application (QR codes)</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#faq-corretores"><span class="sn">4.2</span><span class="st">Questions des conseillers</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#faq-gestores"><span class="sn">4.3</span><span class="st">Questions des managers et de la formation</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+    </ol></div>
+    <div class="chap"><a class="chap-t" href="#problemas"><span class="cn">5</span><span>Résolution des problèmes</span></a><ol>
+      <li><a href="#problemas"><span class="sn">5.1</span><span class="st">Problèmes courants et solutions</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+    </ol></div>
+    <div class="chap"><a class="chap-t" href="#videos"><span class="cn">6</span><span>Vidéothèque</span></a><ol>
+      <li><a href="#videos"><span class="sn">6.1</span><span class="st">Tous les tutoriels vidéo</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+    </ol></div>
+    <div class="chap"><a class="chap-t" href="#help-desk"><span class="cn">7</span><span>Support</span></a><ol>
+      <li><a href="#formulario"><span class="sn">7.1</span><span class="st">Formulaire de support</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#horario"><span class="sn">7.2</span><span class="st">Horaires du support</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#niveis"><span class="sn">7.3</span><span class="st">Le parcours de votre demande</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#canais"><span class="sn">7.4</span><span class="st">Cas critiques</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+    </ol></div>
+  </nav>
+</section>
+
+<section id="primeiros-passos">
+  <p class="sec-k">CHAPITRE 1 · PREMIÈRE CONNEXION</p>
+  <h2>En 4 étapes, le conseiller <span>commence à s'entraîner</span></h2>
+  <p class="sub">La première connexion ne prend que quelques minutes. Ensuite, il suffit de choisir un use case et de pratiquer.</p>
+  <div class="split">
+  <button id="v-acesso" class="vfeat vstack" type="button" data-video="1" aria-label="Regarder la vidéo 02 : Première connexion">
+    <span class="thumb"><img src="onboarding/metlife/poster.jpg" alt="" loading="lazy"><span class="bigplay"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg></span><span class="dur">32s</span></span>
+    <span class="vtxt"><span class="kv">VIDÉO 02</span><strong>Première connexion</strong><span class="d">De l'invitation au code de vérification : découvrez comment vous connecter sur mobile ou sur ordinateur.</span><span class="go">Regarder en plein écran →</span></span>
+  </button>
+  <div class="rcol">
+  <div class="steprows" id="passos">
+    <article class="panel step"><div class="num">1</div><h3>Recevez l'invitation</h3><p>Le conseiller reçoit un e-mail de rhapsody avec le lien d'accès.</p></article>
+    <article class="panel step"><div class="num">2</div><h3>Connectez-vous à la plateforme</h3><p>Sur mobile ou sur ordinateur, avec votre e-mail professionnel enregistré. Un code de vérification arrive par e-mail.</p></article>
+    <article class="panel step"><div class="num">3</div><h3>Autorisez le micro</h3><p>Autorisez l'accès au micro lorsque l'appareil le demande. Avec des écouteurs, le son est meilleur.</p></article>
+    <article class="panel step"><div class="num">4</div><h3>Faites votre premier entraînement</h3><p>Choisissez un use case et parlez à voix haute avec le persona IA.</p></article>
+  </div>
+  <div class="panel before" id="antes">
+    <p class="kv">AVANT DE COMMENCER</p>
+    <ul class="checks g2 grid" style="margin-top:0">
+      <li><span><b>Appareil à jour</b><small>mobile ou ordinateur avec un système à jour</small></span></li>
+      <li><span><b>Écouteurs avec micro</b><small>améliore la reconnaissance vocale</small></span></li>
+      <li><span><b>Internet stable</b><small>Wi-Fi ou 4G avec un bon signal</small></span></li>
+      <li><span><b>Endroit calme</b><small>au moins 5 minutes sans interruption</small></span></li>
+    </ul>
+  </div>
+  </div>
+  </div>
+  <p class="note">Vous n'avez pas reçu l'invitation ou vous n'arrivez pas à vous connecter ? Consultez la <a href="#problemas">résolution des problèmes</a> ou utilisez le <a href="#formulario">formulaire de support</a>.</p>
+</section>
+
+<section id="como-treinar">
+  <p class="sec-k">CHAPITRE 2 · S'ENTRAÎNER</p>
+  <h2>Pratiquez, recevez un feedback <span>et recommencez</span></h2>
+  <p class="sub">Chaque entraînement (RUN) est une conversation vocale avec un persona IA, suivie d'un feedback immédiat par compétence.</p>
+  <div class="split">
+  <div class="lcol">
+  <button id="v-treino" class="vfeat vstack" type="button" data-video="2" aria-label="Regarder la vidéo 03 : Votre premier entraînement">
+    <span class="thumb"><img src="onboarding/metlife/poster-primeiro-treino.jpg" alt="" loading="lazy"><span class="bigplay"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg></span><span class="dur">1m21s</span></span>
+    <span class="vtxt"><span class="kv">VIDÉO 03</span><strong>Votre premier entraînement</strong><span class="d">Choisissez le cas, définissez le persona, parlez à voix haute et recevez le debriefing.</span><span class="go">Regarder en plein écran →</span></span>
+  </button>
+  <div class="panel dicas" id="dicas">
+    <p class="kv">CONSEILS POUR BIEN S'ENTRAÎNER</p>
+    <ul class="checks" style="margin-top:0">
+      <li><span>Répondez comme vous le feriez avec un vrai client, sans texte appris par cœur.</span></li>
+      <li><span>Lisez le feedback et appliquez un point lors du prochain entraînement.</span></li>
+      <li><span>Augmentez le niveau de difficulté quand votre score se stabilise.</span></li>
+    </ul>
+  </div>
+  </div>
+  <div class="rcol">
+  <div class="steprows" id="etapas">
+    <article class="panel step"><div class="num alt">01</div><h3>Choisissez le use case</h3><p>Une vraie situation de vente d'assurance.</p></article>
+    <article class="panel step"><div class="num alt">02</div><h3>Choisissez le persona</h3><p>Profil et niveau de difficulté du client.</p></article>
+    <article class="panel step"><div class="num alt">03</div><h3>Parlez à voix haute</h3><p>Parlez comme avec un vrai client.</p></article>
+    <article class="panel step hl"><div class="num">04</div><h3>Feedback et score</h3><p>Points forts et axes d'amélioration, par compétence.</p></article>
+    <article class="panel step"><div class="num alt">05</div><h3>Recommencez et progressez</h3><p>Autant de fois que vous voulez ; votre progression est enregistrée.</p></article>
+  </div>
+  <article class="panel ritmo" id="ritmo">
+    <p class="kv">RYTHME RECOMMANDÉ</p>
+    <div class="big">4 séances par semaine</div>
+    <p style="margin-top:6px">À chaque séance, pratiquez <b>deux fois</b>, toujours dans cet ordre :</p>
+    <ul class="rsteps">
+      <li><b>1er · Warm-up (échauffement) :</b> une première conversation pour échauffer la voix et trouver le rythme.</li>
+      <li><b>2e · Run qui compte :</b> la conversation prise en compte dans votre analyse.</li>
+      <li><b>Durée :</b> au moins 3 minutes de conversation ; l'idéal est 5 minutes, pour une analyse plus complète.</li>
+    </ul>
+    <p style="margin-top:8px;font-size:14px">Suivez cette séquence à chaque utilisation de rhapsody : c'est ainsi que vous obtenez les meilleurs résultats.</p>
+  </article>
+  </div>
+  </div>
+
+</section>
+
+<section id="gestores">
+  <p class="sec-k">CHAPITRE 3 · MANAGERS ET FORMATION</p>
+  <h2>Suivez la progression et <span>créez des use cases</span></h2>
+  <p class="sub">Le tableau de bord montre qui s'entraîne et comment chacun progresse ; la Use Case Factory permet à l'équipe formation de créer et d'ajuster les entraînements.</p>
+  <div class="grid g2">
+    <article class="panel" id="painel">
+      <p class="kv">SUIVRE</p>
+      <h3 style="font-size:22px;margin-bottom:16px">Tableau de bord manager</h3>
+      <ol class="list">
+        <li>Utilisation par conseiller, équipe et agence</li>
+        <li>Score et progression par compétence</li>
+        <li>Cartographie des compétences de l'équipe</li>
+        <li>Qui ne s'est pas encore entraîné sur la période</li>
+      </ol>
+    </article>
+    <article class="panel" id="factory" style="border-color:#BFD0FF">
+      <p class="kv">CRÉER ET AJUSTER</p>
+      <h3 style="font-size:22px;margin-bottom:16px">Use Case Factory</h3>
+      <ol class="list">
+        <li>Décrivez la situation et joignez des documents</li>
+        <li>Définissez personas, objectif et évaluation</li>
+        <li>Testez la conversation et publiez</li>
+        <li>Ajustez quand une nouvelle objection apparaît</li>
+      </ol>
+    </article>
+  </div>
+  <p class="note" id="ritual"><b>Rituel suggéré :</b> 15 minutes par semaine avec l'équipe pour consulter le tableau de bord, célébrer les progrès et choisir la compétence de la semaine. Pour un accès manager ou créateur à la Use Case Factory, faites la demande via le <a href="#formulario">formulaire de support</a>, sujet « Ajouter ou retirer des utilisateurs ».</p>
+</section>
+
+<section id="faq">
+  <p class="sec-k">CHAPITRE 4 · QUESTIONS FRÉQUENTES</p>
+  <h2>Questions <span>fréquentes</span></h2>
+  <div class="faqcols">
+    <div>
+      <h3 id="faq-corretores">CONSEILLERS</h3>
+      <details id="instalar"><summary>Dois-je installer quelque chose ?</summary><p><b>Sur mobile :</b> ouvrez la boutique d'applications de votre téléphone (App Store ou Google Play) et recherchez <b>rhapsody</b>. Vous y trouverez notre application. Vous pouvez aussi scanner les QR codes ci-dessous avec l'appareil photo (ou les toucher si vous êtes déjà sur mobile).</p>
+        <div class="qrs">
+          <a class="qr" href="https://apps.apple.com/br/app/rhapsody/id6502880955"><figure><img src="onboarding/metlife/qr-app-store.png" alt="QR code pour télécharger rhapsody sur l&#x27;App Store"><figcaption>iPhone · App Store</figcaption></figure></a>
+          <a class="qr" href="https://play.google.com/store/apps/details?id=com.rhapsody.app"><figure><img src="onboarding/metlife/qr-google-play.png" alt="QR code pour télécharger rhapsody sur Google Play"><figcaption>Android · Google Play</figcaption></figure></a>
+        </div>
+        <p><b>Sur ordinateur :</b> rien à installer. Connectez-vous directement via le lien <a href="https://app.rhapsody-tech.run/pt/home">app.rhapsody-tech.run/pt/home</a>.</p></details>
+      <details><summary>Combien de temps dure un entraînement ?</summary><p>Chaque conversation doit durer au moins 3 minutes ; l'idéal est 5 minutes, pour une analyse plus complète. Nous recommandons 4 séances par semaine. À chaque séance, pratiquez deux fois : d'abord le warm-up (échauffement), puis le run qui compte pour votre analyse.</p></details>
+      <details><summary>Puis-je refaire le même use case ?</summary><p>Oui, autant de fois que vous voulez. Chaque répétition génère un nouveau feedback et montre votre progression.</p></details>
+      <details><summary>Le persona est-il toujours le même ?</summary><p>Non. Le profil, l'humeur et le niveau de difficulté varient, comme avec de vrais clients.</p></details>
+      <details><summary>Dans quelles langues puis-je m'entraîner ?</summary><p>Portugais, anglais, français, espagnol, italien et allemand.</p></details>
+      <details><summary>Est-ce que ça fonctionne en dehors des heures de bureau ?</summary><p>Oui, la plateforme est disponible 24 h/24. Le help desk répond du lundi au vendredi, de 9 h à 18 h (heure de Brasília).</p></details>
+    </div>
+    <div>
+      <h3 id="faq-gestores">MANAGERS ET FORMATION</h3>
+      <details><summary>Qui voit les résultats des entraînements ?</summary><p>Les managers et la formation voient l'utilisation, les scores et la progression par compétence dans le tableau de bord, selon les profils d'accès définis lors du paramétrage.</p></details>
+      <details><summary>Comment ajouter un nouveau conseiller ?</summary><p>Via le <a href="#formulario">formulaire de support</a>, sujet « Ajouter ou retirer des utilisateurs », avec le nom et l'e-mail professionnel. Le conseiller reçoit l'invitation d'accès par e-mail.</p></details>
+      <details><summary>Qui peut créer des use cases ?</summary><p>Dans la Use Case Factory, l'équipe formation disposant d'un accès créateur. Dans le modèle à la carte, la demande est adressée au responsable de compte.</p></details>
+      <details><summary>Combien de temps faut-il pour créer un use case ?</summary><p>Dans la Use Case Factory, 1 à 2 heures, en dialoguant avec l'agent IA, avec un test avant publication.</p></details>
+      <details><summary>Les données sont-elles protégées ?</summary><p>La plateforme fonctionne dans le cloud (AWS) et le traitement des données respecte la LGPD brésilienne, comme prévu lors du paramétrage.</p></details>
+      <details><summary>Et si un feedback semble erroné ?</summary><p>Envoyez-le via le <a href="#formulario">formulaire de support</a>, sujet « Use case », option « L'évaluation ou le feedback semble erroné ». L'équipe revoit l'évaluation et ajuste le use case.</p></details>
+    </div>
+  </div>
+  <p class="note">Rapports et indicateurs du contrat : convenez de la fréquence avec votre responsable de compte. Vous ne trouvez pas votre question ? Utilisez le <a href="#formulario">formulaire de support</a>.</p>
+</section>
+
+<section id="problemas">
+  <p class="sec-k">CHAPITRE 5 · RÉSOLUTION DES PROBLÈMES</p>
+  <h2>Quelque chose ne fonctionne pas ? <span>Réglez-le en 1 minute</span></h2>
+  <p class="sub">Les problèmes les plus courants et que faire avant d'ouvrir un ticket.</p>
+  <div class="panel" style="margin-top:24px">
+    <table class="stack">
+      <thead><tr><th>Problème</th><th>Cause probable</th><th>Que faire</th></tr></thead>
+      <tbody id="probs"></tbody>
+    </table>
+  </div>
+  <p class="note">Toujours pas résolu ? Envoyez-le via le <a href="#formulario">formulaire de support</a>.</p>
+</section>
+
+<section id="videos">
+  <p class="sec-k">CHAPITRE 6 · VIDÉOTHÈQUE</p>
+  <h2>Apprenez en vidéo : <span>tutoriels courts</span></h2>
+  <p class="sub">Des vidéos de quelques minutes à regarder sur mobile, classées par profil. Narration en portugais, sous-titres en français.</p>
+  <div class="vgrid" id="grid"></div>
+</section>
+
+<section id="help-desk">
+  <p class="sec-k">CHAPITRE 7 · SUPPORT</p>
+  <h2>Besoin d'aide ? <span>Contactez le support</span></h2>
+  <p class="sub">Utilisez le formulaire ci-dessous pour toute demande : question, erreur, use case ou ajout d'utilisateurs. Il est envoyé directement au support et au responsable de compte.</p>
+  <div class="grid g3 supinfo">
+    <article class="panel" id="horario">
+      <p class="kv">HORAIRES</p>
+      <p class="sv">Du lundi au vendredi, de 9 h à 18 h</p>
+      <p>La plateforme fonctionne 24 h/24. Les demandes envoyées en dehors de ces horaires sont enregistrées. Heures de Brasília.</p>
+    </article>
+    <article class="panel" id="niveis">
+      <p class="kv">LE PARCOURS DE VOTRE DEMANDE</p>
+      <ol class="list tight">
+        <li><span><b>Help desk</b> · questions, accès et invitations</span></li>
+        <li><span><b>Équipe technique</b> · erreurs, audio, use cases</span></li>
+        <li><span><b>Responsable de compte</b> · délais et contrat</span></li>
+      </ol>
+    </article>
+    <article class="panel hl" id="canais">
+      <p class="kv" style="color:var(--cyan)">CAS CRITIQUE ?</p>
+      <p>Plateforme indisponible pour tous : envoyez le formulaire avec la priorité <b style="color:#fff">Critique</b> et prévenez le responsable de compte.</p>
+      <p class="sv" style="color:#fff;margin-top:8px">Taba Dias · <a style="color:var(--cyan)" href="tel:+5511984288916">+55 11 98428-8916</a></p>
+    </article>
+  </div>
+  <div class="sform" id="formulario">
+    <div class="sform-head">
+      <div>
+        <p class="sform-k">FORMULAIRE DE SUPPORT</p>
+        <h3>Contactez l'équipe rhapsody</h3>
+        <p>Choisissez le sujet et renseignez les détails. Cela prend moins de 2 minutes.</p>
+      </div>
+      <ol class="sform-steps" aria-hidden="true">
+        <li data-s="1" class="on"><span>1</span>Vos coordonnées</li>
+        <li data-s="2"><span>2</span>Sujet</li>
+        <li data-s="3"><span>3</span>Détails</li>
+      </ol>
+    </div>
+
+    <form id="supportForm" novalidate>
+      <fieldset class="fs" data-step="1">
+        <legend>Vos coordonnées</legend>
+        <div class="fgrid">
+          <label class="fld"><span>Nom complet *</span><input name="nome" required autocomplete="name" placeholder="Votre nom"></label>
+          <label class="fld"><span>E-mail professionnel *</span><input name="email" type="email" required autocomplete="email" placeholder="nom@metlife.com"></label>
+          <label class="fld"><span>Téléphone / WhatsApp</span><input name="telefone" type="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label>
+          <label class="fld"><span>Votre profil *</span>
+            <select name="perfil" required>
+              <option value="">Sélectionnez</option>
+              <option>Conseiller</option><option>Manager</option><option>Formation</option><option>Autre</option>
+            </select></label>
+          <label class="fld full"><span>Agence ou équipe</span><input name="equipe" placeholder="Ex. : Agence Paulista · Équipe 3"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fs" data-step="2">
+        <legend>Sujet</legend>
+        <div class="fgrid">
+          <label class="fld full"><span>De quoi souhaitez-vous parler ? *</span>
+            <select name="assunto" id="assunto-sel" required>
+              <option value="">Choisissez un sujet</option>
+              <option value="usecase">Use case : erreur, évaluation, ajustement ou nouveau use case</option>
+              <option value="acesso">Accès, connexion ou invitation</option>
+              <option value="audio">Audio ou micro</option>
+              <option value="feedback">Feedback ou score de l'entraînement</option>
+              <option value="app">Installation de l'application</option>
+              <option value="usuarios">Ajouter ou retirer des utilisateurs</option>
+              <option value="painel">Tableau de bord manager et rapports</option>
+              <option value="sugestao">Suggestion ou compliment</option>
+              <option value="outro">Autre sujet</option>
+            </select></label>
+          <div class="fld full"><span>Priorité *</span>
+            <div class="prio-pick" role="radiogroup" aria-label="Priorité">
+              <label><input type="radio" name="prioridade" value="Crítica"><i style="background:#D92D20"></i>Critique<small>personne n'a accès</small></label>
+              <label><input type="radio" name="prioridade" value="Alta"><i style="background:#F79009"></i>Haute<small>une équipe bloquée</small></label>
+              <label><input type="radio" name="prioridade" value="Média" checked><i style="background:#1F5BFF"></i>Moyenne<small>erreur ponctuelle</small></label>
+              <label><input type="radio" name="prioridade" value="Baixa"><i style="background:#98A2B3"></i>Basse<small>question ou ajustement</small></label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="fs" data-step="3">
+        <legend>Détails</legend>
+
+        <!-- use case -->
+        <div class="dyn" data-for="usecase" hidden>
+          <p class="dyn-tip">Pour analyser un use case, nous devons savoir <b>quel entraînement</b>, <b>quand</b> cela s'est produit et <b>ce qui était attendu</b>. Plus vous êtes précis, plus nous ajustons vite.</p>
+          <div class="fgrid">
+            <label class="fld full"><span>Type de demande *</span>
+              <select name="uc_tipo" id="uc-tipo" data-req>
+                <option value="">Sélectionnez</option>
+                <option value="erro">Le use case a affiché une erreur ou s'est bloqué</option>
+                <option value="avaliacao">L'évaluation ou le feedback semble erroné</option>
+                <option value="persona">Le persona a réagi de façon étrange ou irréaliste</option>
+                <option value="ajuste">Ajuster le contenu (nouvelle objection, produit, règle)</option>
+                <option value="sumiu">Le use case n'apparaît pas pour moi ou pour l'équipe</option>
+                <option value="novo">Je veux créer un nouveau use case</option>
+              </select></label>
+            <label class="fld uc-exist"><span>Nom du use case *</span><input name="uc_nome" data-req placeholder="Ex. : Objection sur le prix · Assurance vie"></label>
+            <label class="fld uc-exist"><span>Date et heure de l'entraînement</span><input name="uc_data" type="datetime-local"></label>
+            <label class="fld uc-exist"><span>Langue de l'entraînement</span>
+              <select name="uc_idioma"><option>Portugais</option><option>Anglais</option><option>Espagnol</option><option>Français</option><option>Italien</option><option>Allemand</option></select></label>
+            <label class="fld uc-exist"><span>À quel moment est-ce arrivé ?</span>
+              <select name="uc_momento"><option value="">Sélectionnez</option><option>Au début de la conversation</option><option>Au milieu de la conversation</option><option>À la fin de la conversation</option><option>Pendant le debriefing / feedback</option><option>Avant de commencer l'entraînement</option></select></label>
+            <label class="fld uc-exist full"><span>Ce que vous attendiez × ce qui s'est passé *</span><textarea name="uc_esperado" data-req rows="3" placeholder="Ex. : Je m&#x27;attendais à ce que le persona accepte la proposition après l&#x27;explication de la couverture, mais il a répété la même objection trois fois."></textarea></label>
+            <label class="fld uc-exist full"><span>Phrase ou extrait de la conversation</span><textarea name="uc_trecho" rows="2" placeholder="Copiez la phrase du persona ou du feedback qui pose question"></textarea></label>
+            <label class="fld uc-exist full"><span>Est-ce arrivé plus d'une fois ?</span>
+              <select name="uc_repete"><option>Je ne sais pas</option><option>Oui, à chaque fois</option><option>Oui, parfois</option><option>Non, une seule fois</option></select></label>
+
+            <label class="fld uc-new full" hidden><span>Objectif de l'entraînement *</span><input name="uc_obj" data-req placeholder="Ex. : préparer les conseillers à vendre l&#x27;assurance vie rachetable"></label>
+            <label class="fld uc-new" hidden><span>Public</span><input name="uc_publico" placeholder="Ex. : nouveaux conseillers, managers"></label>
+            <label class="fld uc-new" hidden><span>Niveau de difficulté</span>
+              <select name="uc_nivel"><option>Facile</option><option selected>Moyen</option><option>Difficile</option><option>Plusieurs niveaux</option></select></label>
+            <label class="fld uc-new full" hidden><span>Situation réelle que vit le conseiller *</span><textarea name="uc_situacao" data-req rows="3" placeholder="Décrivez le client, le contexte de la conversation et ce qui coince généralement"></textarea></label>
+            <label class="fld uc-new full" hidden><span>Objections les plus courantes</span><textarea name="uc_objecoes" rows="2" placeholder="Ex. : « c&#x27;est cher », « j&#x27;ai déjà une assurance avec ma banque », « je vais réfléchir »"></textarea></label>
+            <label class="fld uc-new full" hidden><span>À quoi ressemble une conversation réussie ?</span><textarea name="uc_sucesso" rows="2" placeholder="Ce que le conseiller doit faire ou dire pour réussir"></textarea></label>
+            <label class="fld uc-new full" hidden><span>Supports (lien)</span><input name="uc_materiais" placeholder="Lien vers un script, une présentation ou la politique produit"></label>
+          </div>
+        </div>
+
+        <div class="dyn" data-for="acesso" hidden>
+          <div class="fgrid">
+            <label class="fld"><span>E-mail ayant reçu l'invitation</span><input name="ac_email" type="email" placeholder="s&#x27;il diffère de votre e-mail ci-dessus"></label>
+            <label class="fld"><span>Que se passe-t-il ?</span>
+              <select name="ac_tipo"><option>Je n'ai pas reçu l'invitation</option><option>Le code de vérification n'arrive pas</option><option>Le code n'est pas accepté</option><option>Un message d'erreur s'affiche</option><option>Autre</option></select></label>
+            <label class="fld"><span>Appareil</span><select name="ac_aparelho"><option>iPhone</option><option>Mobile Android</option><option>Ordinateur / portable</option></select></label>
+            <label class="fld"><span>Message d'erreur</span><input name="ac_erro" placeholder="Copiez le texte de l&#x27;erreur, s&#x27;il y en a un"></label>
+          </div>
+        </div>
+
+        <div class="dyn" data-for="audio" hidden>
+          <div class="fgrid">
+            <label class="fld"><span>Appareil</span><select name="au_aparelho"><option>iPhone</option><option>Mobile Android</option><option>Ordinateur / portable</option></select></label>
+            <label class="fld"><span>Utilisez-vous des écouteurs ?</span><select name="au_fone"><option>Oui, filaires</option><option>Oui, Bluetooth</option><option>Non</option></select></label>
+            <label class="fld"><span>Que se passe-t-il ?</span><select name="au_tipo"><option>Le persona ne m'entend pas</option><option>Je n'entends pas le persona</option><option>Le son coupe ou est en retard</option><option>Le micro n'est pas autorisé</option></select></label>
+            <label class="fld"><span>Internet</span><select name="au_net"><option>Wi-Fi</option><option>4G / 5G</option><option>Réseau de l'entreprise</option></select></label>
+          </div>
+        </div>
+
+        <div class="dyn" data-for="usuarios" hidden>
+          <div class="fgrid">
+            <label class="fld"><span>Action</span><select name="us_acao"><option>Ajouter des utilisateurs</option><option>Retirer des utilisateurs</option><option>Modifier le profil d'accès</option></select></label>
+            <label class="fld"><span>Profil d'accès</span><select name="us_perfil"><option>Conseiller</option><option>Manager</option><option>Créateur (Use Case Factory)</option></select></label>
+            <label class="fld full"><span>Noms et e-mails professionnels *</span><textarea name="us_lista" data-req rows="3" placeholder="Un par ligne : Nom · e-mail · agence"></textarea></label>
+          </div>
+        </div>
+
+        <div class="fgrid">
+          <label class="fld full"><span id="desc-label">Décrivez ce qui s'est passé *</span><textarea name="descricao" required rows="4" placeholder="Expliquez avec vos mots ce qui s&#x27;est passé et ce que vous avez déjà essayé"></textarea></label>
+          <label class="fld full"><span>Lien vers une capture ou une vidéo d'écran</span><input name="anexo" type="url" placeholder="https:// (Drive, OneDrive, SharePoint…)"></label>
+        </div>
+        <div class="subj"><span>Objet de l'e-mail</span><code id="subj-prev">[MetLife] Suporte</code></div>
+      </fieldset>
+
+      <div class="sform-foot">
+        <p class="sform-note">Envoi à <b>taba.dias@rhapsody.run</b> avec copie à <b>suporte@rhapsody.run</b>. Vos données servent uniquement à traiter cette demande.</p>
+        <button class="btn primary send" type="submit" id="sendBtn"><span>Envoyer au support</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></button>
+      </div>
+      <p class="ferr" id="ferr" role="alert" hidden></p>
+    </form>
+
+    <div class="sdone" id="sdone" hidden tabindex="-1">
+      <div class="sdone-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>Message reçu !</h3>
+      <p>Merci de nous avoir contactés. <b>Notre équipe va analyser votre demande et vous répondra dans les plus brefs délais</b> à l'adresse e-mail indiquée.</p>
+      <p class="sdone-ref">Référence de la demande : <b id="sref"></b></p>
+            <button class="btn ghost2" type="button" id="snew">Envoyer un autre message</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="fqr" href="https://apps.apple.com/br/app/rhapsody/id6502880955"><img src="onboarding/metlife/qr-app-store.png" alt="QR code pour télécharger rhapsody sur l&#x27;App Store" width="112" height="112"><span>iPhone · App Store</span></a>
+    <div class="foot-msg">
+      <h2>L'excellence n'est pas un talent. <span>C'est un entraînement.</span></h2>
+      <p>L'intelligence artificielle au service du talent humain · rhapsody × MetLife</p>
+      <p class="foot-k">SCANNEZ POUR TÉLÉCHARGER L'APPLICATION</p>
+      <p class="foot-v">version 02/12/2026 · 14h30</p>
+    </div>
+    <a class="fqr" href="https://play.google.com/store/apps/details?id=com.rhapsody.app"><img src="onboarding/metlife/qr-google-play.png" alt="QR code pour télécharger rhapsody sur Google Play" width="112" height="112"><span>Android · Google Play</span></a>
+  </div>
+</footer>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Vidéo">
+  <button class="close" id="close" aria-label="Fermer la vidéo">×</button>
+  <video id="video" controls playsinline preload="metadata"></video>
+  <p class="msg" id="msg" hidden></p>
+  <div class="rot" id="rot" hidden>
+    <div class="rot-card">
+      <svg class="rot-ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="8" width="20" height="36" rx="4"/><circle cx="32" cy="38" r="1.6"/><path d="M48 46a18 18 0 0 1-22 8" fill="none"/><path d="M26 50l0 5 5 0" fill="none"/></svg>
+      <p class="rot-t">Tournez votre téléphone</p>
+      <p class="rot-s">Pour une meilleure expérience, regardez la vidéo avec votre téléphone <b>à l'horizontale</b>.</p>
+      <button class="btn primary" type="button" id="rotGo">Compris, regarder</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  const PAGE_LANG = "fr";
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const probs = [
+    ["Le persona ne m'entend pas", "Micro bloqué ou utilisé par une autre application", "Autorisez le micro, fermez les applications d'appel et testez avec des écouteurs."],
+    ["Son qui coupe ou en retard", "Internet instable", "Utilisez un meilleur Wi-Fi ou la 5G avec un bon signal et fermez les téléchargements."],
+    ["Je n'arrive pas à me connecter", "E-mail différent de l'invitation ou invitation expirée", "Utilisez l'e-mail professionnel de l'invitation ; demandez-en une nouvelle via le formulaire de support."],
+    ["Le use case n'apparaît pas", "Use case pas encore ouvert à l'équipe", "Vérifiez avec votre manager ; si le problème persiste, ouvrez un ticket."],
+    ["L'entraînement s'est terminé sans feedback", "Conversation interrompue avant la fin", "Menez la conversation jusqu'à la fin et réessayez."],
+    ["Écran lent ou figé", "Application ou page pas à jour", "Fermez et rouvrez, actualisez la page et mettez le système à jour."]
+  ];
+  document.getElementById("probs").innerHTML = probs.map((p, i) => `<tr><td data-l="Problema"><b>${String(i + 1).padStart(2, "0")}  ${esc(p[0])}</b></td><td data-l="Causa provável">${esc(p[1])}</td><td data-l="O que fazer">${esc(p[2])}</td></tr>`).join("");
+
+  const videos = [
+    {n:"01", t:"Bienvenue sur rhapsody", tag:"TOUS", dur:"2m09s", src:"onboarding/metlife/bem-vindo.mp4", poster:"onboarding/metlife/poster-bem-vindo.jpg"},
+    {n:"02", t:"Première connexion", tag:"CONSEILLER", dur:"32s", src:"onboarding/metlife/primeiro-acesso.mp4", poster:"onboarding/metlife/poster.jpg"},
+    {n:"03", t:"Votre premier entraînement", tag:"CONSEILLER", dur:"1m21s", src:"onboarding/metlife/primeiro-treino.mp4", poster:"onboarding/metlife/poster-primeiro-treino.jpg"},
+    {n:"04", t:"Comprendre le feedback et le score", tag:"CONSEILLER", dur:"1m22s", src:"onboarding/metlife/feedback-score.mp4", poster:"onboarding/metlife/poster-feedback-score.jpg"},
+    {n:"05", t:"Tableau de bord manager", tag:"MANAGER"},
+    {n:"06", t:"Créer un use case dans la Use Case Factory", tag:"FORMATION"},
+    {n:"07", t:"Personas et niveaux de difficulté", tag:"FORMATION"},
+    {n:"08", t:"Bonnes pratiques d'entraînement", tag:"TOUS"}
+  ];
+  const icon = '<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>';
+  document.getElementById("grid").innerHTML = videos.map((v, i) => v.src
+    ? `<button class="card live" data-video="${i}" aria-label="Regarder : ${esc(v.t)}, en plein écran"><img class="vthumb" src="${esc(v.poster)}" alt="" loading="lazy"><div class="top"><div class="play">${icon}</div><span class="tag">${esc(v.tag)}</span></div><h3>${esc(v.n)} · ${esc(v.t)}</h3><div class="meta">${esc(v.dur)}</div></button>`
+    : `<div class="card soon"><div class="top"><div class="play">${icon}</div><span class="tag">${esc(v.tag)}</span></div><h3>${esc(v.n)} · ${esc(v.t)}</h3><div class="meta">Bientôt</div></div>`).join("");
+
+  const player = document.getElementById("player"), video = document.getElementById("video"), msg = document.getElementById("msg");
+  let opener = null;
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function close() {
+    video.pause(); player.classList.remove("on"); rot.hidden = true;
+    try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (e) {}
+    if (fsEl()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+    if (opener) opener.focus();
+  }
+  video.addEventListener("error", () => {
+    msg.textContent = "Impossible de charger la vidéo. Vérifiez que le fichier " + video.getAttribute("src") + " se trouve dans le même dossier que la page.";
+    msg.hidden = false;
+  });
+  const rot = document.getElementById("rot");
+  const mobilePortrait = () => matchMedia("(pointer: coarse)").matches && matchMedia("(orientation: portrait)").matches && Math.min(screen.width, innerWidth) < 820;
+  const SUBS = {"bem-vindo": "WEBVTT\n\n1\n00:00:00.300 --> 00:00:02.559\nBonjour et bienvenue sur rhapsody.\n\n2\n00:00:02.559 --> 00:00:08.139\nIci, nous transformons votre entraînement vocal grâce à l'intelligence artificielle.\n\n3\n00:00:08.139 --> 00:00:10.300\nOn commence ce parcours ?\n\n4\n00:00:10.500 --> 00:00:12.857\nQuel plaisir de vous avoir parmi nous !\n\n5\n00:00:12.857 --> 00:00:17.630\nImaginez pouvoir répéter cette conversation difficile avant qu'elle n'ait lieu.\n\n6\n00:00:17.630 --> 00:00:22.646\nVous tromper sans crainte, ajuster et arriver face au client bien plus sûr de vous.\n\n7\n00:00:22.646 --> 00:00:25.140\nC'est ce qui commence maintenant.\n\n8\n00:00:25.640 --> 00:00:30.513\nrhapsody, c'est un vrai entraînement avec l'intelligence artificielle.\n\n9\n00:00:30.513 --> 00:00:33.924\nVous parlez à voix haute, comme avec vos clients.\n\n10\n00:00:33.924 --> 00:00:38.449\nEt en face, un persona réagit, vous questionne et vous challenge,\n\n11\n00:00:38.449 --> 00:00:40.620\ncomme dans la vraie vie.\n\n12\n00:00:41.320 --> 00:00:47.237\nAvant de vous guider dans ce parcours, nous voulons vous raconter rapidement notre histoire.\n\n13\n00:00:47.237 --> 00:00:52.061\nTout a commencé en France, avec des consultants qui, depuis plus de 40 ans,\n\n14\n00:00:52.061 --> 00:00:56.627\naident de grandes entreprises à relever leurs défis les plus complexes.\n\n15\n00:00:56.627 --> 00:00:59.586\nC'est de cette expérience qu'est née rhapsody.\n\n16\n00:00:59.586 --> 00:01:03.059\nNous sommes en Europe et désormais en Amérique latine,\n\n17\n00:01:03.059 --> 00:01:06.260\navec un regard dédié aux défis brésiliens.\n\n18\n00:01:06.960 --> 00:01:13.175\nNotre mission est claire : transformer les compétences en habitudes, et les habitudes en résultats.\n\n19\n00:01:13.175 --> 00:01:17.821\nCar personne n'apprend une conversation difficile en assistant à un cours.\n\n20\n00:01:17.821 --> 00:01:19.890\nOn apprend en pratiquant.\n\n21\n00:01:20.590 --> 00:01:22.623\nEt ici, chaque entraînement compte.\n\n22\n00:01:22.623 --> 00:01:26.922\nVous recevez votre évaluation immédiatement, vous voyez votre progression,\n\n23\n00:01:26.922 --> 00:01:30.850\net le management sait exactement où investir dans l'équipe.\n\n24\n00:01:31.550 --> 00:01:36.624\nChaque situation d'entraînement est conçue sur mesure dans notre Use Case Factory,\n\n25\n00:01:36.624 --> 00:01:41.698\navec le contexte, les objectifs, les personas et les critères de votre entreprise,\n\n26\n00:01:41.698 --> 00:01:43.930\nà votre façon de travailler.\n\n27\n00:01:44.630 --> 00:01:48.410\nEt la prochaine étape arrive bientôt : le Spot Coach.\n\n28\n00:01:48.410 --> 00:01:53.117\nJuste après le debriefing, il s'entraîne avec vous, en temps réel,\n\n29\n00:01:53.117 --> 00:01:57.540\nsur la compétence qui peut faire le plus la différence.\n\n30\n00:01:58.440 --> 00:02:02.518\nDésormais, rhapsody est à vos côtés dans chaque conversation.\n\n31\n00:02:02.518 --> 00:02:07.030\nCar l'excellence n'est pas un talent. C'est un entraînement.\n", "primeiro-acesso": "WEBVTT\n\n1\n00:00:03.100 --> 00:00:05.784\nVoyez comme il est simple de commencer.\n\n2\n00:00:05.784 --> 00:00:11.496\nOuvrez l'application, touchez Se connecter et saisissez votre e-mail professionnel.\n\n3\n00:00:11.496 --> 00:00:14.060\nPuis touchez Recevoir le code.\n\n4\n00:00:14.760 --> 00:00:18.154\nEn quelques secondes, vous recevez un e-mail de rhapsody\n\n5\n00:00:18.154 --> 00:00:21.320\navec un code de vérification à six chiffres.\n\n6\n00:00:22.020 --> 00:00:25.491\nRevenez dans l'application et saisissez le code.\n\n7\n00:00:25.491 --> 00:00:28.160\nEt voilà ! Vous êtes connecté.\n", "primeiro-treino": "WEBVTT\n\n1\n00:00:03.100 --> 00:00:04.992\nMaintenant que vous savez vous connecter,\n\n2\n00:00:04.992 --> 00:00:07.200\npassons à votre premier entraînement.\n\n3\n00:00:07.100 --> 00:00:12.340\nL'écran d'accueil présente les thématiques et les cas créés avec votre entreprise.\n\n4\n00:00:13.040 --> 00:00:15.677\nChoisissez une thématique, comme Situations de vie,\n\n5\n00:00:15.677 --> 00:00:18.710\net sélectionnez le cas que vous voulez pratiquer.\n\n6\n00:00:19.410 --> 00:00:23.064\nDéfinissez votre rôle et le profil de votre interlocuteur.\n\n7\n00:00:23.064 --> 00:00:28.100\nrhapsody peut tirer le persona au sort, ou vous le choisissez vous-même.\n\n8\n00:00:28.800 --> 00:00:32.662\nAjustez les variantes, la langue et le mode de conversation,\n\n9\n00:00:32.662 --> 00:00:34.900\npuis touchez Lancer le run.\n\n10\n00:00:35.600 --> 00:00:41.062\nIl ne vous reste plus qu'à parler, à voix haute, comme dans une situation réelle.\n\n11\n00:00:41.062 --> 00:00:45.445\nLe persona écoute, réagit et répond dans le rôle de votre client,\n\n12\n00:00:45.445 --> 00:00:47.900\nsans public et sans jugement.\n\n13\n00:00:49.600 --> 00:00:52.330\nQuand vous avez terminé, passez au debriefing.\n\n14\n00:00:53.230 --> 00:01:00.120\nEn quelques instants, vous recevez votre évaluation et le script complet de la conversation.\n\n15\n00:01:00.820 --> 00:01:06.000\nEt un retour clair, avec vos points forts et ce qu'il faut améliorer.\n\n16\n00:01:06.700 --> 00:01:09.010\nRecommencez autant de fois que vous le souhaitez.\n\n17\n00:01:09.410 --> 00:01:13.200\nParlez, et rhapsody vous répond.\n\n18\n00:01:13.300 --> 00:01:17.550\nL'excellence n'est pas un talent. C'est un entraînement.\n", "feedback-score": "WEBVTT\n\n1\n00:00:03.100 --> 00:00:05.544\nVous avez terminé votre entraînement.\n\n2\n00:00:05.544 --> 00:00:10.140\nVient maintenant le plus précieux : comprendre votre feedback.\n\n3\n00:00:10.440 --> 00:00:13.188\nDès que vous terminez la conversation,\n\n4\n00:00:13.188 --> 00:00:17.160\nrhapsody analyse votre run en quelques secondes.\n\n5\n00:00:17.660 --> 00:00:22.900\nSur l'écran de résultats, vous retrouvez tout ce qui s'est passé pendant votre run.\n\n6\n00:00:23.400 --> 00:00:25.414\nCommencez par le debriefing audio.\n\n7\n00:00:25.414 --> 00:00:29.350\nC'est comme écouter un coach commenter votre conversation.\n\n8\n00:00:29.850 --> 00:00:33.987\nDans le debriefing écrit, regardez d'abord l'objectif principal :\n\n9\n00:00:33.987 --> 00:00:38.188\nil indique si vous êtes arrivé là où la conversation devait mener.\n\n10\n00:00:38.188 --> 00:00:42.516\nLisez ensuite les points forts, pour reproduire ce qui a fonctionné,\n\n11\n00:00:42.516 --> 00:00:47.090\net les axes d'amélioration, pour savoir exactement quoi ajuster.\n\n12\n00:00:47.790 --> 00:00:49.753\nVous voulez comprendre un détail ?\n\n13\n00:00:49.753 --> 00:00:54.640\nOuvrez le script de la conversation et trouvez la phrase exacte à améliorer.\n\n14\n00:00:55.140 --> 00:00:59.103\nLe score montre votre performance pour chaque compétence.\n\n15\n00:00:59.103 --> 00:01:04.400\nDans l'historique, vous revoyez vos runs et suivez votre progression.\n\n16\n00:01:05.100 --> 00:01:09.161\nChoisissez maintenant un axe d'amélioration et refaites le run :\n\n17\n00:01:09.161 --> 00:01:12.390\nd'abord le warm-up, puis le run qui compte.\n\n18\n00:01:13.090 --> 00:01:15.338\nChaque feedback est un pas de plus.\n\n19\n00:01:15.338 --> 00:01:18.150\nEntraînez-vous, ajustez, progressez.\n"};
+  let subTrack = null;
+  const tsec = x => x.trim().split(":").reduce((a, b) => a * 60 + parseFloat(b), 0);
+  function setSubs(name) {
+    const txt = SUBS[name]; if (!txt || !window.VTTCue) return;
+    if (!subTrack) subTrack = video.addTextTrack("subtitles", PAGE_LANG === "en" ? "English" : "Français", PAGE_LANG);
+    subTrack.mode = "hidden";
+    while (subTrack.cues && subTrack.cues.length) subTrack.removeCue(subTrack.cues[0]);
+    txt.replace(/\r/g, "").split(/\n\s*\n/).forEach(b => {
+      const L = b.split("\n"), k = L.findIndex(l => l.includes("-->")); if (k < 0) return;
+      const [a, z] = L[k].split("-->"); const t = L.slice(k + 1).join("\n").trim();
+      if (t) subTrack.addCue(new VTTCue(tsec(a), tsec(z.trim().split(/\s+/)[0]), t));
+    });
+    subTrack.mode = "showing";
+  }
+  function open(i, btn) {
+    const v = videos[i]; if (!v || !v.src) return;
+    opener = btn;
+    if (video.getAttribute("src") !== v.src) {
+      video.src = v.src; video.poster = v.poster;
+      if (PAGE_LANG !== "pt") setSubs(v.src.replace(/^.*\//, "").replace(/\.mp4$/, ""));
+    }
+    player.setAttribute("aria-label", "Vidéo : " + v.t);
+    msg.hidden = true; player.classList.add("on");
+    if (mobilePortrait()) { rot.hidden = false; document.getElementById("rotGo").focus(); return; }
+    start();
+  }
+  document.getElementById("rotGo").addEventListener("click", () => { rot.hidden = true; start(); });
+  function start() {
+    const p = video.play(); if (p && p.catch) p.catch(() => { msg.textContent = "Touchez lecture pour lancer la vidéo."; msg.hidden = false; });
+    try {
+      if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+      else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
+      else if (video.webkitEnterFullscreen) { const go = () => { try { video.webkitEnterFullscreen(); } catch (e) {} }; video.readyState >= 1 ? go() : video.addEventListener("loadedmetadata", go, {once: true}); }
+    } catch (e) {}
+    // Android: tenta virar para horizontal automaticamente na tela cheia
+    setTimeout(() => { try { screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {}); } catch (e) {} }, 300);
+  }
+  document.querySelectorAll("[data-video]").forEach(b => b.addEventListener("click", () => open(+b.dataset.video, b)));
+  document.getElementById("close").addEventListener("click", close);
+  player.addEventListener("click", e => { if (e.target === player) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && player.classList.contains("on") && !fsEl()) close(); });
+  const onFs = () => { if (!fsEl() && player.classList.contains("on")) close(); };
+  document.addEventListener("fullscreenchange", onFs);
+  document.addEventListener("webkitfullscreenchange", onFs);
+  video.addEventListener("webkitendfullscreen", close);
+  video.addEventListener("ended", close);
+
+  const openTarget = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.tagName === "DETAILS") t.open = true; };
+  window.addEventListener("hashchange", openTarget); openTarget();
+
+
+  /* ---------- support form ---------- */
+  const SUPPORT_TO = "taba.dias@rhapsody.run", SUPPORT_CC = "suporte@rhapsody.run";
+  // Envio direto pelo FormSubmit (ativação enviada só para taba.dias@rhapsody.run). Se falhar, mostra um aviso na tela (nunca abre o aplicativo de e-mail).
+  // Quando o suporte estiver ativo, basta trocar SUPPORT_TO e SUPPORT_CC de lugar.
+  const SEND_URL = "https://formsubmit.co/ajax/" + SUPPORT_TO;
+  const form = document.getElementById("supportForm");
+  if (form) {
+    const $ = s => form.querySelector(s);
+    const sel = $("#assunto-sel"), ucTipo = $("#uc-tipo"), steps = document.querySelectorAll(".sform-steps li");
+    const labels = {usecase:"Use case", acesso:"Acesso e login", audio:"Áudio ou microfone", feedback:"Feedback ou score", app:"Instalação do app", usuarios:"Usuários", painel:"Tableau de bord manager", sugestao:"Sugestão", outro:"Outro"};
+    const visible = el => !el.closest("[hidden]");
+    function sync() {
+      const a = sel.value;
+      form.querySelectorAll(".dyn").forEach(d => d.hidden = d.dataset.for !== a);
+      const novo = ucTipo.value === "novo";
+      form.querySelectorAll(".uc-exist").forEach(e => e.hidden = novo);
+      form.querySelectorAll(".uc-new").forEach(e => e.hidden = !novo);
+      document.getElementById("desc-label").textContent = a === "usecase" ? "Informations complémentaires (facultatif)" : a === "sugestao" ? "Votre message *" : "Décrivez ce qui s'est passé *";
+      form.elements.descricao.closest(".fld").classList.remove("bad");
+      form.elements.descricao.required = !(a === "usecase");
+      form.elements.descricao.placeholder = a === "usecase" ? "Informations complémentaires (facultatif)" : "Expliquez avec vos mots ce qui s'est passé et ce que vous avez déjà essayé";
+      subject();
+      progress();
+    }
+    function subject() {
+      const f = form.elements, a = sel.value;
+      const parts = ["[MetLife]", labels[a] || "Suporte"];
+      if (f.nome.value.trim()) parts.push(f.nome.value.trim());
+      if (a === "usecase" && ucTipo.value !== "novo" && f.uc_nome.value.trim()) parts.push(f.uc_nome.value.trim());
+      if (a === "usecase" && ucTipo.value === "novo") parts.push("novo use case");
+      const pr = form.querySelector("input[name=prioridade]:checked");
+      if (pr && (pr.value === "Crítica" || pr.value === "Alta")) parts.splice(1, 0, pr.value.toUpperCase());
+      const s = parts.join(" · ").replace("[MetLife] · ", "[MetLife] ");
+      document.getElementById("subj-prev").textContent = s;
+      return s;
+    }
+    function progress() {
+      const f = form.elements;
+      const s1 = f.nome.value.trim() && /\S+@\S+\.\S+/.test(f.email.value) && f.perfil.value;
+      const s2 = s1 && sel.value;
+      steps.forEach(li => { const n = +li.dataset.s; li.classList.toggle("done", (n === 1 && s1) || (n === 2 && s2)); li.classList.toggle("on", (n === 1 && !s1) || (n === 2 && s1 && !s2) || (n === 3 && s2)); });
+    }
+    form.addEventListener("input", e => { e.target.closest(".fld")?.classList.remove("bad"); subject(); progress(); });
+    form.addEventListener("change", e => { if (e.target === sel || e.target === ucTipo) sync(); e.target.closest(".fld")?.classList.remove("bad"); });
+    sync();
+
+    function validate() {
+      let first = null;
+      form.querySelectorAll("[required],[data-req]").forEach(el => {
+        const fld = el.closest(".fld");
+        const need = el.hasAttribute("required") || (el.hasAttribute("data-req") && visible(el));
+        const ok = !need || !visible(el) || (el.value.trim() && (el.type !== "email" || /\S+@\S+\.\S+/.test(el.value)));
+        fld && fld.classList.toggle("bad", !ok);
+        if (!ok && !first) first = el;
+      });
+      return first;
+    }
+    function body(ref) {
+      const lines = [], f = form.elements;
+      const add = (k, v) => { if (v && String(v).trim()) lines.push(k + ": " + String(v).trim()); };
+      lines.push("Referência: " + ref, "");
+      lines.push("— DADOS —");
+      add("Nome", f.nome.value); add("E-mail", f.email.value); add("Telefone", f.telefone.value); add("Perfil", f.perfil.value); add("Agência/equipe", f.equipe.value);
+      lines.push("", "— PEDIDO —");
+      add("Assunto", sel.options[sel.selectedIndex].text);
+      add("Prioridade", (form.querySelector("input[name=prioridade]:checked") || {}).value);
+      const dyn = form.querySelector('.dyn:not([hidden])');
+      if (dyn) dyn.querySelectorAll("input,select,textarea").forEach(el => {
+        if (!visible(el)) return;
+        const lab = el.closest(".fld")?.querySelector("span")?.textContent.replace(" *", "");
+        let v = el.tagName === "SELECT" ? (el.value ? el.options[el.selectedIndex].text : "") : el.value;
+        if (el.type === "datetime-local" && v) v = new Date(v).toLocaleString("pt-BR");
+        add(lab, v);
+      });
+      lines.push("", "— DESCRIÇÃO —", f.descricao.value.trim() || "(sem descrição)");
+      add("\nPrint/vídeo", f.anexo.value);
+      lines.push("", "Enviado pelo onboarding rhapsody · MetLife em " + new Date().toLocaleString("pt-BR"));
+      return lines.join("\n");
+    }
+    const done = document.getElementById("sdone"), err = document.getElementById("ferr"), btn = document.getElementById("sendBtn");
+    function finish(ref, viaMail) {
+      document.getElementById("sref").textContent = ref;
+            form.hidden = true; done.hidden = false; done.focus();
+      document.querySelector(".sform-steps").hidden = true;
+    }
+    form.addEventListener("submit", async e => {
+      e.preventDefault(); err.hidden = true;
+      const bad = validate();
+      if (bad) { err.textContent = "Veuillez remplir les champs signalés en rouge."; err.hidden = false; bad.focus(); return; }
+      const d = new Date(), ref = "ML-" + d.toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      const subj = subject() + " · " + ref, text = body(ref);
+      btn.disabled = true; btn.classList.add("loading"); btn.querySelector("span").textContent = "Envoi…";
+      let sent = false;
+      try {
+        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 12000);
+        const r = await fetch(SEND_URL, { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ _subject: subj, _cc: SUPPORT_CC, _replyto: form.elements.email.value, _template: "box", _captcha: "false", nome: form.elements.nome.value, email: form.elements.email.value, mensagem: text }) });
+        clearTimeout(tm);
+        const j = await r.json().catch(() => null);
+        // O FormSubmit às vezes responde "false" mesmo entregando o e-mail: confirmamos sempre que houver conexão.
+        if (j && String(j.success) === "false") console.warn("FormSubmit:", j.message);
+        sent = navigator.onLine !== false;
+      } catch (x) {
+        // O navegador pode bloquear a leitura da resposta (CORS) mesmo com o e-mail entregue.
+        sent = navigator.onLine !== false;
+      }
+      btn.disabled = false; btn.classList.remove("loading"); btn.querySelector("span").textContent = "Envoyer au support";
+      if (!sent) {
+        err.textContent = "Vous n'êtes pas connecté à Internet. Connectez-vous et réessayez.";
+        err.hidden = false;
+        return;
+      }
+      finish(ref, false);
+    });
+    document.getElementById("snew").addEventListener("click", () => {
+      form.reset(); sync(); form.querySelectorAll(".bad").forEach(x => x.classList.remove("bad"));
+      done.hidden = true; form.hidden = false; document.querySelector(".sform-steps").hidden = false; form.elements.nome.focus();
+    });
+  }
+
+  /* ---------- mobile menu ---------- */
+  const burger = document.getElementById("burger"), drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+  function menu(open) {
+    burger.setAttribute("aria-expanded", open); burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    drawer.setAttribute("aria-hidden", !open); drawer.classList.toggle("on", open);
+    if (open) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add("on")); drawer.querySelector("a").focus(); document.body.style.overflow = "hidden"; }
+    else { scrim.classList.remove("on"); setTimeout(() => { if (!drawer.classList.contains("on")) scrim.hidden = true; }, 250); document.body.style.overflow = ""; }
+  }
+  burger.addEventListener("click", () => menu(burger.getAttribute("aria-expanded") !== "true"));
+  document.getElementById("drawerX").addEventListener("click", () => { menu(false); burger.focus(); });
+  scrim.addEventListener("click", () => menu(false));
+  drawer.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); menu(false);
+    const id = a.getAttribute("href").slice(1), t = document.getElementById(id);
+    requestAnimationFrame(() => { if (t) { t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); history.replaceState(null, "", "#" + id); } });
+  }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("on")) { menu(false); burger.focus(); } });
+}
+</script>
+</body>
+</html>

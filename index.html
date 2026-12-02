@@ -331,6 +331,15 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 .supinfo .sv{margin:0 0 6px!important;font-weight:700;font-size:17px;color:var(--navy)}
 .supinfo .panel p{font-size:14.5px}
 .list.tight{gap:8px}.list.tight li{font-size:14.5px}
+.foot-v{margin:10px 0 0!important;font-size:11px;color:#6F80A8!important}
+.langs{display:flex;gap:2px;margin-left:auto;flex:none;background:rgba(255,255,255,.08);border-radius:99px;padding:3px}
+.langs a{color:#C9D3EA;font-size:12px;font-weight:700;letter-spacing:.04em;padding:7px 10px;border-radius:99px;text-decoration:none;line-height:1}
+.langs a:hover{color:#fff}
+.langs a[aria-current]{background:#fff;color:var(--navy)}
+.langs a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.burger{margin-left:8px!important}
+.drawer-langs{margin:16px 0 0;align-self:flex-start}
+video::cue{background:rgba(5,10,30,.78);color:#fff;font-family:Inter,system-ui,sans-serif;font-size:1.05em;line-height:1.35}
 /* player */
 .rot{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:24px;background:rgba(5,10,30,.82);backdrop-filter:blur(3px)}
 .rot[hidden]{display:none}
@@ -364,11 +373,12 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       <a href="#primeiros-passos">Primeiros passos</a>
       <a href="#como-treinar">Como treinar</a>
       <a href="#gestores">Gestores e T&amp;D</a>
-      <a href="#help-desk">Suporte</a>
       <a href="#faq">FAQ</a>
       <a href="#problemas">Problemas</a>
       <a href="#videos">Vídeos</a>
+      <a href="#help-desk">Suporte</a>
     </div>
+    <div class="langs" role="navigation" aria-label="Idioma"><a href="index.html" hreflang="pt" aria-current="page">PT</a><a href="index-en.html" hreflang="en">EN</a><a href="index-fr.html" hreflang="fr">FR</a></div>
     <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -384,11 +394,12 @@ footer p{color:#C9D3EA;margin:10px 0 0}
     <a href="#primeiros-passos"><b>1</b>Primeiros passos</a>
     <a href="#como-treinar"><b>2</b>Como treinar</a>
     <a href="#gestores"><b>3</b>Gestores e T&amp;D</a>
-    <a href="#help-desk"><b>4</b>Suporte</a>
-    <a href="#faq"><b>5</b>Perguntas frequentes</a>
-    <a href="#problemas"><b>6</b>Resolução de problemas</a>
-    <a href="#videos"><b>7</b>Biblioteca de vídeos</a>
+    <a href="#faq"><b>4</b>Perguntas frequentes</a>
+    <a href="#problemas"><b>5</b>Resolução de problemas</a>
+    <a href="#videos"><b>6</b>Biblioteca de vídeos</a>
+    <a href="#help-desk"><b>7</b>Suporte</a>
   </nav>
+  <div class="langs drawer-langs" role="navigation" aria-label="Idioma"><a href="index.html" hreflang="pt" aria-current="page">PT</a><a href="index-en.html" hreflang="en">EN</a><a href="index-fr.html" hreflang="fr">FR</a></div>
   <a class="btn primary drawer-cta" href="https://app.rhapsody-tech.run/pt/home">Acessar a plataforma</a>
 </aside>
 
@@ -400,8 +411,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
     <h1>Tudo para usar a rhapsody <span>no dia a dia</span></h1>
     <p class="lead">Guia rápido para corretores, gestores e T&amp;D: como treinar, onde pedir ajuda e como resolver os problemas mais comuns.</p>
     <div class="cta">
-      <a class="btn primary" href="https://app.rhapsody-tech.run/pt/home">Acessar a plataforma</a>
-      <a class="btn ghost" href="#indice">Ver o índice do manual</a>
+      <a class="btn primary" href="#indice">Ver o índice do manual</a>
     </div>
 
     </div>
@@ -436,22 +446,22 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       <li><a href="#factory"><span class="sn">3.2</span><span class="st">Use Case Factory</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
       <li><a href="#ritual"><span class="sn">3.3</span><span class="st">Ritual semanal e acessos</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
-    <div class="chap"><a class="chap-t" href="#help-desk"><span class="cn">4</span><span>Suporte</span></a><ol>
-      <li><a href="#formulario"><span class="sn">4.1</span><span class="st">Formulário de suporte</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#horario"><span class="sn">4.2</span><span class="st">Horário de atendimento</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#niveis"><span class="sn">4.3</span><span class="st">Como seu pedido avança</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#canais"><span class="sn">4.4</span><span class="st">Casos críticos</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+    <div class="chap"><a class="chap-t" href="#faq"><span class="cn">4</span><span>Perguntas frequentes</span></a><ol>
+      <li><a href="#instalar"><span class="sn">4.1</span><span class="st">Como instalar o app (QR codes)</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#faq-corretores"><span class="sn">4.2</span><span class="st">Perguntas dos corretores</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#faq-gestores"><span class="sn">4.3</span><span class="st">Perguntas de gestores e T&amp;D</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
-    <div class="chap"><a class="chap-t" href="#faq"><span class="cn">5</span><span>Perguntas frequentes</span></a><ol>
-      <li><a href="#instalar"><span class="sn">5.1</span><span class="st">Como instalar o app (QR codes)</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#faq-corretores"><span class="sn">5.2</span><span class="st">Perguntas dos corretores</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#faq-gestores"><span class="sn">5.3</span><span class="st">Perguntas de gestores e T&amp;D</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+    <div class="chap"><a class="chap-t" href="#problemas"><span class="cn">5</span><span>Resolução de problemas</span></a><ol>
+      <li><a href="#problemas"><span class="sn">5.1</span><span class="st">Problemas comuns e o que fazer</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
-    <div class="chap"><a class="chap-t" href="#problemas"><span class="cn">6</span><span>Resolução de problemas</span></a><ol>
-      <li><a href="#problemas"><span class="sn">6.1</span><span class="st">Problemas comuns e o que fazer</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+    <div class="chap"><a class="chap-t" href="#videos"><span class="cn">6</span><span>Biblioteca de vídeos</span></a><ol>
+      <li><a href="#videos"><span class="sn">6.1</span><span class="st">Todos os tutoriais em vídeo</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
-    <div class="chap"><a class="chap-t" href="#videos"><span class="cn">7</span><span>Biblioteca de vídeos</span></a><ol>
-      <li><a href="#videos"><span class="sn">7.1</span><span class="st">Todos os tutoriais em vídeo</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+    <div class="chap"><a class="chap-t" href="#help-desk"><span class="cn">7</span><span>Suporte</span></a><ol>
+      <li><a href="#formulario"><span class="sn">7.1</span><span class="st">Formulário de suporte</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#horario"><span class="sn">7.2</span><span class="st">Horário de atendimento</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#niveis"><span class="sn">7.3</span><span class="st">Como seu pedido avança</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#canais"><span class="sn">7.4</span><span class="st">Casos críticos</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
   </nav>
 </section>
@@ -558,8 +568,59 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   <p class="note" id="ritual"><b>Ritual sugerido:</b> 15 minutos por semana com a equipe para olhar o painel, celebrar quem evoluiu e escolher a competência da semana. Acesso de gestor e de criador na Use Case Factory: peça pelo <a href="#formulario">formulário de suporte</a>, no assunto “Incluir ou remover usuários”.</p>
 </section>
 
+<section id="faq">
+  <p class="sec-k">CAPÍTULO 4 · PERGUNTAS FREQUENTES</p>
+  <h2>Perguntas <span>frequentes</span></h2>
+  <div class="faqcols">
+    <div>
+      <h3 id="faq-corretores">CORRETORES</h3>
+      <details id="instalar"><summary>Preciso instalar alguma coisa?</summary><p><b>No celular:</b> abra a loja de aplicativos do seu telefone (App Store ou Google Play) e digite <b>rhapsody</b>. Lá você encontra o nosso aplicativo. Você também pode escanear os QR codes abaixo com a câmera (ou tocar neles, se já estiver no celular).</p>
+        <div class="qrs">
+          <a class="qr" href="https://apps.apple.com/br/app/rhapsody/id6502880955"><figure><img src="onboarding/metlife/qr-app-store.png" alt="QR code para baixar a rhapsody na App Store"><figcaption>iPhone · App Store</figcaption></figure></a>
+          <a class="qr" href="https://play.google.com/store/apps/details?id=com.rhapsody.app"><figure><img src="onboarding/metlife/qr-google-play.png" alt="QR code para baixar a rhapsody no Google Play"><figcaption>Android · Google Play</figcaption></figure></a>
+        </div>
+        <p><b>No computador:</b> não precisa instalar nada. Conecte-se direto pelo link <a href="https://app.rhapsody-tech.run/pt/home">app.rhapsody-tech.run/pt/home</a>.</p></details>
+      <details><summary>Quanto tempo dura um treino?</summary><p>Cada conversa deve durar no mínimo 3 minutos; o ideal são 5 minutos, para a análise ficar mais completa. Recomendamos 4 sessões por semana. Em cada sessão, pratique duas vezes: primeiro o warm-up (aquecimento) e depois a corrida valendo, que conta para a sua análise.</p></details>
+      <details><summary>Posso repetir o mesmo use case?</summary><p>Sim, quantas vezes quiser. Cada repetição gera um novo feedback e mostra a sua evolução.</p></details>
+      <details><summary>A persona é sempre igual?</summary><p>Não. Perfil, humor e nível de dificuldade variam, como acontece com os clientes de verdade.</p></details>
+      <details><summary>Em que idiomas posso treinar?</summary><p>Português, inglês, francês, espanhol, italiano e alemão.</p></details>
+      <details><summary>Funciona fora do horário comercial?</summary><p>Sim, a plataforma fica disponível 24 horas. O help desk atende de segunda a sexta, das 9h às 18h.</p></details>
+    </div>
+    <div>
+      <h3 id="faq-gestores">GESTORES E T&amp;D</h3>
+      <details><summary>Quem vê os resultados dos treinos?</summary><p>Gestores e T&amp;D veem uso, scores e evolução por competência no painel, conforme os perfis de acesso definidos no setup.</p></details>
+      <details><summary>Como incluo um novo corretor?</summary><p>Pelo <a href="#formulario">formulário de suporte</a>, no assunto “Incluir ou remover usuários”, com nome e e-mail corporativo. O corretor recebe o convite de acesso por e-mail.</p></details>
+      <details><summary>Quem pode criar use cases?</summary><p>Na Use Case Factory, o time de T&amp;D com acesso de criador. No modelo avulso, o pedido vai ao gerente de conta.</p></details>
+      <details><summary>Quanto tempo leva criar um use case?</summary><p>Na Use Case Factory, de 1 a 2 horas, conversando com o agente de IA, com teste antes de publicar.</p></details>
+      <details><summary>Os dados estão protegidos?</summary><p>A plataforma roda em nuvem (AWS) e o tratamento de dados segue a LGPD, como previsto no setup.</p></details>
+      <details><summary>E se um feedback parecer errado?</summary><p>Envie pelo <a href="#formulario">formulário de suporte</a>, no assunto “Use case”, opção “A avaliação ou o feedback parece errado”. O time revisa a avaliação e ajusta o use case.</p></details>
+    </div>
+  </div>
+  <p class="note">Relatórios e indicadores do contrato: combine a frequência com o gerente de conta. Não achou a sua dúvida? Use o <a href="#formulario">formulário de suporte</a>.</p>
+</section>
+
+<section id="problemas">
+  <p class="sec-k">CAPÍTULO 5 · RESOLUÇÃO DE PROBLEMAS</p>
+  <h2>Algo não funcionou? <span>Resolva em 1 minuto</span></h2>
+  <p class="sub">Os problemas mais comuns e o que fazer antes de abrir um chamado.</p>
+  <div class="panel" style="margin-top:24px">
+    <table class="stack">
+      <thead><tr><th>Problema</th><th>Causa provável</th><th>O que fazer</th></tr></thead>
+      <tbody id="probs"></tbody>
+    </table>
+  </div>
+  <p class="note">Não resolveu? Envie pelo <a href="#formulario">formulário de suporte</a>.</p>
+</section>
+
+<section id="videos">
+  <p class="sec-k">CAPÍTULO 6 · BIBLIOTECA DE VÍDEOS</p>
+  <h2>Aprenda em vídeo: <span>tutoriais curtos</span></h2>
+  <p class="sub">Vídeos de poucos minutos para assistir no celular, organizados por perfil.</p>
+  <div class="vgrid" id="grid"></div>
+</section>
+
 <section id="help-desk">
-  <p class="sec-k">CAPÍTULO 4 · SUPORTE</p>
+  <p class="sec-k">CAPÍTULO 7 · SUPORTE</p>
   <h2>Precisa de ajuda? <span>Fale com o suporte</span></h2>
   <p class="sub">Use o formulário abaixo para qualquer pedido: dúvida, erro, use case ou inclusão de usuários. Ele já envia para o suporte e para o gerente de conta.</p>
   <div class="grid g3 supinfo">
@@ -729,57 +790,6 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   </div>
 </section>
 
-<section id="faq">
-  <p class="sec-k">CAPÍTULO 5 · PERGUNTAS FREQUENTES</p>
-  <h2>Perguntas <span>frequentes</span></h2>
-  <div class="faqcols">
-    <div>
-      <h3 id="faq-corretores">CORRETORES</h3>
-      <details id="instalar"><summary>Preciso instalar alguma coisa?</summary><p><b>No celular:</b> abra a loja de aplicativos do seu telefone (App Store ou Google Play) e digite <b>rhapsody</b>. Lá você encontra o nosso aplicativo. Você também pode escanear os QR codes abaixo com a câmera (ou tocar neles, se já estiver no celular).</p>
-        <div class="qrs">
-          <a class="qr" href="https://apps.apple.com/br/app/rhapsody/id6502880955"><figure><img src="onboarding/metlife/qr-app-store.png" alt="QR code para baixar a rhapsody na App Store"><figcaption>iPhone · App Store</figcaption></figure></a>
-          <a class="qr" href="https://play.google.com/store/apps/details?id=com.rhapsody.app"><figure><img src="onboarding/metlife/qr-google-play.png" alt="QR code para baixar a rhapsody no Google Play"><figcaption>Android · Google Play</figcaption></figure></a>
-        </div>
-        <p><b>No computador:</b> não precisa instalar nada. Conecte-se direto pelo link <a href="https://app.rhapsody-tech.run/pt/home">app.rhapsody-tech.run/pt/home</a>.</p></details>
-      <details><summary>Quanto tempo dura um treino?</summary><p>Cada conversa deve durar no mínimo 3 minutos; o ideal são 5 minutos, para a análise ficar mais completa. Recomendamos 4 sessões por semana. Em cada sessão, pratique duas vezes: primeiro o warm-up (aquecimento) e depois a corrida valendo, que conta para a sua análise.</p></details>
-      <details><summary>Posso repetir o mesmo use case?</summary><p>Sim, quantas vezes quiser. Cada repetição gera um novo feedback e mostra a sua evolução.</p></details>
-      <details><summary>A persona é sempre igual?</summary><p>Não. Perfil, humor e nível de dificuldade variam, como acontece com os clientes de verdade.</p></details>
-      <details><summary>Em que idiomas posso treinar?</summary><p>Português, inglês, francês, espanhol, italiano e alemão.</p></details>
-      <details><summary>Funciona fora do horário comercial?</summary><p>Sim, a plataforma fica disponível 24 horas. O help desk atende de segunda a sexta, das 9h às 18h.</p></details>
-    </div>
-    <div>
-      <h3 id="faq-gestores">GESTORES E T&amp;D</h3>
-      <details><summary>Quem vê os resultados dos treinos?</summary><p>Gestores e T&amp;D veem uso, scores e evolução por competência no painel, conforme os perfis de acesso definidos no setup.</p></details>
-      <details><summary>Como incluo um novo corretor?</summary><p>Pelo <a href="#formulario">formulário de suporte</a>, no assunto “Incluir ou remover usuários”, com nome e e-mail corporativo. O corretor recebe o convite de acesso por e-mail.</p></details>
-      <details><summary>Quem pode criar use cases?</summary><p>Na Use Case Factory, o time de T&amp;D com acesso de criador. No modelo avulso, o pedido vai ao gerente de conta.</p></details>
-      <details><summary>Quanto tempo leva criar um use case?</summary><p>Na Use Case Factory, de 1 a 2 horas, conversando com o agente de IA, com teste antes de publicar.</p></details>
-      <details><summary>Os dados estão protegidos?</summary><p>A plataforma roda em nuvem (AWS) e o tratamento de dados segue a LGPD, como previsto no setup.</p></details>
-      <details><summary>E se um feedback parecer errado?</summary><p>Envie pelo <a href="#formulario">formulário de suporte</a>, no assunto “Use case”, opção “A avaliação ou o feedback parece errado”. O time revisa a avaliação e ajusta o use case.</p></details>
-    </div>
-  </div>
-  <p class="note">Relatórios e indicadores do contrato: combine a frequência com o gerente de conta. Não achou a sua dúvida? Use o <a href="#formulario">formulário de suporte</a>.</p>
-</section>
-
-<section id="problemas">
-  <p class="sec-k">CAPÍTULO 6 · RESOLUÇÃO DE PROBLEMAS</p>
-  <h2>Algo não funcionou? <span>Resolva em 1 minuto</span></h2>
-  <p class="sub">Os problemas mais comuns e o que fazer antes de abrir um chamado.</p>
-  <div class="panel" style="margin-top:24px">
-    <table class="stack">
-      <thead><tr><th>Problema</th><th>Causa provável</th><th>O que fazer</th></tr></thead>
-      <tbody id="probs"></tbody>
-    </table>
-  </div>
-  <p class="note">Não resolveu? Envie pelo <a href="#formulario">formulário de suporte</a>.</p>
-</section>
-
-<section id="videos">
-  <p class="sec-k">CAPÍTULO 7 · BIBLIOTECA DE VÍDEOS</p>
-  <h2>Aprenda em vídeo: <span>tutoriais curtos</span></h2>
-  <p class="sub">Vídeos de poucos minutos para assistir no celular, organizados por perfil.</p>
-  <div class="vgrid" id="grid"></div>
-</section>
-
 </main>
 
 <footer>
@@ -789,6 +799,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       <h2>Excelência não é talento. <span>É treinamento.</span></h2>
       <p>Inteligência artificial a serviço do talento humano · rhapsody × MetLife</p>
       <p class="foot-k">ESCANEIE PARA BAIXAR O APP</p>
+      <p class="foot-v">versão 02/12/2026 · 14h30</p>
     </div>
     <a class="fqr" href="https://play.google.com/store/apps/details?id=com.rhapsody.app"><img src="onboarding/metlife/qr-google-play.png" alt="QR code para baixar a rhapsody no Google Play" width="112" height="112"><span>Android · Google Play</span></a>
   </div>
@@ -810,6 +821,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 
 <script>
 {
+  const PAGE_LANG = "pt";
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const probs = [
     ["A persona não me escuta", "Microfone bloqueado ou em uso por outro app", "Permita o microfone, feche apps de chamada e teste com fone."],
@@ -825,7 +837,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
     {n:"01", t:"Bem-vindo à rhapsody", tag:"TODOS", dur:"2m09s", src:"onboarding/metlife/bem-vindo.mp4", poster:"onboarding/metlife/poster-bem-vindo.jpg"},
     {n:"02", t:"Primeiro acesso", tag:"CORRETOR", dur:"32s", src:"onboarding/metlife/primeiro-acesso.mp4", poster:"onboarding/metlife/poster.jpg"},
     {n:"03", t:"Seu primeiro treino", tag:"CORRETOR", dur:"1m21s", src:"onboarding/metlife/primeiro-treino.mp4", poster:"onboarding/metlife/poster-primeiro-treino.jpg"},
-    {n:"04", t:"Entendendo o feedback e o score", tag:"CORRETOR"},
+    {n:"04", t:"Entendendo o feedback e o score", tag:"CORRETOR", dur:"1m22s", src:"onboarding/metlife/feedback-score.mp4", poster:"onboarding/metlife/poster-feedback-score.jpg"},
     {n:"05", t:"Painel do gestor", tag:"GESTOR"},
     {n:"06", t:"Criando um use case na Use Case Factory", tag:"T&D"},
     {n:"07", t:"Personas e níveis de dificuldade", tag:"T&D"},
@@ -851,10 +863,28 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   });
   const rot = document.getElementById("rot");
   const mobilePortrait = () => matchMedia("(pointer: coarse)").matches && matchMedia("(orientation: portrait)").matches && Math.min(screen.width, innerWidth) < 820;
+  const SUBS = {};
+  let subTrack = null;
+  const tsec = x => x.trim().split(":").reduce((a, b) => a * 60 + parseFloat(b), 0);
+  function setSubs(name) {
+    const txt = SUBS[name]; if (!txt || !window.VTTCue) return;
+    if (!subTrack) subTrack = video.addTextTrack("subtitles", PAGE_LANG === "en" ? "English" : "Français", PAGE_LANG);
+    subTrack.mode = "hidden";
+    while (subTrack.cues && subTrack.cues.length) subTrack.removeCue(subTrack.cues[0]);
+    txt.replace(/\r/g, "").split(/\n\s*\n/).forEach(b => {
+      const L = b.split("\n"), k = L.findIndex(l => l.includes("-->")); if (k < 0) return;
+      const [a, z] = L[k].split("-->"); const t = L.slice(k + 1).join("\n").trim();
+      if (t) subTrack.addCue(new VTTCue(tsec(a), tsec(z.trim().split(/\s+/)[0]), t));
+    });
+    subTrack.mode = "showing";
+  }
   function open(i, btn) {
     const v = videos[i]; if (!v || !v.src) return;
     opener = btn;
-    if (video.getAttribute("src") !== v.src) { video.src = v.src; video.poster = v.poster; }
+    if (video.getAttribute("src") !== v.src) {
+      video.src = v.src; video.poster = v.poster;
+      if (PAGE_LANG !== "pt") setSubs(v.src.replace(/^.*\//, "").replace(/\.mp4$/, ""));
+    }
     player.setAttribute("aria-label", "Vídeo: " + v.t);
     msg.hidden = true; player.classList.add("on");
     if (mobilePortrait()) { rot.hidden = false; document.getElementById("rotGo").focus(); return; }
