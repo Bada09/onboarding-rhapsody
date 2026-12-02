@@ -238,6 +238,73 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 .rsteps b{color:var(--navy)}
 .logo img{display:block;height:35px;width:auto;border-radius:7px}
 .hero-logo{display:block;width:clamp(170px,18vw,240px);height:auto;margin:0 0 22px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+/* support form */
+.sform [hidden]{display:none!important}
+.sform{margin-top:28px;border-radius:22px;padding:2px;background:linear-gradient(135deg,var(--blue),var(--violet) 55%,var(--pink));box-shadow:0 18px 40px rgba(31,91,255,.18)}
+.sform>*{background:#fff}
+.sform-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:flex-end;padding:clamp(18px,2.6vw,30px);border-radius:20px 20px 0 0;background:var(--navy) radial-gradient(circle at 90% -20%,rgba(138,92,240,.55),transparent 55%);color:#fff}
+.sform-k{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--cyan)}
+.sform-head h3{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.15}
+.sform-head p{margin:6px 0 0;color:#C9D3EA;font-size:15px;max-width:52ch}
+.sform-steps{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.sform-steps li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#9FB0D6;padding:6px 12px 6px 6px;border-radius:99px;background:rgba(255,255,255,.07);transition:background .3s,color .3s}
+.sform-steps li span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:12px}
+.sform-steps li.on{color:#fff;background:rgba(94,195,242,.18)}
+.sform-steps li.on span{background:var(--cyan);color:var(--navy)}
+.sform-steps li.done span{background:#12A150;color:#fff}
+#supportForm{padding:clamp(16px,2.6vw,30px);border-radius:0 0 20px 20px}
+.fs{border:0;margin:0 0 22px;padding:0;min-width:0}
+.fs legend{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:12px;padding:0}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld.full{grid-column:1/-1}
+.fld>span{font-size:13.5px;font-weight:600;color:var(--navy)}
+.fld input,.fld select,.fld textarea{font:15px Inter,system-ui,sans-serif;color:var(--navy);background:#F7F9FD;border:1.5px solid #DCE3EE;border-radius:12px;padding:11px 13px;min-height:46px;width:100%;transition:border-color .2s,box-shadow .2s,background .2s}
+.fld textarea{resize:vertical;line-height:1.45}
+.fld select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F5BFF' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;cursor:pointer}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--blue);background-color:#fff;box-shadow:0 0 0 4px rgba(31,91,255,.14)}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#D92D20;box-shadow:0 0 0 4px rgba(217,45,32,.1)}
+.fld input::placeholder,.fld textarea::placeholder{color:#98A2B3}
+.prio-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.prio-pick label{position:relative;display:flex;flex-direction:column;gap:2px;padding:10px 12px 10px 30px;border:1.5px solid #DCE3EE;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px;background:#F7F9FD;transition:border-color .2s,background .2s}
+.prio-pick label i{position:absolute;left:12px;top:15px;width:10px;height:10px;border-radius:50%}
+.prio-pick small{font-weight:500;color:var(--muted);font-size:12px}
+.prio-pick input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}.prio-pick label{min-width:0;overflow-wrap:anywhere}
+.prio-pick label:has(input:checked){border-color:var(--blue);background:#EEF3FF;box-shadow:0 0 0 3px rgba(31,91,255,.12)}
+.prio-pick label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.dyn{margin-bottom:14px;animation:dynIn .35s ease}
+@keyframes dynIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dyn-tip{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,#EEF3FF,#F4EEFF);color:#3D4A66;font-size:14.5px;border-left:3px solid var(--violet)}
+.subj{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--muted);font-weight:600}
+.subj code{background:var(--tag);color:var(--navy);padding:8px 12px;border-radius:10px;font:600 13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.sform-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-top:18px;border-top:1px solid var(--line)}
+.sform-note{margin:0;font-size:13px;color:var(--muted);max-width:56ch}
+.send{background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:0 8px 20px rgba(31,91,255,.3)}
+.send svg{width:18px;height:18px;fill:#fff}
+.send[disabled]{opacity:.7;cursor:progress}
+.send.loading svg{animation:fly 1s ease-in-out infinite}
+@keyframes fly{50%{transform:translate(3px,-3px)}}
+.ferr{margin:12px 0 0;color:#B42318;font-size:14px;font-weight:600}
+.sdone{padding:clamp(28px,4vw,48px) clamp(18px,3vw,36px);border-radius:0 0 20px 20px;text-align:center;animation:dynIn .4s ease}
+.sdone:focus{outline:none}
+.sdone-ic{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#12A150,#5EC3F2);box-shadow:0 0 0 10px rgba(18,161,80,.1)}
+.sdone-ic svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sdone h3{margin:0 0 8px;font-size:26px}
+.sdone p{margin:0 auto 10px;max-width:52ch;color:#3D4A66}
+.sdone-ref{font-size:14px}
+.sdone-mail{background:#FFF7E6;border-radius:12px;padding:10px 14px;font-size:14px}
+.ghost2{background:#fff;color:var(--blue);border:1.5px solid #BFD0FF;margin-top:8px}
+@media(max-width:640px){.fgrid{grid-template-columns:minmax(0,1fr)}.prio-pick{grid-template-columns:repeat(2,minmax(0,1fr))}.send{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.dyn,.sdone{animation:none}.send.loading svg{animation:none}}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
+.foot-apps{text-align:center}
+.foot-k{margin:0 0 10px!important;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--cyan)!important}
+.foot-qrs{display:flex;gap:14px;justify-content:center}
+.foot-qrs a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#C9D3EA;font-size:12px;font-weight:600}
+.foot-qrs img{display:block;width:112px;height:112px;background:#fff;border-radius:12px;padding:6px;transition:transform .2s}
+.foot-qrs a:hover img{transform:translateY(-3px)}
+.foot-qrs a:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:12px}
+@media(max-width:640px){.foot{justify-content:center;text-align:center}.foot-apps{width:100%}}
 /* player */
 .player{position:fixed;inset:0;background:rgba(5,10,30,.92);display:none;align-items:center;justify-content:center;z-index:10;padding:2vw}
 .player.on{display:flex}
@@ -262,7 +329,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       <a href="#como-treinar">Como treinar</a>
       <a href="#gestores">Gestores e T&amp;D</a>
       <a href="#help-desk">Help desk</a>
-      <a href="#chamado">Chamados</a>
+      <a href="#formulario">Fale com o suporte</a>
       <a href="#faq">FAQ</a>
       <a href="#problemas">Problemas</a>
       <a href="#videos">Vídeos</a>
@@ -324,6 +391,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       <li><a href="#enviar"><span class="sn">5.1</span><span class="st">O que enviar no chamado</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
       <li><a href="#niveis"><span class="sn">5.2</span><span class="st">Como o chamado avança</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
       <li><a href="#modelo"><span class="sn">5.3</span><span class="st">Modelo de assunto do e-mail</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#formulario"><span class="sn">5.4</span><span class="st">Formulário de suporte</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
     <div class="chap"><a class="chap-t" href="#faq"><span class="cn">6</span><span>Perguntas frequentes</span></a><ol>
       <li><a href="#instalar"><span class="sn">6.1</span><span class="st">Como instalar o app (QR codes)</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
@@ -467,7 +535,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
     </table>
   </div>
   </div>
-  <p class="note"><b>Em caso crítico:</b> envie o e-mail de suporte e avise o gerente de conta ao mesmo tempo.</p>
+  <p class="note"><b>Em caso crítico:</b> envie o e-mail de suporte e avise o gerente de conta ao mesmo tempo. Ou use o <a href="#formulario">formulário de suporte</a>: ele já envia para os dois.</p>
 </section>
 
 <section id="chamado">
@@ -498,6 +566,159 @@ footer p{color:#C9D3EA;margin:10px 0 0}
     </article>
   </div>
   <p class="note">Todo chamado recebe um <b>número de protocolo</b>: use-o para acompanhar o andamento.</p>
+
+  <div class="sform" id="formulario">
+    <div class="sform-head">
+      <div>
+        <p class="sform-k">FORMULÁRIO DE SUPORTE</p>
+        <h3>Fale com o time da rhapsody</h3>
+        <p>Escolha o assunto e preencha os detalhes. Sua mensagem vai para o suporte e para o gerente de conta.</p>
+      </div>
+      <ol class="sform-steps" aria-hidden="true">
+        <li data-s="1" class="on"><span>1</span>Seus dados</li>
+        <li data-s="2"><span>2</span>Assunto</li>
+        <li data-s="3"><span>3</span>Detalhes</li>
+      </ol>
+    </div>
+
+    <form id="supportForm" novalidate>
+      <fieldset class="fs" data-step="1">
+        <legend>Seus dados</legend>
+        <div class="fgrid">
+          <label class="fld"><span>Nome completo *</span><input name="nome" required autocomplete="name" placeholder="Seu nome"></label>
+          <label class="fld"><span>E-mail corporativo *</span><input name="email" type="email" required autocomplete="email" placeholder="nome@metlife.com"></label>
+          <label class="fld"><span>Telefone / WhatsApp</span><input name="telefone" type="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label>
+          <label class="fld"><span>Seu perfil *</span>
+            <select name="perfil" required>
+              <option value="">Selecione</option>
+              <option>Corretor</option><option>Gestor</option><option>T&amp;D / Treinamento</option><option>Outro</option>
+            </select></label>
+          <label class="fld full"><span>Agência ou equipe</span><input name="equipe" placeholder="Ex.: Agência Paulista · Equipe 3"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fs" data-step="2">
+        <legend>Assunto</legend>
+        <div class="fgrid">
+          <label class="fld full"><span>Sobre o que você quer falar? *</span>
+            <select name="assunto" id="assunto-sel" required>
+              <option value="">Escolha o assunto</option>
+              <option value="usecase">Use case: erro, avaliação, ajuste ou novo use case</option>
+              <option value="acesso">Acesso, login ou convite</option>
+              <option value="audio">Áudio ou microfone</option>
+              <option value="feedback">Feedback ou score do treino</option>
+              <option value="app">Instalação do aplicativo</option>
+              <option value="usuarios">Incluir ou remover usuários</option>
+              <option value="painel">Painel do gestor e relatórios</option>
+              <option value="sugestao">Sugestão ou elogio</option>
+              <option value="outro">Outro assunto</option>
+            </select></label>
+          <div class="fld full"><span>Prioridade *</span>
+            <div class="prio-pick" role="radiogroup" aria-label="Prioridade">
+              <label><input type="radio" name="prioridade" value="Crítica"><i style="background:#D92D20"></i>Crítica<small>todos sem acesso</small></label>
+              <label><input type="radio" name="prioridade" value="Alta"><i style="background:#F79009"></i>Alta<small>uma equipe parada</small></label>
+              <label><input type="radio" name="prioridade" value="Média" checked><i style="background:#1F5BFF"></i>Média<small>erro pontual</small></label>
+              <label><input type="radio" name="prioridade" value="Baixa"><i style="background:#98A2B3"></i>Baixa<small>dúvida ou ajuste</small></label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="fs" data-step="3">
+        <legend>Detalhes</legend>
+
+        <!-- use case -->
+        <div class="dyn" data-for="usecase" hidden>
+          <p class="dyn-tip">Para apurar um use case, precisamos saber <b>qual treino</b>, <b>quando</b> aconteceu e <b>o que era esperado</b>. Quanto mais específico, mais rápido ajustamos.</p>
+          <div class="fgrid">
+            <label class="fld full"><span>Tipo de solicitação *</span>
+              <select name="uc_tipo" id="uc-tipo" data-req>
+                <option value="">Selecione</option>
+                <option value="erro">O use case apresentou erro ou travou</option>
+                <option value="avaliacao">A avaliação ou o feedback parece errado</option>
+                <option value="persona">A persona reagiu de forma estranha ou irreal</option>
+                <option value="ajuste">Ajustar conteúdo (nova objeção, produto, regra)</option>
+                <option value="sumiu">O use case não aparece para mim ou para a equipe</option>
+                <option value="novo">Quero criar um novo use case</option>
+              </select></label>
+            <label class="fld uc-exist"><span>Nome do use case *</span><input name="uc_nome" data-req placeholder="Ex.: Objeção de preço · Seguro de vida"></label>
+            <label class="fld uc-exist"><span>Persona e nível</span><input name="uc_persona" placeholder="Ex.: Cliente cético · nível difícil"></label>
+            <label class="fld uc-exist"><span>Data e hora do treino</span><input name="uc_data" type="datetime-local"></label>
+            <label class="fld uc-exist"><span>Idioma do treino</span>
+              <select name="uc_idioma"><option>Português</option><option>Inglês</option><option>Espanhol</option><option>Francês</option><option>Italiano</option><option>Alemão</option></select></label>
+            <label class="fld uc-exist"><span>Em que momento aconteceu?</span>
+              <select name="uc_momento"><option value="">Selecione</option><option>No início da conversa</option><option>No meio da conversa</option><option>No fim da conversa</option><option>No debriefing / feedback</option><option>Antes de começar o treino</option></select></label>
+            <label class="fld uc-exist"><span>Foi warm-up ou corrida valendo?</span>
+              <select name="uc_run"><option value="">Selecione</option><option>Warm-up (aquecimento)</option><option>Corrida valendo</option><option>Não sei</option></select></label>
+            <label class="fld uc-exist full"><span>Competência afetada</span><input name="uc_comp" placeholder="Ex.: escuta ativa, tratamento de objeção, fechamento"></label>
+            <label class="fld uc-exist full"><span>O que você esperava × o que aconteceu *</span><textarea name="uc_esperado" data-req rows="3" placeholder="Ex.: Esperava que a persona aceitasse a proposta após a explicação da cobertura, mas ela repetiu a mesma objeção três vezes."></textarea></label>
+            <label class="fld uc-exist full"><span>Frase ou trecho da conversa</span><textarea name="uc_trecho" rows="2" placeholder="Copie a frase da persona ou do feedback que gerou a dúvida"></textarea></label>
+            <label class="fld uc-exist"><span>Quantas pessoas foram afetadas?</span>
+              <select name="uc_afetados"><option>Só eu</option><option>Algumas pessoas da equipe</option><option>A equipe inteira</option><option>Várias equipes</option></select></label>
+            <label class="fld uc-exist"><span>Aconteceu mais de uma vez?</span>
+              <select name="uc_repete"><option>Não sei</option><option>Sim, sempre acontece</option><option>Sim, às vezes</option><option>Não, foi uma vez</option></select></label>
+
+            <label class="fld uc-new full" hidden><span>Objetivo do treino *</span><input name="uc_obj" data-req placeholder="Ex.: preparar corretores para vender o seguro de vida resgatável"></label>
+            <label class="fld uc-new" hidden><span>Público</span><input name="uc_publico" placeholder="Ex.: corretores novos, gestores"></label>
+            <label class="fld uc-new" hidden><span>Nível de dificuldade</span>
+              <select name="uc_nivel"><option>Fácil</option><option selected>Médio</option><option>Difícil</option><option>Vários níveis</option></select></label>
+            <label class="fld uc-new full" hidden><span>Situação real que o corretor enfrenta *</span><textarea name="uc_situacao" data-req rows="3" placeholder="Descreva o cliente, o contexto da conversa e o que costuma dar errado"></textarea></label>
+            <label class="fld uc-new full" hidden><span>Objeções mais comuns</span><textarea name="uc_objecoes" rows="2" placeholder="Ex.: 'está caro', 'já tenho seguro pelo banco', 'vou pensar'"></textarea></label>
+            <label class="fld uc-new full" hidden><span>Como é uma conversa de sucesso?</span><textarea name="uc_sucesso" rows="2" placeholder="O que o corretor precisa fazer ou dizer para ir bem"></textarea></label>
+            <label class="fld uc-new full" hidden><span>Materiais de apoio (link)</span><input name="uc_materiais" placeholder="Link para roteiro, apresentação ou política do produto"></label>
+          </div>
+        </div>
+
+        <div class="dyn" data-for="acesso" hidden>
+          <div class="fgrid">
+            <label class="fld"><span>E-mail que recebeu o convite</span><input name="ac_email" type="email" placeholder="se for diferente do seu e-mail acima"></label>
+            <label class="fld"><span>O que acontece?</span>
+              <select name="ac_tipo"><option>Não recebi o convite</option><option>O código de verificação não chega</option><option>O código não é aceito</option><option>Aparece uma mensagem de erro</option><option>Outro</option></select></label>
+            <label class="fld"><span>Aparelho</span><select name="ac_aparelho"><option>Celular iPhone</option><option>Celular Android</option><option>Computador / notebook</option></select></label>
+            <label class="fld"><span>Mensagem de erro</span><input name="ac_erro" placeholder="Copie o texto do erro, se houver"></label>
+          </div>
+        </div>
+
+        <div class="dyn" data-for="audio" hidden>
+          <div class="fgrid">
+            <label class="fld"><span>Aparelho</span><select name="au_aparelho"><option>Celular iPhone</option><option>Celular Android</option><option>Computador / notebook</option></select></label>
+            <label class="fld"><span>Está usando fone?</span><select name="au_fone"><option>Sim, com fio</option><option>Sim, bluetooth</option><option>Não</option></select></label>
+            <label class="fld"><span>O que acontece?</span><select name="au_tipo"><option>A persona não me escuta</option><option>Não ouço a persona</option><option>O áudio corta ou atrasa</option><option>O microfone não é liberado</option></select></label>
+            <label class="fld"><span>Internet</span><select name="au_net"><option>Wi-Fi</option><option>4G / 5G</option><option>Rede da empresa</option></select></label>
+          </div>
+        </div>
+
+        <div class="dyn" data-for="usuarios" hidden>
+          <div class="fgrid">
+            <label class="fld"><span>Ação</span><select name="us_acao"><option>Incluir usuários</option><option>Remover usuários</option><option>Mudar perfil de acesso</option></select></label>
+            <label class="fld"><span>Perfil de acesso</span><select name="us_perfil"><option>Corretor</option><option>Gestor</option><option>Criador (Use Case Factory)</option></select></label>
+            <label class="fld full"><span>Nomes e e-mails corporativos *</span><textarea name="us_lista" data-req rows="3" placeholder="Um por linha: Nome · e-mail · agência"></textarea></label>
+          </div>
+        </div>
+
+        <div class="fgrid">
+          <label class="fld full"><span id="desc-label">Descreva o que aconteceu *</span><textarea name="descricao" required rows="4" placeholder="Conte com suas palavras o que aconteceu e o que você já tentou"></textarea></label>
+          <label class="fld full"><span>Link para print ou vídeo da tela</span><input name="anexo" type="url" placeholder="https:// (Drive, OneDrive, SharePoint…)"></label>
+        </div>
+        <div class="subj"><span>Assunto do e-mail</span><code id="subj-prev">[MetLife] Suporte</code></div>
+      </fieldset>
+
+      <div class="sform-foot">
+        <p class="sform-note">Envio para <b>suporte@rhapsody.run</b> com cópia para <b>taba.dias@rhapsody.run</b>. Use os dados só para tratar este pedido.</p>
+        <button class="btn primary send" type="submit" id="sendBtn"><span>Enviar para o suporte</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></button>
+      </div>
+      <p class="ferr" id="ferr" role="alert" hidden></p>
+    </form>
+
+    <div class="sdone" id="sdone" hidden tabindex="-1">
+      <div class="sdone-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>Mensagem recebida!</h3>
+      <p>Obrigado por entrar em contato. <b>Nossa equipe vai analisar o seu caso e retornará o mais breve possível</b> no e-mail informado.</p>
+      <p class="sdone-ref">Referência do pedido: <b id="sref"></b></p>
+      <p class="sdone-mail" id="smail" hidden>Seu aplicativo de e-mail foi aberto com a mensagem pronta. <b>Confira e clique em enviar</b> para concluir.</p>
+      <button class="btn ghost2" type="button" id="snew">Enviar outra mensagem</button>
+    </div>
+  </div>
 </section>
 
 <section id="faq">
@@ -566,9 +787,18 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 </main>
 
 <footer>
-  <div class="wrap">
-    <h2>Excelência não é talento. <span>É treinamento.</span></h2>
-    <p>Inteligência artificial a serviço do talento humano · rhapsody × MetLife</p>
+  <div class="wrap foot">
+    <div>
+      <h2>Excelência não é talento. <span>É treinamento.</span></h2>
+      <p>Inteligência artificial a serviço do talento humano · rhapsody × MetLife</p>
+    </div>
+    <div class="foot-apps">
+      <p class="foot-k">BAIXE O APP</p>
+      <div class="foot-qrs">
+        <a href="https://apps.apple.com/br/app/rhapsody/id6502880955"><img src="qr-app-store.png" alt="QR code para baixar a rhapsody na App Store" width="112" height="112"><span>iPhone · App Store</span></a>
+        <a href="https://play.google.com/store/apps/details?id=com.rhapsody.app"><img src="qr-google-play.png" alt="QR code para baixar a rhapsody no Google Play" width="112" height="112"><span>Android · Google Play</span></a>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -649,6 +879,120 @@ footer p{color:#C9D3EA;margin:10px 0 0}
     catch (e) { cp.textContent = "Selecione e copie"; }
     setTimeout(() => cp.textContent = "Copiar", 2000);
   });
+
+  /* ---------- support form ---------- */
+  const SUPPORT_TO = "suporte@rhapsody.run", SUPPORT_CC = "taba.dias@rhapsody.run";
+  // Envio direto pelo FormSubmit (ativado uma vez pelo e-mail de suporte). Se falhar, abre o e-mail pronto (mailto).
+  const SEND_URL = "https://formsubmit.co/ajax/" + SUPPORT_TO;
+  const form = document.getElementById("supportForm");
+  if (form) {
+    const $ = s => form.querySelector(s);
+    const sel = $("#assunto-sel"), ucTipo = $("#uc-tipo"), steps = document.querySelectorAll(".sform-steps li");
+    const labels = {usecase:"Use case", acesso:"Acesso e login", audio:"Áudio ou microfone", feedback:"Feedback ou score", app:"Instalação do app", usuarios:"Usuários", painel:"Painel do gestor", sugestao:"Sugestão", outro:"Outro"};
+    const visible = el => !el.closest("[hidden]");
+    function sync() {
+      const a = sel.value;
+      form.querySelectorAll(".dyn").forEach(d => d.hidden = d.dataset.for !== a);
+      const novo = ucTipo.value === "novo";
+      form.querySelectorAll(".uc-exist").forEach(e => e.hidden = novo);
+      form.querySelectorAll(".uc-new").forEach(e => e.hidden = !novo);
+      document.getElementById("desc-label").textContent = a === "usecase" ? "Informações extras (opcional)" : a === "sugestao" ? "Sua mensagem *" : "Descreva o que aconteceu *";
+      form.elements.descricao.closest(".fld").classList.remove("bad");
+      form.elements.descricao.required = !(a === "usecase");
+      form.elements.descricao.placeholder = a === "usecase" ? "Informações extras (opcional)" : "Conte com suas palavras o que aconteceu e o que você já tentou";
+      subject();
+      progress();
+    }
+    function subject() {
+      const f = form.elements, a = sel.value;
+      const parts = ["[MetLife]", labels[a] || "Suporte"];
+      if (f.nome.value.trim()) parts.push(f.nome.value.trim());
+      if (a === "usecase" && ucTipo.value !== "novo" && f.uc_nome.value.trim()) parts.push(f.uc_nome.value.trim());
+      if (a === "usecase" && ucTipo.value === "novo") parts.push("novo use case");
+      const pr = form.querySelector("input[name=prioridade]:checked");
+      if (pr && (pr.value === "Crítica" || pr.value === "Alta")) parts.splice(1, 0, pr.value.toUpperCase());
+      const s = parts.join(" · ").replace("[MetLife] · ", "[MetLife] ");
+      document.getElementById("subj-prev").textContent = s;
+      return s;
+    }
+    function progress() {
+      const f = form.elements;
+      const s1 = f.nome.value.trim() && /\S+@\S+\.\S+/.test(f.email.value) && f.perfil.value;
+      const s2 = s1 && sel.value;
+      steps.forEach(li => { const n = +li.dataset.s; li.classList.toggle("done", (n === 1 && s1) || (n === 2 && s2)); li.classList.toggle("on", (n === 1 && !s1) || (n === 2 && s1 && !s2) || (n === 3 && s2)); });
+    }
+    form.addEventListener("input", e => { e.target.closest(".fld")?.classList.remove("bad"); subject(); progress(); });
+    form.addEventListener("change", e => { if (e.target === sel || e.target === ucTipo) sync(); e.target.closest(".fld")?.classList.remove("bad"); });
+    sync();
+
+    function validate() {
+      let first = null;
+      form.querySelectorAll("[required],[data-req]").forEach(el => {
+        const fld = el.closest(".fld");
+        const need = el.hasAttribute("required") || (el.hasAttribute("data-req") && visible(el));
+        const ok = !need || !visible(el) || (el.value.trim() && (el.type !== "email" || /\S+@\S+\.\S+/.test(el.value)));
+        fld && fld.classList.toggle("bad", !ok);
+        if (!ok && !first) first = el;
+      });
+      return first;
+    }
+    function body(ref) {
+      const lines = [], f = form.elements;
+      const add = (k, v) => { if (v && String(v).trim()) lines.push(k + ": " + String(v).trim()); };
+      lines.push("Referência: " + ref, "");
+      lines.push("— DADOS —");
+      add("Nome", f.nome.value); add("E-mail", f.email.value); add("Telefone", f.telefone.value); add("Perfil", f.perfil.value); add("Agência/equipe", f.equipe.value);
+      lines.push("", "— PEDIDO —");
+      add("Assunto", sel.options[sel.selectedIndex].text);
+      add("Prioridade", (form.querySelector("input[name=prioridade]:checked") || {}).value);
+      const dyn = form.querySelector('.dyn:not([hidden])');
+      if (dyn) dyn.querySelectorAll("input,select,textarea").forEach(el => {
+        if (!visible(el)) return;
+        const lab = el.closest(".fld")?.querySelector("span")?.textContent.replace(" *", "");
+        let v = el.tagName === "SELECT" ? (el.value ? el.options[el.selectedIndex].text : "") : el.value;
+        if (el.type === "datetime-local" && v) v = new Date(v).toLocaleString("pt-BR");
+        add(lab, v);
+      });
+      lines.push("", "— DESCRIÇÃO —", f.descricao.value.trim() || "(sem descrição)");
+      add("\nPrint/vídeo", f.anexo.value);
+      lines.push("", "Enviado pelo onboarding rhapsody · MetLife em " + new Date().toLocaleString("pt-BR"));
+      return lines.join("\n");
+    }
+    const done = document.getElementById("sdone"), err = document.getElementById("ferr"), btn = document.getElementById("sendBtn");
+    function finish(ref, viaMail) {
+      document.getElementById("sref").textContent = ref;
+      document.getElementById("smail").hidden = !viaMail;
+      form.hidden = true; done.hidden = false; done.focus();
+      document.querySelector(".sform-steps").hidden = true;
+    }
+    form.addEventListener("submit", async e => {
+      e.preventDefault(); err.hidden = true;
+      const bad = validate();
+      if (bad) { err.textContent = "Preencha os campos destacados em vermelho."; err.hidden = false; bad.focus(); return; }
+      const d = new Date(), ref = "ML-" + d.toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      const subj = subject() + " · " + ref, text = body(ref);
+      btn.disabled = true; btn.classList.add("loading"); btn.querySelector("span").textContent = "Enviando…";
+      let sent = false;
+      try {
+        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 12000);
+        const r = await fetch(SEND_URL, { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ _subject: subj, _cc: SUPPORT_CC, _replyto: form.elements.email.value, _template: "box", _captcha: "false", nome: form.elements.nome.value, email: form.elements.email.value, mensagem: text }) });
+        clearTimeout(tm);
+        const j = await r.json().catch(() => ({}));
+        sent = r.ok && String(j.success) === "true";
+      } catch (x) { sent = false; }
+      btn.disabled = false; btn.classList.remove("loading"); btn.querySelector("span").textContent = "Enviar para o suporte";
+      if (!sent) {
+        const url = "mailto:" + SUPPORT_TO + "?cc=" + encodeURIComponent(SUPPORT_CC) + "&subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(text);
+        window.location.href = url;
+      }
+      finish(ref, !sent);
+    });
+    document.getElementById("snew").addEventListener("click", () => {
+      form.reset(); sync(); form.querySelectorAll(".bad").forEach(x => x.classList.remove("bad"));
+      done.hidden = true; form.hidden = false; document.querySelector(".sform-steps").hidden = false; form.elements.nome.focus();
+    });
+  }
 }
 </script>
 </body>
