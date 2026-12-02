@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Onboarding · rhapsody</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: porta de entrada do onboarding da rhapsody, sóbria e acolhedora
+   IDEA: cada empresa cliente entra no seu próprio guia com nome e senha
+   PICTURE: cartão branco sobre o fundo marinho com o brilho roxo da marca
+   COLOUR and TYPE: marinho #0B2150, azul #1F5BFF, roxo #8A5CF0; Inter
+   LAYOUT: um cartão central, uma coluna em qualquer tela */
+:root{--navy:#0B2150;--blue:#1F5BFF;--violet:#8A5CF0;--cyan:#5EC3F2;--line:#DCE3EE;--muted:#667085}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;color:var(--navy);background:var(--navy);min-height:100vh;display:grid;place-items:center;padding:24px 16px;position:relative;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;right:-160px;top:-200px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(138,92,240,.5),transparent 65%);pointer-events:none}
+body::after{content:"";position:fixed;left:-200px;bottom:-240px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(31,91,255,.35),transparent 65%);pointer-events:none}
+main{position:relative;z-index:1;width:min(100%,420px)}
+.logo{display:block;width:200px;height:auto;margin:0 auto 22px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.card{background:#fff;border-radius:22px;padding:30px 26px 26px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.k{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--blue)}
+h1{margin:0 0 6px;font-size:26px;line-height:1.15}
+.sub{margin:0 0 22px;color:var(--muted);font-size:15px}
+label{display:block;font-size:13.5px;font-weight:600;margin:0 0 6px}
+.fld{margin-bottom:14px}
+input{font:16px Inter,system-ui,sans-serif;color:var(--navy);width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#F7F9FD;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(31,91,255,.14)}
+.pw{position:relative}
+.pw input{padding-right:52px}
+.eye{position:absolute;right:4px;top:4px;width:44px;height:40px;border:0;background:none;cursor:pointer;color:var(--muted);border-radius:10px}
+.eye:focus-visible{outline:2px solid var(--blue)}
+.eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button.go{width:100%;min-height:50px;margin-top:6px;border:0;border-radius:99px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;font:700 16px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(31,91,255,.35)}
+button.go:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+button.go[disabled]{opacity:.7;cursor:progress}
+.err{margin:12px 0 0;color:#B42318;font-size:14px;font-weight:600;text-align:center}
+.bad input{border-color:#D92D20}
+.help{margin:18px 0 0;text-align:center;font-size:13px;color:#C9D3EA}
+.help a{color:var(--cyan)}
+@media(prefers-reduced-motion:reduce){input{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="metlife/logo-rhapsody.png" alt="rhapsody" width="640" height="212">
+  <div class="card">
+    <p class="k">ONBOARDING</p>
+    <h1>Acesse o guia da sua empresa</h1>
+    <p class="sub">Informe o nome da empresa e a senha que você recebeu da rhapsody.</p>
+    <form id="login" novalidate>
+      <div class="fld">
+        <label for="empresa">Empresa</label>
+        <input id="empresa" name="empresa" autocomplete="organization" placeholder="Ex.: MetLife" required>
+      </div>
+      <div class="fld">
+        <label for="senha">Senha</label>
+        <div class="pw">
+          <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+          <button class="eye" type="button" id="eye" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+      </div>
+      <button class="go" type="submit" id="go">Entrar</button>
+      <p class="err" id="err" role="alert" hidden></p>
+    </form>
+  </div>
+  <p class="help">Não tem a senha? Fale com <a href="mailto:taba.dias@rhapsody.run">taba.dias@rhapsody.run</a></p>
+</main>
+<script>
+{
+  // Empresas: SHA-256 de "empresa|senha" (empresa em minúsculas, sem espaços) -> pasta do guia
+  const COMPANIES = {
+    metlife: { hash: "0a00ffd238e4916cfac66155edb662bb5f08f7f149216bf38d41f80568d1bb09", path: "metlife/" }
+  };
+  const norm = s => s.trim().toLowerCase().replace(/\s+/g, "");
+  async function sha256(t) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  const form = document.getElementById("login"), err = document.getElementById("err"), go = document.getElementById("go");
+  const emp = document.getElementById("empresa"), pw = document.getElementById("senha"), eye = document.getElementById("eye");
+  // já entrou antes neste navegador: vai direto
+  try { const k = localStorage.getItem("rh_access"); if (k && COMPANIES[k]) location.replace(COMPANIES[k].path); } catch (e) {}
+  eye.addEventListener("click", () => {
+    const show = pw.type === "password"; pw.type = show ? "text" : "password";
+    eye.setAttribute("aria-pressed", show); eye.setAttribute("aria-label", show ? "Ocultar senha" : "Mostrar senha");
+  });
+  [emp, pw].forEach(i => i.addEventListener("input", () => { i.closest(".fld").classList.remove("bad"); err.hidden = true; }));
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); err.hidden = true;
+    if (!emp.value.trim() || !pw.value) {
+      [emp, pw].forEach(i => i.closest(".fld").classList.toggle("bad", !i.value.trim()));
+      err.textContent = "Preencha a empresa e a senha."; err.hidden = false; return;
+    }
+    go.disabled = true; go.textContent = "Entrando…";
+    const key = norm(emp.value), c = COMPANIES[key];
+    let ok = false;
+    try { ok = !!c && (await sha256(key + "|" + pw.value)) === c.hash; } catch (x) { ok = false; }
+    if (ok) {
+      try { localStorage.setItem("rh_access", key); } catch (x) {}
+      location.href = c.path;
+      return;
+    }
+    go.disabled = false; go.textContent = "Entrar";
+    err.textContent = "Empresa ou senha incorretas. Confira e tente de novo."; err.hidden = false;
+    pw.select();
+  });
+}
+</script>
+</body>
+</html>
