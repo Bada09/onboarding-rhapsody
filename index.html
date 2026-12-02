@@ -227,7 +227,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 .chap li a:hover .st,.chap li a:focus-visible .st{color:var(--blue);text-decoration:underline}
 .chap a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
 .sn{flex:none;min-width:28px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
-.lead{flex:1;min-width:12px;border-bottom:2px dotted #C9D3EA;transform:translateY(-4px)}
+.ldr{flex:1;min-width:12px;border-bottom:2px dotted #C9D3EA;transform:translateY(-4px)}
 .pg{flex:none;color:var(--blue);font-weight:700}
 .chap-t:hover span:last-child{color:var(--blue)}
 @media(max-width:1000px){.manual{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -236,6 +236,8 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 .rsteps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .rsteps li{font-size:14.5px;color:#3D4A66;padding-left:14px;border-left:3px solid #D9CCFF}
 .rsteps b{color:var(--navy)}
+.logo img{display:block;height:35px;width:auto;border-radius:7px}
+.hero-logo{display:block;width:clamp(170px,18vw,240px);height:auto;margin:0 0 22px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 /* player */
 .player{position:fixed;inset:0;background:rgba(5,10,30,.92);display:none;align-items:center;justify-content:center;z-index:10;padding:2vw}
 .player.on{display:flex}
@@ -253,7 +255,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 <body>
 <nav class="nav" aria-label="Seções">
   <div class="wrap">
-    <a class="logo" href="#inicio">rhapsody</a>
+    <a class="logo" href="#inicio" aria-label="rhapsody, início"><img src="logo-rhapsody.png" alt="rhapsody" width="106" height="35"></a>
     <div class="links">
       <a href="#indice">Índice</a>
       <a href="#primeiros-passos">Primeiros passos</a>
@@ -272,6 +274,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 <header class="hero" id="inicio">
   <div class="wrap">
     <div class="hero-grid"><div class="hero-main">
+    <img class="hero-logo" src="logo-rhapsody.png" alt="rhapsody" width="640" height="212">
     <p class="kicker">KIT DE ENTREGA · METLIFE</p>
     <h1>Tudo para usar a rhapsody <span>no dia a dia</span></h1>
     <p class="lead">Guia rápido para corretores, gestores e T&amp;D: como treinar, onde pedir ajuda e como resolver os problemas mais comuns.</p>
@@ -297,44 +300,44 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   <p class="sub">Toque em um capítulo ou tópico para ir direto ao assunto.</p>
   <nav class="manual" aria-label="Índice do manual">
     <div class="chap"><a class="chap-t" href="#primeiros-passos"><span class="cn">1</span><span>Primeiro acesso</span></a><ol>
-      <li><a href="#v-acesso"><span class="sn">1.1</span><span class="st">Vídeo: primeiro acesso (32s)</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#passos"><span class="sn">1.2</span><span class="st">Os 4 passos do primeiro acesso</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#antes"><span class="sn">1.3</span><span class="st">Antes de começar</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#v-acesso"><span class="sn">1.1</span><span class="st">Vídeo: primeiro acesso (32s)</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#passos"><span class="sn">1.2</span><span class="st">Os 4 passos do primeiro acesso</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#antes"><span class="sn">1.3</span><span class="st">Antes de começar</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
     <div class="chap"><a class="chap-t" href="#como-treinar"><span class="cn">2</span><span>Como treinar</span></a><ol>
-      <li><a href="#v-treino"><span class="sn">2.1</span><span class="st">Vídeo: seu primeiro treino (1m21s)</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#etapas"><span class="sn">2.2</span><span class="st">As 5 etapas de um treino (RUN)</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#ritmo"><span class="sn">2.3</span><span class="st">Ritmo recomendado</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#dicas"><span class="sn">2.4</span><span class="st">Dicas para um bom treino</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#v-treino"><span class="sn">2.1</span><span class="st">Vídeo: seu primeiro treino (1m21s)</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#etapas"><span class="sn">2.2</span><span class="st">As 5 etapas de um treino (RUN)</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#ritmo"><span class="sn">2.3</span><span class="st">Ritmo recomendado</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#dicas"><span class="sn">2.4</span><span class="st">Dicas para um bom treino</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
     <div class="chap"><a class="chap-t" href="#gestores"><span class="cn">3</span><span>Gestores e T&amp;D</span></a><ol>
-      <li><a href="#painel"><span class="sn">3.1</span><span class="st">Painel do gestor</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#factory"><span class="sn">3.2</span><span class="st">Use Case Factory</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#ritual"><span class="sn">3.3</span><span class="st">Ritual semanal e acessos</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#painel"><span class="sn">3.1</span><span class="st">Painel do gestor</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#factory"><span class="sn">3.2</span><span class="st">Use Case Factory</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#ritual"><span class="sn">3.3</span><span class="st">Ritual semanal e acessos</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
     <div class="chap"><a class="chap-t" href="#help-desk"><span class="cn">4</span><span>Help desk</span></a><ol>
-      <li><a href="#canais"><span class="sn">4.1</span><span class="st">Canais de suporte</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#horario"><span class="sn">4.2</span><span class="st">Horário de atendimento</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#prioridades"><span class="sn">4.3</span><span class="st">Níveis de prioridade</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#canais"><span class="sn">4.1</span><span class="st">Canais de suporte</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#horario"><span class="sn">4.2</span><span class="st">Horário de atendimento</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#prioridades"><span class="sn">4.3</span><span class="st">Níveis de prioridade</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
     <div class="chap"><a class="chap-t" href="#chamado"><span class="cn">5</span><span>Abrir um chamado</span></a><ol>
-      <li><a href="#enviar"><span class="sn">5.1</span><span class="st">O que enviar no chamado</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#niveis"><span class="sn">5.2</span><span class="st">Como o chamado avança</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#modelo"><span class="sn">5.3</span><span class="st">Modelo de assunto do e-mail</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#enviar"><span class="sn">5.1</span><span class="st">O que enviar no chamado</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#niveis"><span class="sn">5.2</span><span class="st">Como o chamado avança</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#modelo"><span class="sn">5.3</span><span class="st">Modelo de assunto do e-mail</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
     <div class="chap"><a class="chap-t" href="#faq"><span class="cn">6</span><span>Perguntas frequentes</span></a><ol>
-      <li><a href="#instalar"><span class="sn">6.1</span><span class="st">Como instalar o app (QR codes)</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#faq-corretores"><span class="sn">6.2</span><span class="st">Perguntas dos corretores</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
-      <li><a href="#faq-gestores"><span class="sn">6.3</span><span class="st">Perguntas de gestores e T&amp;D</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#instalar"><span class="sn">6.1</span><span class="st">Como instalar o app (QR codes)</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#faq-corretores"><span class="sn">6.2</span><span class="st">Perguntas dos corretores</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#faq-gestores"><span class="sn">6.3</span><span class="st">Perguntas de gestores e T&amp;D</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
     <div class="chap"><a class="chap-t" href="#problemas"><span class="cn">7</span><span>Resolução de problemas</span></a><ol>
-      <li><a href="#problemas"><span class="sn">7.1</span><span class="st">Problemas comuns e o que fazer</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#problemas"><span class="sn">7.1</span><span class="st">Problemas comuns e o que fazer</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
     <div class="chap"><a class="chap-t" href="#videos"><span class="cn">8</span><span>Biblioteca de vídeos</span></a><ol>
-      <li><a href="#videos"><span class="sn">8.1</span><span class="st">Todos os tutoriais em vídeo</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#videos"><span class="sn">8.1</span><span class="st">Todos os tutoriais em vídeo</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
     <div class="chap"><a class="chap-t" href="#contatos"><span class="cn">9</span><span>Contatos rápidos</span></a><ol>
-      <li><a href="#contatos"><span class="sn">9.1</span><span class="st">E-mail, horário e acesso à plataforma</span><span class="lead" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
+      <li><a href="#contatos"><span class="sn">9.1</span><span class="st">E-mail, horário e acesso à plataforma</span><span class="ldr" aria-hidden="true"></span><span class="pg" aria-hidden="true">→</span></a></li>
     </ol></div>
   </nav>
 </section>
@@ -398,12 +401,14 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   </div>
   <article class="panel ritmo" id="ritmo">
     <p class="kv">RITMO RECOMENDADO</p>
-    <div class="big">4 treinos por semana</div>
+    <div class="big">4 sessões por semana</div>
+    <p style="margin-top:6px">Em cada sessão, pratique <b>duas vezes</b>, sempre nesta ordem:</p>
     <ul class="rsteps">
-      <li><b>1º treino · Warm-up (aquecimento):</b> serve para soltar a voz e entrar no ritmo da conversa.</li>
-      <li><b>2º ao 4º treino · Corrida valendo:</b> são os treinos que contam para a sua análise.</li>
-      <li><b>Duração:</b> converse no mínimo 3 minutos com a persona. O ideal são 5 minutos, para a análise ficar mais completa.</li>
+      <li><b>1º · Warm-up (aquecimento):</b> uma primeira conversa para soltar a voz e entrar no ritmo.</li>
+      <li><b>2º · Corrida valendo:</b> a conversa que conta para a sua análise.</li>
+      <li><b>Duração:</b> no mínimo 3 minutos de conversa; o ideal são 5 minutos, para a análise ficar mais completa.</li>
     </ul>
+    <p style="margin-top:8px;font-size:14px">Sempre que usar a rhapsody, siga essa sequência: é assim que você tem o melhor resultado.</p>
   </article>
   </div>
   </div>
@@ -507,7 +512,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
           <a class="qr" href="https://play.google.com/store/apps/details?id=com.rhapsody.app"><figure><img src="qr-google-play.png" alt="QR code para baixar a rhapsody no Google Play"><figcaption>Android · Google Play</figcaption></figure></a>
         </div>
         <p><b>No computador:</b> não precisa instalar nada. Conecte-se direto pelo link <a href="https://app.rhapsody-tech.run/pt/home">app.rhapsody-tech.run/pt/home</a>.</p></details>
-      <details><summary>Quanto tempo dura um treino?</summary><p>Cada conversa deve durar no mínimo 3 minutos; o ideal são 5 minutos, para a análise ficar mais completa. Recomendamos 4 treinos por semana: o primeiro é o warm-up (aquecimento) e os outros são corridas valendo.</p></details>
+      <details><summary>Quanto tempo dura um treino?</summary><p>Cada conversa deve durar no mínimo 3 minutos; o ideal são 5 minutos, para a análise ficar mais completa. Recomendamos 4 sessões por semana. Em cada sessão, pratique duas vezes: primeiro o warm-up (aquecimento) e depois a corrida valendo, que conta para a sua análise.</p></details>
       <details><summary>Posso repetir o mesmo use case?</summary><p>Sim, quantas vezes quiser. Cada repetição gera um novo feedback e mostra a sua evolução.</p></details>
       <details><summary>A persona é sempre igual?</summary><p>Não. Perfil, humor e nível de dificuldade variam, como acontece com os clientes de verdade.</p></details>
       <details><summary>Em que idiomas posso treinar?</summary><p>Português, inglês, francês, espanhol, italiano e alemão.</p></details>
