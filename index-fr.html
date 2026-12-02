@@ -335,6 +335,8 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 .langs{display:flex;gap:2px;margin-left:auto;flex:none;background:rgba(255,255,255,.08);border-radius:99px;padding:3px}
 .langs a{color:#C9D3EA;font-size:12px;font-weight:700;letter-spacing:.04em;padding:7px 10px;border-radius:99px;text-decoration:none;line-height:1}
 .langs a:hover{color:#fff}
+.langs a{display:inline-flex;align-items:center;gap:6px}
+.langs .flag{width:18px;height:13px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);flex:none}
 .langs a[aria-current]{background:#fff;color:var(--navy)}
 .langs a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .burger{margin-left:8px!important}
@@ -378,7 +380,7 @@ video::cue{background:rgba(5,10,30,.78);color:#fff;font-family:Inter,system-ui,s
       <a href="#videos">Vidéos</a>
       <a href="#help-desk">Support</a>
     </div>
-    <div class="langs" role="navigation" aria-label="Langue"><a href="index.html" hreflang="pt">PT</a><a href="index-en.html" hreflang="en">EN</a><a href="index-fr.html" hreflang="fr" aria-current="page">FR</a></div>
+    <div class="langs" role="navigation" aria-label="Langue"><a href="index.html" hreflang="pt" title="Português"><svg class="flag" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#009C3B"/><path d="M14 2.5 25.5 10 14 17.5 2.5 10z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.6 9.1c3-.9 6.2-.5 8.8 1.1" stroke="#fff" stroke-width=".9" fill="none"/></svg>PT</a><a href="index-en.html" hreflang="en" title="English"><svg class="flag" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#fff"/><rect y="0.000" width="28" height="1.538" fill="#B22234"/><rect y="3.077" width="28" height="1.538" fill="#B22234"/><rect y="6.154" width="28" height="1.538" fill="#B22234"/><rect y="9.231" width="28" height="1.538" fill="#B22234"/><rect y="12.308" width="28" height="1.538" fill="#B22234"/><rect y="15.385" width="28" height="1.538" fill="#B22234"/><rect y="18.462" width="28" height="1.538" fill="#B22234"/><rect width="12" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="1.6" cy="1.30" r=".45"/><circle cx="3.8" cy="1.30" r=".45"/><circle cx="6.0" cy="1.30" r=".45"/><circle cx="8.2" cy="1.30" r=".45"/><circle cx="10.4" cy="1.30" r=".45"/><circle cx="2.7" cy="3.35" r=".45"/><circle cx="4.9" cy="3.35" r=".45"/><circle cx="7.1" cy="3.35" r=".45"/><circle cx="9.3" cy="3.35" r=".45"/><circle cx="1.6" cy="5.40" r=".45"/><circle cx="3.8" cy="5.40" r=".45"/><circle cx="6.0" cy="5.40" r=".45"/><circle cx="8.2" cy="5.40" r=".45"/><circle cx="10.4" cy="5.40" r=".45"/><circle cx="2.7" cy="7.45" r=".45"/><circle cx="4.9" cy="7.45" r=".45"/><circle cx="7.1" cy="7.45" r=".45"/><circle cx="9.3" cy="7.45" r=".45"/><circle cx="1.6" cy="9.50" r=".45"/><circle cx="3.8" cy="9.50" r=".45"/><circle cx="6.0" cy="9.50" r=".45"/><circle cx="8.2" cy="9.50" r=".45"/><circle cx="10.4" cy="9.50" r=".45"/></g></svg>EN</a><a href="index-fr.html" hreflang="fr" title="Français" aria-current="page"><svg class="flag" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#fff"/><rect width="9.33" height="20" fill="#0055A4"/><rect x="18.67" width="9.33" height="20" fill="#EF4135"/></svg>FR</a></div>
     <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   </div>
 </nav>
