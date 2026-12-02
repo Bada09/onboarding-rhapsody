@@ -326,7 +326,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 .drawer-links b{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:13px;background:rgba(255,255,255,.1);color:var(--cyan)}
 .drawer-cta{margin-top:14px;justify-content:center}
 @media(max-width:900px){.nav .links{display:none}.burger{display:flex}}
-@media(min-width:901px){.drawer,.scrim{display:none!important}}
+@media(min-width:1181px){.drawer,.scrim{display:none!important}}
 @media(prefers-reduced-motion:reduce){.drawer,.scrim,.burger span{transition:none}}
 .supinfo .sv{margin:0 0 6px!important;font-weight:700;font-size:17px;color:var(--navy)}
 .supinfo .panel p{font-size:14.5px}
@@ -338,6 +338,10 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 .langs a{display:inline-flex;align-items:center;gap:6px}
 .langs .flag{width:18px;height:13px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);flex:none}
 .langs a[aria-current]{background:#fff;color:var(--navy)}
+.nav .wrap{max-width:none;padding:0 clamp(14px,2.2vw,32px);gap:14px}
+.nav .links a{padding:8px 10px}
+@media(max-width:1180px){.nav .links{display:none}.burger{display:flex}}
+
 .langs a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .burger{margin-left:8px!important}
 .drawer-langs{margin:16px 0 0;align-self:flex-start}
