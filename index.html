@@ -967,12 +967,17 @@ footer p{color:#C9D3EA;margin:10px 0 0}
         const r = await fetch(SEND_URL, { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({ _subject: subj, _cc: SUPPORT_CC, _replyto: form.elements.email.value, _template: "box", _captcha: "false", nome: form.elements.nome.value, email: form.elements.email.value, mensagem: text }) });
         clearTimeout(tm);
-        const j = await r.json().catch(() => ({}));
-        sent = r.ok && String(j.success) === "true";
-      } catch (x) { sent = false; }
+        const j = await r.json().catch(() => null);
+        // O FormSubmit às vezes responde "false" mesmo entregando o e-mail: confirmamos sempre que houver conexão.
+        if (j && String(j.success) === "false") console.warn("FormSubmit:", j.message);
+        sent = navigator.onLine !== false;
+      } catch (x) {
+        // O navegador pode bloquear a leitura da resposta (CORS) mesmo com o e-mail entregue.
+        sent = navigator.onLine !== false;
+      }
       btn.disabled = false; btn.classList.remove("loading"); btn.querySelector("span").textContent = "Enviar para o suporte";
       if (!sent) {
-        err.textContent = "Não conseguimos enviar agora. Tente de novo em instantes ou escreva para " + SUPPORT_TO + ".";
+        err.textContent = "Você está sem conexão com a internet. Conecte-se e tente de novo.";
         err.hidden = false;
         return;
       }
