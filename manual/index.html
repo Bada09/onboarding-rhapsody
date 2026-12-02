@@ -122,6 +122,29 @@ a.qr:hover b{color:var(--blue)}
 .toc .t{font-weight:800;font-size:17px}
 .toc .p{font-weight:800;color:var(--muted);font-size:13px}
 .toc .s{grid-column:2/4;font-size:13px;color:var(--muted);margin-top:2px}
+[hidden]{display:none!important}
+.ckbar{display:flex;align-items:center;gap:14px;margin:4px 0 18px}
+.ckbar .trk{flex:1;height:10px;border-radius:99px;background:var(--bg);overflow:hidden}
+.ckbar .trk i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));border-radius:99px;transition:width .3s}
+.ckbar span{font-weight:800;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ckreset{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:700 12px Inter,system-ui,sans-serif;color:var(--muted);cursor:pointer}
+.ckgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+.ckg ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ckg label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:background .15s,border-color .15s}
+.ckg label:hover{border-color:#C5CEDD}
+.ckg input{position:absolute;opacity:0;width:1px;height:1px}
+.ckg .bx{flex:none;width:22px;height:22px;border:2px solid var(--blue);border-radius:6px;margin-top:1px;display:grid;place-items:center;transition:background .15s}
+.ckg input:checked+.bx{background:var(--blue)}
+.ckg input:checked+.bx:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ckg input:focus-visible+.bx{outline:3px solid var(--cyan);outline-offset:2px}
+.ckg label:has(input:checked){background:#F3F7FF;border-color:#C9D8FF}
+.ckg label:has(input:checked) b{text-decoration:line-through;text-decoration-color:rgba(11,33,80,.35)}
+.ckg b{display:block;font-size:15px}
+.ckg small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.ckg .lbl{margin-bottom:8px}
+.ckcall{display:flex;align-items:center;gap:14px;border-radius:14px;background:linear-gradient(90deg,#EEF3FF,#F5EFFF);padding:14px 18px;margin:0 0 16px;text-decoration:none;color:inherit}
+.ckcall b{font-size:16px}.ckcall i{font-style:normal;margin-left:auto;font-weight:800;color:var(--blue)}
+.ckcall .ic{width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
 /* flow */
 .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .flow .f{border-radius:14px;padding:16px 14px;background:var(--bg);position:relative}
@@ -191,7 +214,7 @@ tr:nth-child(even) td{background:#FAFBFD}
 @media(max-width:900px){
   .bar .ttl,.bar .hide-m{display:none}
   .dots{display:none}
-  .steps,.g2,.g3,.faq,.toc{grid-template-columns:1fr}
+  .steps,.g2,.g3,.faq,.toc,.ckgrid{grid-template-columns:1fr}
   .toc{grid-template-rows:none;grid-auto-flow:row}
   .flow{grid-template-columns:1fr}.flow .f:not(:last-child):after{content:"⌄";right:auto;left:50%;top:auto;bottom:-20px}
   .ritmo{grid-template-columns:1fr;gap:14px}
@@ -227,11 +250,11 @@ tr:nth-child(even) td{background:#FAFBFD}
   <span class="ttl">Manual de instruções · MetLife</span>
   <div class="pager" aria-label="Páginas">
     <button type="button" id="prev" aria-label="Página anterior">‹</button>
-    <span class="cnt" id="cnt" aria-live="polite">1 / 10</span>
+    <span class="cnt" id="cnt" aria-live="polite">1 / 11</span>
     <button type="button" id="next" aria-label="Próxima página">›</button>
   </div>
   <div class="act">
-    <a class="ib hide-m" href="../onboarding/metlife/manual-rhapsody-metlife.pdf?v=1" download="Manual_rhapsody_MetLife.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3 1.4 1.4L12 17.4l-5.7-5.7 1.4-1.4 3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14v2H5z"/></svg>PDF</a>
+    <a class="ib hide-m" href="../onboarding/metlife/manual-rhapsody-metlife.pdf?v=2" download="Manual_rhapsody_MetLife.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3 1.4 1.4L12 17.4l-5.7-5.7 1.4-1.4 3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14v2H5z"/></svg>PDF</a>
     <button class="ib primary" type="button" id="tocBtn" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg>Índice</button>
   </div>
 </header>
@@ -241,7 +264,7 @@ tr:nth-child(even) td{background:#FAFBFD}
   <div class="top"><img src="../onboarding/metlife/logo-rhapsody.png" alt="rhapsody" style="height:34px;border-radius:7px"><button class="x" type="button" id="tocX" aria-label="Fechar índice">×</button></div>
   <p class="k">ÍNDICE</p>
   <nav id="tocList"></nav>
-  <a class="ib" href="../onboarding/metlife/manual-rhapsody-metlife.pdf?v=1" download="Manual_rhapsody_MetLife.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3 1.4 1.4L12 17.4l-5.7-5.7 1.4-1.4 3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14v2H5z"/></svg>Baixar em PDF</a>
+  <a class="ib" href="../onboarding/metlife/manual-rhapsody-metlife.pdf?v=2" download="Manual_rhapsody_MetLife.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3 1.4 1.4L12 17.4l-5.7-5.7 1.4-1.4 3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14v2H5z"/></svg>Baixar em PDF</a>
   <a class="ib" href="../">Abrir o site completo</a>
 </aside>
 
@@ -274,14 +297,15 @@ tr:nth-child(even) td{background:#FAFBFD}
   <p class="kick">Índice</p>
   <h1>Encontre o que <span>precisa</span></h1>
   <p class="lead">Cada capítulo responde a uma pergunta. Comece pelo capítulo 1 se for o seu primeiro acesso.</p>
+  <a class="ckcall" href="#checklist"><span class="ic">✓</span><span><b>Checklist antes do primeiro acesso</b><br><small class="muted">12 itens para marcar antes de entrar pela primeira vez</small></span><i>pág. <span data-pg="checklist"></span> →</i></a>
   <div class="toc">
-    <a href="#cap1"><span class="n">1</span><span class="t">Primeiro acesso</span><span class="p">pág. 3</span><span class="s">1.1 Os 4 passos · 1.2 Antes de começar · 1.3 Vídeo</span></a>
-    <a href="#cap2"><span class="n">2</span><span class="t">Como treinar</span><span class="p">pág. 4</span><span class="s">2.1 As 5 etapas · 2.2 Ritmo recomendado · 2.3 Dicas</span></a>
-    <a href="#cap3"><span class="n">3</span><span class="t">Gestores e T&amp;D</span><span class="p">pág. 5</span><span class="s">3.1 Painel · 3.2 Use Case Factory · 3.3 Ritual semanal</span></a>
-    <a href="#cap4"><span class="n">4</span><span class="t">Perguntas frequentes</span><span class="p">pág. 6</span><span class="s">4.1 Instalar o app · 4.2 Corretores · 4.3 Gestores e T&amp;D</span></a>
-    <a href="#cap5"><span class="n">5</span><span class="t">Resolução de problemas</span><span class="p">pág. 8</span><span class="s">5.1 Problemas comuns e o que fazer</span></a>
-    <a href="#cap6"><span class="n">6</span><span class="t">Biblioteca de vídeos</span><span class="p">pág. 9</span><span class="s">6.1 Tutoriais disponíveis · 6.2 Próximos vídeos</span></a>
-    <a href="#cap7"><span class="n">7</span><span class="t">Suporte</span><span class="p">pág. 10</span><span class="s">7.1 Formulário · 7.2 Horário · 7.3 Prioridade · 7.4 Casos críticos</span></a>
+    <a href="#cap1"><span class="n">1</span><span class="t">Primeiro acesso</span><span class="p">pág. <span data-pg="cap1"></span></span><span class="s">1.1 Os 4 passos · 1.2 Antes de começar · 1.3 Vídeo</span></a>
+    <a href="#cap2"><span class="n">2</span><span class="t">Como treinar</span><span class="p">pág. <span data-pg="cap2"></span></span><span class="s">2.1 As 5 etapas · 2.2 Ritmo recomendado · 2.3 Dicas</span></a>
+    <a href="#cap3"><span class="n">3</span><span class="t">Gestores e T&amp;D</span><span class="p">pág. <span data-pg="cap3"></span></span><span class="s">3.1 Painel · 3.2 Use Case Factory · 3.3 Ritual semanal</span></a>
+    <a href="#cap4"><span class="n">4</span><span class="t">Perguntas frequentes</span><span class="p">pág. <span data-pg="cap4"></span></span><span class="s">4.1 Instalar o app · 4.2 Corretores · 4.3 Gestores e T&amp;D</span></a>
+    <a href="#cap5"><span class="n">5</span><span class="t">Resolução de problemas</span><span class="p">pág. <span data-pg="cap5"></span></span><span class="s">5.1 Problemas comuns e o que fazer</span></a>
+    <a href="#cap6"><span class="n">6</span><span class="t">Biblioteca de vídeos</span><span class="p">pág. <span data-pg="cap6"></span></span><span class="s">6.1 Tutoriais disponíveis · 6.2 Próximos vídeos</span></a>
+    <a href="#cap7"><span class="n">7</span><span class="t">Suporte</span><span class="p">pág. <span data-pg="cap7"></span></span><span class="s">7.1 Formulário · 7.2 Horário · 7.3 Prioridade · 7.4 Casos críticos</span></a>
   </div>
   <h2>Como usar este manual</h2>
   <div class="g3">
@@ -289,7 +313,19 @@ tr:nth-child(even) td{background:#FAFBFD}
     <div class="note warn" style="margin:0"><span class="ic">!</span><div><b class="t">Atenção</b>Pontos que evitam os problemas mais comuns.</div></div>
     <div class="note okn" style="margin:0"><span class="ic">▶</span><div><b class="t">Vídeo</b>Toque no vídeo para assistir ao tutorial.</div></div>
   </div>
-  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg">2</span></div>
+  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg"></span></div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="page" id="checklist" data-t="Checklist do primeiro acesso">
+  <div class="head"><span>Antes de começar</span><span class="tab">Checklist</span></div>
+  <p class="kick">Checklist · Antes do primeiro acesso</p>
+  <h1>Pronto para o <span>primeiro acesso?</span></h1>
+  <p class="lead">Marque cada item conforme for preparando. Com tudo marcado, o primeiro treino sai sem tropeços.</p>
+  <div class="ckbar"><div class="trk"><i id="ckfill"></i></div><span id="ckn">0 de 12</span><button type="button" class="ckreset" id="ckreset">Limpar</button></div>
+  <div class="ckgrid"><div class="ckg"><p class="lbl">CONTA</p><ul><li><label><input type="checkbox" data-ck="1"><span class="bx" aria-hidden="true"></span><span><b>E-mail corporativo confirmado</b><small>é o mesmo e-mail que recebeu o convite</small></span></label></li><li><label><input type="checkbox" data-ck="2"><span class="bx" aria-hidden="true"></span><span><b>Convite da rhapsody recebido</b><small>não chegou? veja também o spam ou lixo eletrônico</small></span></label></li></ul></div><div class="ckg"><p class="lbl">APARELHO</p><ul><li><label><input type="checkbox" data-ck="3"><span class="bx" aria-hidden="true"></span><span><b>App instalado ou link aberto</b><small>celular: App Store ou Google Play · computador: app.rhapsody-tech.run</small></span></label></li><li><label><input type="checkbox" data-ck="4"><span class="bx" aria-hidden="true"></span><span><b>Sistema e navegador atualizados</b><small>evita tela lenta e falhas de áudio</small></span></label></li><li><label><input type="checkbox" data-ck="5"><span class="bx" aria-hidden="true"></span><span><b>Fone com microfone conectado</b><small>melhora o reconhecimento da sua voz</small></span></label></li><li><label><input type="checkbox" data-ck="6"><span class="bx" aria-hidden="true"></span><span><b>Microfone liberado</b><small>aceite quando o aparelho pedir permissão</small></span></label></li></ul></div><div class="ckg"><p class="lbl">AMBIENTE</p><ul><li><label><input type="checkbox" data-ck="7"><span class="bx" aria-hidden="true"></span><span><b>Internet estável</b><small>Wi-Fi ou 4G/5G com bom sinal</small></span></label></li><li><label><input type="checkbox" data-ck="8"><span class="bx" aria-hidden="true"></span><span><b>Apps de chamada fechados</b><small>Teams, Zoom ou WhatsApp podem ocupar o microfone</small></span></label></li><li><label><input type="checkbox" data-ck="9"><span class="bx" aria-hidden="true"></span><span><b>Lugar tranquilo</b><small>pelo menos 5 minutos sem interrupção</small></span></label></li></ul></div><div class="ckg"><p class="lbl">PREPARAÇÃO</p><ul><li><label><input type="checkbox" data-ck="10"><span class="bx" aria-hidden="true"></span><span><b>Vídeo 02 · Primeiro acesso assistido</b><small>32 segundos, mostra o passo a passo</small></span></label></li><li><label><input type="checkbox" data-ck="11"><span class="bx" aria-hidden="true"></span><span><b>Ritmo combinado</b><small>4 sessões por semana: warm-up e depois corrida valendo, de 3 a 5 minutos</small></span></label></li><li><label><input type="checkbox" data-ck="12"><span class="bx" aria-hidden="true"></span><span><b>Sei onde pedir ajuda</b><small>formulário de suporte, no capítulo 7</small></span></label></li></ul></div></div>
+  <div class="note okn" id="ckdone" hidden><span class="ic">✓</span><div><b class="t">Tudo pronto!</b>Vá para o <a href="#cap1">capítulo 1</a> e faça o seu primeiro acesso.</div></div>
+  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg"></span></div>
 </section>
 
 <!-- 3 · CAP 1 -->
@@ -321,7 +357,7 @@ tr:nth-child(even) td{background:#FAFBFD}
     </div>
   </div>
   <div class="note warn"><span class="ic">!</span><div><b class="t">Atenção</b>Use sempre o mesmo e-mail corporativo do convite. Não recebeu o convite ou não consegue entrar? Veja o <a href="#cap5">capítulo 5</a> ou use o <a href="#cap7">formulário de suporte</a>.</div></div>
-  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg">3</span></div>
+  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg"></span></div>
 </section>
 
 <!-- 4 · CAP 2 -->
@@ -366,7 +402,7 @@ tr:nth-child(even) td{background:#FAFBFD}
       </div>
     </div>
   </div>
-  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg">4</span></div>
+  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg"></span></div>
 </section>
 
 <!-- 5 · CAP 3 -->
@@ -404,7 +440,7 @@ tr:nth-child(even) td{background:#FAFBFD}
     <div class="step"><span class="n" style="background:var(--pink)">+</span><div><h3>Acesso de gestor e de criador</h3><p>Na Use Case Factory: peça pelo formulário de suporte, no assunto “Incluir ou remover usuários”.</p></div></div>
   </div>
   <div class="note tip"><span class="ic">i</span><div><b class="t">Dica</b>Quem ainda não treinou no período é o primeiro ponto do ritual semanal: um lembrete curto do gestor costuma bastar para retomar o ritmo de 4 sessões por semana.</div></div>
-  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg">5</span></div>
+  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg"></span></div>
 </section>
 
 <!-- 6 · CAP 4a -->
@@ -429,7 +465,7 @@ tr:nth-child(even) td{background:#FAFBFD}
     <div class="q"><h4>Em que idiomas posso treinar?</h4><p>Português, inglês, francês, espanhol, italiano e alemão.</p></div>
     <div class="q"><h4>Funciona fora do horário comercial?</h4><p>Sim, a plataforma fica disponível 24 horas. O help desk atende de segunda a sexta, das 9h às 18h.</p></div>
   </div>
-  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg">6</span></div>
+  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg"></span></div>
 </section>
 
 <!-- 7 · CAP 4b -->
@@ -447,7 +483,7 @@ tr:nth-child(even) td{background:#FAFBFD}
   </div>
   <div class="note tip"><span class="ic">i</span><div><b class="t">Relatórios do contrato</b>Combine a frequência dos relatórios e indicadores com o gerente de conta.</div></div>
   <div class="note okn"><span class="ic">?</span><div><b class="t">Não achou a sua dúvida?</b>Use o <a href="#cap7">formulário de suporte</a> (capítulo 7).</div></div>
-  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg">7</span></div>
+  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg"></span></div>
 </section>
 
 <!-- 8 · CAP 5 -->
@@ -472,7 +508,7 @@ tr:nth-child(even) td{background:#FAFBFD}
     <div class="note warn"><span class="ic">!</span><div><b class="t">Atenção</b>Na maior parte dos casos, o problema está no microfone ou na internet. Teste com fone e com outra rede antes de abrir um chamado.</div></div>
     <div class="note okn"><span class="ic">✓</span><div><b class="t">Não resolveu?</b>Envie pelo <a href="#cap7">formulário de suporte</a>, com um print ou vídeo da tela se possível.</div></div>
   </div>
-  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg">8</span></div>
+  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg"></span></div>
 </section>
 
 <!-- 9 · CAP 6 -->
@@ -495,7 +531,7 @@ tr:nth-child(even) td{background:#FAFBFD}
     <div><span>T&amp;D</span>07 · Personas e níveis de dificuldade</div>
     <div><span>TODOS</span>08 · Boas práticas de treino</div>
   </div>
-  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg">9</span></div>
+  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg"></span></div>
 </section>
 
 <!-- 10 · CAP 7 -->
@@ -540,7 +576,7 @@ tr:nth-child(even) td{background:#FAFBFD}
     <div><b style="color:var(--ok)">Baixa</b>dúvida ou ajuste</div>
   </div>
   <div class="note crit"><span class="ic">!</span><div><b class="t">7.4 · Caso crítico</b>Plataforma fora do ar para todos: envie o formulário com prioridade <b>Crítica</b> e avise o gerente de conta: <b>Taba Dias · <a href="tel:+5511984288916">+55 11 98428-8916</a></b>.</div></div>
-  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg">10</span></div>
+  <div class="foot"><span><b>rhapsody</b> · Manual de instruções · MetLife</span><span class="pg"></span></div>
 </section>
 
 </main>
@@ -557,6 +593,20 @@ tr:nth-child(even) td{background:#FAFBFD}
   const cnt = document.getElementById("cnt"), prev = document.getElementById("prev"), next = document.getElementById("next");
   const dots = document.getElementById("dots"), list = document.getElementById("tocList");
   let cur = 0;
+  pages.forEach((p, i) => { const f = p.querySelector(".foot .pg"); if (f) f.textContent = i + 1; });
+  document.querySelectorAll("[data-pg]").forEach(e => { const t = document.getElementById(e.dataset.pg); if (t) e.textContent = pages.indexOf(t) + 1; });
+  // checklist
+  const KEY = "rh_checklist_metlife", boxes = [...document.querySelectorAll("[data-ck]")];
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  const upd = () => {
+    const n = boxes.filter(b => b.checked).length;
+    document.getElementById("ckn").textContent = n + " de " + boxes.length;
+    document.getElementById("ckfill").style.width = (100 * n / boxes.length) + "%";
+    document.getElementById("ckdone").hidden = n !== boxes.length;
+  };
+  boxes.forEach(b => { b.checked = !!saved[b.dataset.ck]; b.addEventListener("change", () => { saved[b.dataset.ck] = b.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} upd(); }); });
+  document.getElementById("ckreset").onclick = () => { saved = {}; boxes.forEach(b => b.checked = false); try { localStorage.removeItem(KEY); } catch (e) {} upd(); };
+  upd();
   pages.forEach((p, i) => {
     const d = document.createElement("a"); d.href = "#" + p.id; d.title = p.dataset.t; d.setAttribute("aria-label", "Página " + (i + 1) + ": " + p.dataset.t); dots.appendChild(d);
     const a = document.createElement("a"); a.className = "it"; a.href = "#" + p.id;
