@@ -233,6 +233,9 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 @media(max-width:1000px){.manual{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.manual{grid-template-columns:minmax(0,1fr)}}
 :target{scroll-margin-top:76px}
+.rsteps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.rsteps li{font-size:14.5px;color:#3D4A66;padding-left:14px;border-left:3px solid #D9CCFF}
+.rsteps b{color:var(--navy)}
 /* player */
 .player{position:fixed;inset:0;background:rgba(5,10,30,.92);display:none;align-items:center;justify-content:center;z-index:10;padding:2vw}
 .player.on{display:flex}
@@ -358,7 +361,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       <li><span><b>Aparelho atualizado</b><small>celular ou computador com sistema em dia</small></span></li>
       <li><span><b>Fone com microfone</b><small>melhora o reconhecimento da voz</small></span></li>
       <li><span><b>Internet estável</b><small>Wi-Fi ou 4G com bom sinal</small></span></li>
-      <li><span><b>Lugar tranquilo</b><small>10 a 15 minutos sem interrupção</small></span></li>
+      <li><span><b>Lugar tranquilo</b><small>pelo menos 5 minutos sem interrupção</small></span></li>
     </ul>
   </div>
   </div>
@@ -395,8 +398,12 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   </div>
   <article class="panel ritmo" id="ritmo">
     <p class="kv">RITMO RECOMENDADO</p>
-    <div class="big">2 treinos por semana</div>
-    <p style="margin-top:6px"><b>de 10 a 15 minutos cada.</b> Treinos curtos e frequentes fixam a resposta certa. A plataforma fica disponível 24 horas, no celular ou no computador.</p>
+    <div class="big">4 treinos por semana</div>
+    <ul class="rsteps">
+      <li><b>1º treino · Warm-up (aquecimento):</b> serve para soltar a voz e entrar no ritmo da conversa.</li>
+      <li><b>2º ao 4º treino · Corrida valendo:</b> são os treinos que contam para a sua análise.</li>
+      <li><b>Duração:</b> converse no mínimo 3 minutos com a persona. O ideal são 5 minutos, para a análise ficar mais completa.</li>
+    </ul>
   </article>
   </div>
   </div>
@@ -500,7 +507,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
           <a class="qr" href="https://play.google.com/store/apps/details?id=com.rhapsody.app"><figure><img src="qr-google-play.png" alt="QR code para baixar a rhapsody no Google Play"><figcaption>Android · Google Play</figcaption></figure></a>
         </div>
         <p><b>No computador:</b> não precisa instalar nada. Conecte-se direto pelo link <a href="https://app.rhapsody-tech.run/pt/home">app.rhapsody-tech.run/pt/home</a>.</p></details>
-      <details><summary>Quanto tempo dura um treino?</summary><p>Cada conversa leva poucos minutos. Recomendamos de 10 a 15 minutos por sessão, 2 vezes por semana.</p></details>
+      <details><summary>Quanto tempo dura um treino?</summary><p>Cada conversa deve durar no mínimo 3 minutos; o ideal são 5 minutos, para a análise ficar mais completa. Recomendamos 4 treinos por semana: o primeiro é o warm-up (aquecimento) e os outros são corridas valendo.</p></details>
       <details><summary>Posso repetir o mesmo use case?</summary><p>Sim, quantas vezes quiser. Cada repetição gera um novo feedback e mostra a sua evolução.</p></details>
       <details><summary>A persona é sempre igual?</summary><p>Não. Perfil, humor e nível de dificuldade variam, como acontece com os clientes de verdade.</p></details>
       <details><summary>Em que idiomas posso treinar?</summary><p>Português, inglês, francês, espanhol, italiano e alemão.</p></details>
