@@ -332,6 +332,14 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 .supinfo .panel p{font-size:14.5px}
 .list.tight{gap:8px}.list.tight li{font-size:14.5px}
 .foot-v{margin:10px 0 0!important;font-size:11px;color:#6F80A8!important}
+.langs{display:flex;gap:2px;margin-left:auto;flex:none;background:rgba(255,255,255,.08);border-radius:99px;padding:3px}
+.langs a{color:#C9D3EA;font-size:12px;font-weight:700;letter-spacing:.04em;padding:7px 10px;border-radius:99px;text-decoration:none;line-height:1}
+.langs a:hover{color:#fff}
+.langs a[aria-current]{background:#fff;color:var(--navy)}
+.langs a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.burger{margin-left:8px!important}
+.drawer-langs{margin:16px 0 0;align-self:flex-start}
+video::cue{background:rgba(5,10,30,.78);color:#fff;font-family:Inter,system-ui,sans-serif;font-size:1.05em;line-height:1.35}
 /* player */
 .rot{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:24px;background:rgba(5,10,30,.82);backdrop-filter:blur(3px)}
 .rot[hidden]{display:none}
@@ -370,6 +378,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       <a href="#videos">Vídeos</a>
       <a href="#help-desk">Suporte</a>
     </div>
+    <div class="langs" role="navigation" aria-label="Idioma"><a href="index.html" hreflang="pt" aria-current="page">PT</a><a href="index-en.html" hreflang="en">EN</a><a href="index-fr.html" hreflang="fr">FR</a></div>
     <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -390,6 +399,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
     <a href="#videos"><b>6</b>Biblioteca de vídeos</a>
     <a href="#help-desk"><b>7</b>Suporte</a>
   </nav>
+  <div class="langs drawer-langs" role="navigation" aria-label="Idioma"><a href="index.html" hreflang="pt" aria-current="page">PT</a><a href="index-en.html" hreflang="en">EN</a><a href="index-fr.html" hreflang="fr">FR</a></div>
   <a class="btn primary drawer-cta" href="https://app.rhapsody-tech.run/pt/home">Acessar a plataforma</a>
 </aside>
 
@@ -789,7 +799,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       <h2>Excelência não é talento. <span>É treinamento.</span></h2>
       <p>Inteligência artificial a serviço do talento humano · rhapsody × MetLife</p>
       <p class="foot-k">ESCANEIE PARA BAIXAR O APP</p>
-      <p class="foot-v">versão 02/12/2026 · 13h55</p>
+      <p class="foot-v">versão 02/12/2026 · 14h30</p>
     </div>
     <a class="fqr" href="https://play.google.com/store/apps/details?id=com.rhapsody.app"><img src="qr-google-play.png" alt="QR code para baixar a rhapsody no Google Play" width="112" height="112"><span>Android · Google Play</span></a>
   </div>
@@ -811,6 +821,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 
 <script>
 {
+  const PAGE_LANG = "pt";
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const probs = [
     ["A persona não me escuta", "Microfone bloqueado ou em uso por outro app", "Permita o microfone, feche apps de chamada e teste com fone."],
@@ -855,7 +866,18 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   function open(i, btn) {
     const v = videos[i]; if (!v || !v.src) return;
     opener = btn;
-    if (video.getAttribute("src") !== v.src) { video.src = v.src; video.poster = v.poster; }
+    if (video.getAttribute("src") !== v.src) {
+      video.querySelectorAll("track").forEach(t => t.remove());
+      video.src = v.src; video.poster = v.poster;
+      if (PAGE_LANG !== "pt") {
+        const tr = document.createElement("track");
+        tr.kind = "subtitles"; tr.srclang = PAGE_LANG; tr.label = PAGE_LANG === "en" ? "English" : "Français"; tr.default = true;
+        tr.src = "subs/" + v.src.replace(/\.mp4$/, "") + "." + PAGE_LANG + ".vtt";
+        video.appendChild(tr);
+        tr.addEventListener("load", () => { tr.track.mode = "showing"; });
+        setTimeout(() => { if (video.textTracks[0]) video.textTracks[0].mode = "showing"; }, 0);
+      }
+    }
     player.setAttribute("aria-label", "Vídeo: " + v.t);
     msg.hidden = true; player.classList.add("on");
     if (mobilePortrait()) { rot.hidden = false; document.getElementById("rotGo").focus(); return; }
