@@ -698,7 +698,7 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       </fieldset>
 
       <div class="sform-foot">
-        <p class="sform-note">Envio para <b>suporte@rhapsody.run</b> com cópia para <b>taba.dias@rhapsody.run</b>. Use os dados só para tratar este pedido.</p>
+        <p class="sform-note">Envio para <b>taba.dias@rhapsody.run</b> com cópia para <b>suporte@rhapsody.run</b>. Use os dados só para tratar este pedido.</p>
         <button class="btn primary send" type="submit" id="sendBtn"><span>Enviar para o suporte</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></button>
       </div>
       <p class="ferr" id="ferr" role="alert" hidden></p>
@@ -871,8 +871,9 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   });
 
   /* ---------- support form ---------- */
-  const SUPPORT_TO = "suporte@rhapsody.run", SUPPORT_CC = "taba.dias@rhapsody.run";
-  // Envio direto pelo FormSubmit (ativado uma vez pelo e-mail de suporte). Se falhar, abre o e-mail pronto (mailto).
+  const SUPPORT_TO = "taba.dias@rhapsody.run", SUPPORT_CC = "suporte@rhapsody.run";
+  // Envio direto pelo FormSubmit (ativação enviada só para taba.dias@rhapsody.run). Se falhar, abre o e-mail pronto (mailto).
+  // Quando o suporte estiver ativo, basta trocar SUPPORT_TO e SUPPORT_CC de lugar.
   const SEND_URL = "https://formsubmit.co/ajax/" + SUPPORT_TO;
   const form = document.getElementById("supportForm");
   if (form) {
