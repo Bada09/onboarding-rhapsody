@@ -305,13 +305,46 @@ footer p{color:#C9D3EA;margin:10px 0 0}
 .fqr:hover img{transform:translateY(-3px)}
 .fqr:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:12px}
 @media(max-width:640px){.foot{grid-template-columns:1fr 1fr;gap:22px 16px}.foot-msg{grid-column:1/-1;grid-row:1}.fqr img{width:104px;height:104px}}
+/* mobile menu */
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:none}
+.burger span{display:block;width:22px;height:2.5px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.burger:focus-visible,.drawer a:focus-visible,.drawer-x:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.scrim{position:fixed;inset:0;z-index:8;background:rgba(5,10,30,.55);backdrop-filter:blur(2px);opacity:0;transition:opacity .25s}
+.scrim.on{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:9;width:min(84vw,330px);background:var(--navy);color:#fff;padding:16px 18px 24px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 40px rgba(0,0,0,.3);visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.drawer-top img{height:35px;width:auto;border-radius:7px}
+.drawer-x{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer}
+.drawer-k{margin:4px 0 6px;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--cyan)}
+.drawer-links{display:flex;flex-direction:column;gap:2px}
+.drawer-links a{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 10px;border-radius:12px;color:#E4E9F5;text-decoration:none;font-weight:600;font-size:16px}
+.drawer-links a:hover,.drawer-links a.cur{background:rgba(255,255,255,.08);color:#fff}
+.drawer-links b{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:13px;background:rgba(255,255,255,.1);color:var(--cyan)}
+.drawer-cta{margin-top:14px;justify-content:center}
+@media(max-width:900px){.nav .links{display:none}.burger{display:flex}}
+@media(min-width:901px){.drawer,.scrim{display:none!important}}
+@media(prefers-reduced-motion:reduce){.drawer,.scrim,.burger span{transition:none}}
 /* player */
+.rot{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:24px;background:rgba(5,10,30,.82);backdrop-filter:blur(3px)}
+.rot[hidden]{display:none}
+.rot-card{background:#fff;color:var(--navy);border-radius:20px;padding:26px 22px 22px;max-width:320px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.rot-ic{width:76px;height:76px;margin:0 auto 6px;display:block;fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:rotPhone 2.2s ease-in-out infinite;transform-origin:32px 26px}
+.rot-ic rect{fill:#EEF3FF}.rot-ic circle{fill:var(--blue);stroke:none}
+@keyframes rotPhone{0%,20%{transform:rotate(0)}50%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.rot-t{margin:0 0 6px;font-size:21px;font-weight:800}
+.rot-s{margin:0 0 18px;font-size:15px;color:#3D4A66}
+.rot .btn{width:100%;justify-content:center}
+@media(prefers-reduced-motion:reduce){.rot-ic{animation:none;transform:rotate(-90deg)}}
 .player{position:fixed;inset:0;background:rgba(5,10,30,.92);display:none;align-items:center;justify-content:center;z-index:10;padding:2vw}
 .player.on{display:flex}
 .player video{width:min(100%,calc(96vh*16/9));max-height:96vh;background:#000;border-radius:10px}
 .player video:fullscreen{border-radius:0}
 .msg{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);margin:0;background:#fff;color:var(--navy);padding:10px 16px;border-radius:10px;font-size:15px;max-width:90vw;text-align:center}
-.close{position:absolute;z-index:2;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
+.close{position:absolute;z-index:4;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
 .close:focus-visible{outline:3px solid #fff}
 @media(max-width:1000px){.g4,.g5,.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.g2,.g3,.g4,.g5,.vgrid,.faqcols{grid-template-columns:minmax(0,1fr)}.toc{gap:8px}.toc a{padding:10px 12px;font-size:14px}.nav .wrap{gap:12px}.card{min-height:0}.wide{grid-column:auto}.chan h3{letter-spacing:.08em}
@@ -335,8 +368,31 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       <a href="#videos">Vídeos</a>
       <a href="#contatos">Contatos</a>
     </div>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   </div>
 </nav>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-top">
+    <img src="logo-rhapsody.png" alt="rhapsody" width="106" height="35">
+    <button class="drawer-x" id="drawerX" type="button" aria-label="Fechar menu">×</button>
+  </div>
+  <p class="drawer-k">TEMAS</p>
+  <nav class="drawer-links" aria-label="Temas">
+    <a href="#indice"><b>≡</b>Índice</a>
+    <a href="#primeiros-passos"><b>1</b>Primeiros passos</a>
+    <a href="#como-treinar"><b>2</b>Como treinar</a>
+    <a href="#gestores"><b>3</b>Gestores e T&amp;D</a>
+    <a href="#help-desk"><b>4</b>Help desk</a>
+    <a href="#chamado"><b>5</b>Abrir um chamado</a>
+    <a href="#formulario"><b>✉</b>Fale com o suporte</a>
+    <a href="#faq"><b>6</b>Perguntas frequentes</a>
+    <a href="#problemas"><b>7</b>Resolução de problemas</a>
+    <a href="#videos"><b>8</b>Biblioteca de vídeos</a>
+    <a href="#contatos"><b>9</b>Contatos</a>
+  </nav>
+  <a class="btn primary drawer-cta" href="https://app.rhapsody-tech.run/pt/home">Acessar a plataforma</a>
+</aside>
 
 <header class="hero" id="inicio">
   <div class="wrap">
@@ -795,6 +851,14 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   <button class="close" id="close" aria-label="Fechar vídeo">×</button>
   <video id="video" controls playsinline preload="metadata"></video>
   <p class="msg" id="msg" hidden></p>
+  <div class="rot" id="rot" hidden>
+    <div class="rot-card">
+      <svg class="rot-ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="8" width="20" height="36" rx="4"/><circle cx="32" cy="38" r="1.6"/><path d="M48 46a18 18 0 0 1-22 8" fill="none"/><path d="M26 50l0 5 5 0" fill="none"/></svg>
+      <p class="rot-t">Gire o celular</p>
+      <p class="rot-s">Para uma melhor experiência, assista ao vídeo com o celular <b>na horizontal</b>.</p>
+      <button class="btn primary" type="button" id="rotGo">Entendi, assistir</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -829,7 +893,8 @@ footer p{color:#C9D3EA;margin:10px 0 0}
   let opener = null;
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   function close() {
-    video.pause(); player.classList.remove("on");
+    video.pause(); player.classList.remove("on"); rot.hidden = true;
+    try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (e) {}
     if (fsEl()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
     if (opener) opener.focus();
   }
@@ -837,18 +902,27 @@ footer p{color:#C9D3EA;margin:10px 0 0}
     msg.textContent = "Não foi possível carregar o vídeo. Confira se o arquivo " + video.getAttribute("src") + " está na mesma pasta do index.html.";
     msg.hidden = false;
   });
+  const rot = document.getElementById("rot");
+  const mobilePortrait = () => matchMedia("(pointer: coarse)").matches && matchMedia("(orientation: portrait)").matches && Math.min(screen.width, innerWidth) < 820;
   function open(i, btn) {
     const v = videos[i]; if (!v || !v.src) return;
     opener = btn;
     if (video.getAttribute("src") !== v.src) { video.src = v.src; video.poster = v.poster; }
     player.setAttribute("aria-label", "Vídeo: " + v.t);
     msg.hidden = true; player.classList.add("on");
+    if (mobilePortrait()) { rot.hidden = false; document.getElementById("rotGo").focus(); return; }
+    start();
+  }
+  document.getElementById("rotGo").addEventListener("click", () => { rot.hidden = true; start(); });
+  function start() {
     const p = video.play(); if (p && p.catch) p.catch(() => { msg.textContent = "Toque no play para iniciar o vídeo."; msg.hidden = false; });
     try {
       if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
       else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
       else if (video.webkitEnterFullscreen) { const go = () => { try { video.webkitEnterFullscreen(); } catch (e) {} }; video.readyState >= 1 ? go() : video.addEventListener("loadedmetadata", go, {once: true}); }
     } catch (e) {}
+    // Android: tenta virar para horizontal automaticamente na tela cheia
+    setTimeout(() => { try { screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {}); } catch (e) {} }, 300);
   }
   document.querySelectorAll("[data-video]").forEach(b => b.addEventListener("click", () => open(+b.dataset.video, b)));
   document.getElementById("close").addEventListener("click", close);
@@ -988,6 +1062,24 @@ footer p{color:#C9D3EA;margin:10px 0 0}
       done.hidden = true; form.hidden = false; document.querySelector(".sform-steps").hidden = false; form.elements.nome.focus();
     });
   }
+
+  /* ---------- mobile menu ---------- */
+  const burger = document.getElementById("burger"), drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+  function menu(open) {
+    burger.setAttribute("aria-expanded", open); burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    drawer.setAttribute("aria-hidden", !open); drawer.classList.toggle("on", open);
+    if (open) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add("on")); drawer.querySelector("a").focus(); document.body.style.overflow = "hidden"; }
+    else { scrim.classList.remove("on"); setTimeout(() => { if (!drawer.classList.contains("on")) scrim.hidden = true; }, 250); document.body.style.overflow = ""; }
+  }
+  burger.addEventListener("click", () => menu(burger.getAttribute("aria-expanded") !== "true"));
+  document.getElementById("drawerX").addEventListener("click", () => { menu(false); burger.focus(); });
+  scrim.addEventListener("click", () => menu(false));
+  drawer.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); menu(false);
+    const id = a.getAttribute("href").slice(1), t = document.getElementById(id);
+    requestAnimationFrame(() => { if (t) { t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); history.replaceState(null, "", "#" + id); } });
+  }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("on")) { menu(false); burger.focus(); } });
 }
 </script>
 </body>
